@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner Payment System · MBR2</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#f4f7f8;--card:#fff;--ink:#17262b;--mut:#5d7078;--line:#dbe4e7;--pri:#0f766e;--pri2:#0b5d56;--ok:#15803d;--warn:#b45309;--err:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,'Noto Sans Khmer','Khmer OS',sans-serif}
+header{background:var(--pri);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}header small{opacity:.85}
+header select{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}header select option{color:var(--ink)}
+.chip{background:rgba(255,255,255,.2);padding:2px 10px;border-radius:99px;font-size:12px}.chip:empty{display:none}
+main{max-width:1150px;margin:18px auto;padding:0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:8px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+.banner{background:#fdf0d9;color:var(--warn);border:1px solid #f1d9ae;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+button.p,label.p{background:var(--pri);color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit;display:inline-block}
+button.p:hover,label.p:hover{background:var(--pri2)}button.s{background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
+button.d{color:var(--err)}button:disabled{opacity:.45;cursor:not-allowed}button.sm{padding:3px 9px}
+input[type=text],input[type=email],input[type=password],select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:18px}.stat span{color:var(--mut);font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;color:var(--mut);font-size:13px}.meta b{color:var(--ink)}
+.wrap{overflow-x:auto;max-height:430px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#eef3f4;z-index:1}td.n,th.n{text-align:right}td.wt{white-space:normal;min-width:260px}
+tr.tot td{font-weight:600;background:#eef3f4}
+.tag{padding:1px 8px;border-radius:99px;font-size:11.5px;background:#e8eef0}.tag.err{background:#fde4e4;color:var(--err)}.tag.warn{background:#fdf0d9;color:var(--warn)}.tag.ok{background:#dcf3e4;color:var(--ok)}
+#login{max-width:340px;margin:12vh auto}#login .card{display:grid;gap:10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:var(--err)}
+.mut{color:var(--mut)}tr.bad td{background:#fff4f4}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.f input,.f select{width:100%}[hidden]{display:none!important}
+body:not(.is-admin) .adm{display:none!important}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:12px 0}
+.charts h3{font-size:13px;margin:0 0 6px;color:var(--mut);font-weight:600}.cbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.cbox svg{display:block;max-width:none}
+td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
+#login a{font-size:13px;color:var(--pri);text-decoration:none}#login a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style></head><body>
+<div id="login" hidden><div class="card">
+<div class="row"><h2 class="grow" style="margin:0" data-i="title"></h2><select class="langsel" aria-label="Language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
+<p class="mut" id="loginHelp" hidden></p>
+<input id="em" type="email" data-p="email" autocomplete="username"><input id="pw" type="password" data-p="pw" autocomplete="current-password"><input id="pw2" type="password" data-p="pw2" autocomplete="new-password" hidden>
+<button class="p" id="loginBtn" data-i="signin"></button><button class="p" id="regBtn" data-i="regBtn" hidden></button><button class="p" id="resetBtn" data-i="resetBtn" hidden></button><button class="p" id="newpwBtn" data-i="newpwBtn" hidden></button>
+<div class="row" style="justify-content:space-between"><a href="#" id="lnkReg" data-i="regLink"></a><a href="#" id="lnkForgot" data-i="forgotLink"></a><a href="#" id="lnkBack" data-i="backLink" hidden></a></div></div></div>
+
+<div id="app" hidden>
+<header><h1><span data-i="title"></span> <small>· <span data-i="sub"></span></small></h1><span class="chip" id="roleTag"></span><small id="who"></small>
+<select class="langsel" aria-label="Language"><option value="en">English</option><option value="km">ខ្មែរ</option></select><button class="s" id="logout" data-i="signout"></button></header>
+<main>
+<div id="banner" class="banner" hidden></div>
+<div class="tabs"><button data-t="up" class="on" data-i="tUp"></button><button data-t="hist" data-i="tHist"></button><button data-t="wing" data-i="tWing"></button><button data-t="rep" data-i="tRep"></button><button data-t="log" data-i="tLog"></button><button data-t="set" data-i="tSet"></button></div>
+
+<section id="t-up">
+<div class="card"><h2 data-i="howTitle"></h2><ol class="mut" style="margin:0;padding-left:20px;line-height:1.8"><li data-h="how1"></li><li data-h="how2"></li><li data-h="how3"></li><li data-h="how4"></li></ol></div>
+<div class="card"><h2 data-i="upTitle"></h2>
+<div class="row"><label class="p"><span data-i="chooseFile"></span><input id="file" type="file" accept=".xls,.xlsx,.html,.htm" hidden></label>
+<span class="mut" data-i="allowEq"></span>
+<select id="mode"><option value="total" data-i="modeTotal"></option><option value="snack" data-i="modeSnack"></option></select></div></div>
+<div id="prev" class="card" hidden>
+<h2 id="evTitle"></h2><div class="meta" id="evMeta"></div>
+<div class="stats" id="stats"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th data-i="hName"></th><th data-i="hSex"></th><th data-i="hVillage"></th><th data-i="hCommune"></th><th data-i="hWing"></th><th data-i="hD1"></th><th data-i="hD2"></th><th class="n" data-i="hAllow"></th><th data-i="hCheck"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row" style="margin-top:12px"><button class="p" id="save" data-i="save"></button><span class="mut" id="saveMsg"></span><span id="misUp"></span></div>
+</div></section>
+
+<section id="t-hist" hidden><div class="card">
+<div class="row" style="margin-bottom:10px"><input type="text" id="q" class="grow" data-p="phEv">
+<button class="p" id="prevBtn" data-i="prevBtn"></button><button class="s" id="dlC" data-i="rawCsv"></button><button class="s d adm" id="del" data-i="del"></button></div>
+<div class="wrap"><table><thead><tr><th><input type="checkbox" id="all"></th><th data-i="hEvent"></th><th data-i="hTitle"></th><th data-i="hDates"></th><th class="n" data-i="hPeople"></th><th class="n" data-i="hTot"></th><th data-i="hStatus"></th><th data-i="hUp"></th></tr></thead><tbody id="evs"></tbody></table></div>
+<p class="mut" data-i="histHelp"></p>
+</div>
+<div id="pv" class="card" hidden><div class="row"><h2 class="grow" style="margin:0" data-i="pvTitle"></h2><button class="s" id="dlB" data-i="dlBank"></button><button class="p" id="dlX" data-i="dlExcel"></button></div>
+<div class="stats" id="pvStats"></div><div id="pvWarn"></div>
+<div class="wrap"><table><thead><tr><th data-i="hNo2"></th><th data-i="hPartner"></th><th data-i="hSex"></th><th data-i="hPhone"></th><th data-i="hWingNo"></th><th data-i="hWingName"></th><th class="n" data-i="hAllow"></th><th data-i="hChecking"></th><th data-i="hAcct"></th><th data-i="hPhoneCo"></th><th></th></tr></thead><tbody id="pvrows"></tbody></table></div>
+<p class="mut" data-i="pvNote"></p></div></section>
+
+<section id="t-wing" hidden><div class="card"><h2 data-i="wAddTitle"></h2>
+<div class="f"><input type="text" id="w_no" data-p="phWingNo"><input type="text" id="w_kh" data-p="phKh"><select id="w_g"><option>ស្រី</option><option>ប្រុស</option></select><input type="text" id="w_ph" data-p="phPhone"><input type="text" id="w_en" data-p="phAcct"><input type="text" id="w_cur" value="KHR"></div>
+<div class="row"><button class="p" id="w_save" data-i="wSave"></button><button class="s" id="w_clr" data-i="wClear"></button><span class="grow"></span>
+<button class="s" id="w_csv" data-i="wCsv"></button><label class="s" style="padding:9px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer"><span data-i="wImport"></span><input id="w_imp" type="file" accept=".xlsx" hidden></label></div>
+<p class="mut" data-h="wHelp"></p></div>
+<div id="w_res" class="card" hidden></div>
+<div class="card" id="mis"><div class="row"><h2 class="grow" style="margin:0" data-i="misTitle"></h2><button class="p" id="mis_scan" data-i="misScan"></button></div>
+<p class="mut" data-i="misHelp"></p><div id="mis_body"></div></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input type="text" id="w_q" class="grow" data-p="phWQ"><span class="mut" id="w_n"></span></div>
+<div class="wrap"><table><thead><tr><th data-i="hWing"></th><th data-i="hKh"></th><th data-i="hGender"></th><th data-i="hPhone"></th><th data-i="hAcctName"></th><th data-i="hCur"></th><th></th></tr></thead><tbody id="w_rows"></tbody></table></div></div></section>
+
+<section id="t-rep" hidden><div class="card">
+<div class="row"><label class="row" style="gap:6px"><span data-i="rYear"></span><select id="r_year"></select></label>
+<label class="row" style="gap:6px"><span data-i="rBasis"></span><select id="r_basis"><option value="paid" data-i="bPaid"></option><option value="checked" data-i="bChecked"></option><option value="all" data-i="bAll"></option></select></label>
+<span class="grow"></span><button class="p" id="r_x" data-i="rExport"></button></div>
+<p class="mut" style="margin:8px 0 0" data-i="rNote"></p>
+<div class="stats" id="r_stats"></div>
+<div class="charts"><div><h3 data-i="rMonthly"></h3><div class="cbox" id="r_c1"></div></div><div><h3 data-i="rCommune"></h3><div class="cbox" id="r_c2"></div></div></div>
+<h3 style="font-size:13px;color:var(--mut);margin:14px 0 6px" data-i="rMatrix"></h3>
+<div class="wrap" style="max-height:none"><table id="r_tbl"></table></div></div></section>
+
+<section id="t-log" hidden><div class="card">
+<div class="row" style="margin-bottom:10px"><select id="l_f"><option value="all" data-i="lAll"></option><option value="wing" data-i="lWing"></option><option value="event" data-i="lEvent"></option><option value="role" data-i="lRole"></option><option value="export" data-i="lExp"></option></select>
+<input type="text" id="l_q" class="grow" data-p="lSearch"><button class="s" id="l_r" data-i="lRefresh"></button></div>
+<div class="wrap" style="max-height:560px"><table><thead><tr><th data-i="hWhen"></th><th data-i="hWho"></th><th data-i="hAction"></th><th data-i="hWhat"></th><th data-i="hDetail"></th></tr></thead><tbody id="l_rows"></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="s" id="l_more" data-i="lMore" hidden></button><span class="mut" data-i="lNote"></span></div></div></section>
+
+<section id="t-set" hidden>
+<div class="card"><h2 data-i="sTplTitle"></h2>
+<p data-h="sTplHtml"></p>
+<div class="row"><label class="p adm"><span data-i="sTplUp"></span><input id="tpl" type="file" accept=".xlsx" hidden></label><span id="tplSt" class="mut"></span></div></div>
+<div class="card adm"><h2 data-i="sBankTitle"></h2><p class="mut" data-i="sBankHelp"></p><div id="bk"></div>
+<div class="row" style="margin-top:10px"><button class="s" id="bk_add" data-i="bAdd"></button><span class="grow"></span><button class="s" id="bk_reset" data-i="bReset"></button><button class="p" id="bk_save" data-i="bSave"></button></div></div>
+<div class="card adm"><h2 data-i="sRolesTitle"></h2><p class="mut" data-i="sRolesHelp"></p>
+<div class="wrap" style="max-height:340px"><table><thead><tr><th data-i="email"></th><th data-i="hRole"></th><th data-i="hStatus"></th><th></th></tr></thead><tbody id="rl"></tbody></table></div>
+<div class="row" style="margin-top:10px;align-items:flex-start"><textarea id="r_em" rows="2" class="grow" data-p="rEmails" style="min-width:240px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><select id="r_role"><option value="officer" data-i="officer"></option><option value="admin" data-i="admin"></option></select><button class="p" id="r_add" data-i="rAdd"></button></div></div>
+<p class="mut" id="noSet" hidden data-i="onlyAdminSettings"></p>
+</section>
+</main></div><div id="toast"></div>
+
+<script>
+const SUPABASE_URL='https://sageimjpqiadajxosdem.supabase.co', SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNhZ2VpbWpwcWlhZGFqeG9zZGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk1OTQsImV4cCI6MjExMjE2NTU5NH0.VK9gOjUk1pcRddKCLRajCN3eZCA9bLd_WgYl-Tm7XRw', TPL='partner_payment_template.xlsx';
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ fmt=n=>Number(n||0).toLocaleString('en-US'),num=s=>parseFloat(String(s).replace(/[^0-9.\-]/g,''))||0,
+ today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const RECOVERY=/type=recovery/.test(location.hash),APP_URL=location.origin+location.pathname;
+let team=[],hasAdmin=true,parsed=null,events=[],master=[],mmap={},sess='',pv=null,retTab='',wImp=null,roles=[],role='officer',legacy=false,
+ bank=null,bankEd=null,rep=null,repCache={},logRows=[],logLimit=300,tplDate=undefined,yearTouched=false,mis=null;
+const isAdmin=()=>legacy||role==='admin';
+const T={en:{
+title:'Partner Payment System',sub:'Mongkol Borei II AP',signin:'Sign in',email:'Email',pw:'Password',signout:'Sign out',admin:'Admin',officer:'Officer',
+tUp:'1 · Upload',tHist:'2 · History & Download',tWing:'3 · Wing Accounts',tRep:'Monthly report',tLog:'Change log',tSet:'Setup',
+howTitle:'How to use',
+how1:'<b>Upload</b> the validated participant list from the PAR system and check the preview.',
+how2:'If a row says <b>Not in Wing list</b>, press <b>Add Wing</b> and type the account name.',
+how3:'<b>Save</b>. The payment preview opens: check the red rows and the total.',
+how4:'Press <b>Download Excel</b> and send it for checking. In History, set the status to <b>Checked</b>. Only an admin can set <b>Paid</b>.',
+upTitle:'Upload validated participant list',chooseFile:'Choose participant_export file',allowEq:'Allowance =',modeTotal:'Total column (per diem)',modeSnack:'Total + Snack Allowance',
+mProject:'Project',mArea:'Area',mLocation:'Location',mDates:'Dates',mFac:'Facilitator',mFile:'File',
+sParts:'Participants',sPay:'To be paid',sTotal:'Total allowance (KHR)',sNotIn:'Not in Wing list',sErr:'Errors',sWarn:'Warnings',
+hName:'Name',hSex:'Sex',hVillage:'Village',hCommune:'Commune',hWing:'Wing #',hD1:'Day 1',hD2:'Day 2',hAllow:'Allowance',hCheck:'Check',
+fNoWing:'No Wing #',fLead:'Added leading 0',fLen:'Check length',fDupW:'Duplicate Wing #',fNotIn:'Not in Wing list',fAlso:'Also paid in {0}',fNoPay:'No payment',ok:'OK',
+addWing:'Add Wing',save:'Save to database',saving:'Saving…',savedMsg:'Saved ✔ — go to History & Download',
+cannotRead:'Cannot read file: {0}',
+errConfirm:'{0} row(s) have no Wing #. They will be saved but left out of the Excel. Continue?',
+replaceConfirm:'Event {0} is already saved. Replace it with this file? Its status goes back to Uploaded.',
+replacePaid:'Event {0} is already marked Paid. Replacing it cannot be undone. Continue?',
+paidLocked:'Event {0} is Paid. Only an admin can replace it.',
+savedToast:'Saved {0} participants for {1}',saveFail:'Save failed: {0}',
+dupToast:'{0} participant(s) were already paid in another event on the same dates',
+phEv:'Search event code, title, date…',prevBtn:'Preview payment list',rawCsv:'⬇ Raw CSV',del:'Delete',
+hEvent:'Event code',hTitle:'Title',hDates:'Dates',hPeople:'People',hTot:'Total (KHR)',hStatus:'Status',hUp:'Uploaded',noEv:'No events yet',
+histHelp:'Select one or more events, then preview. Allowances are added up per Wing #. You download the Excel from the preview.',
+st_Uploaded:'Uploaded',st_Checked:'Checked',st_Paid:'Paid',paidOn:'Paid on {0}',pickOne:'Select at least one event',
+delConfirm:'Delete {0} event(s) and their participants permanently?',deleted:'Deleted',adminOnly:'Only an admin can do this',paidConfirm:'Mark {0} as Paid?',
+pvTitle:'Payment preview',dlExcel:'⬇ Download Excel',dlBank:'⬇ Bank file',hNo2:'No.',hPartner:'Partner Name',hPhone:'Phone',hWingNo:'WING #',hWingName:'WING Name',hAcct:'Account Name',hPhoneCo:'Phone Co.',hChecking:'Checking',
+correct:'Correct',wrong:'Wrong',unknown:'Un-Known',addWingAcct:'Add Wing account',
+pvNote:"Same logic as the workbook's Payment List (no Wing fee). Red rows have no Wing account yet: add it, and the preview refreshes.",
+sPayees:'Payees',sTotalPay:'Total to pay (KHR)',sUnk:'Unknown Wing accounts',
+wUnknown:'{0} Wing # not in the Wing account list. Add them in the red rows below, otherwise Name, Sex and Phone will be blank in the Excel.',
+wSkipped:'{0} paid participant(s) have no Wing # and are left out.',w300:'More than 300 payees: the Payment List sheet only has 300 rows.',
+typeAcct:'Type the account name as shown in Wing, then Save',
+needTpl:'Upload the Excel template first (Setup tab)',tplMax:'Template Data Entry holds 999 rows max; you selected {0}',wingMax:'Wing list is longer than the template (4,999)',xlReady:'Excel ready — {0} rows, {1} Wing accounts',
+wAddTitle:'Add or update a Wing account',phWingNo:'Wing # (account or phone)',phKh:'Khmer name',phPhone:'Phone number',phAcct:'Account name (as in Wing)',wSave:'Save account',wClear:'Clear',wCsv:'⬇ Wing list (CSV)',wImport:'Import new Wing accounts from Excel',
+wHelp:'Saving here updates an existing Wing # or adds a new one. <b>Import</b> reads the <i>Update Wing Info</i> sheet of any Partner Payment workbook and adds only the Wing accounts that are new. Accounts already in the database and repeated rows are skipped.',
+phWQ:'Search Wing #, name, phone…',wCount:'{0} of {1} accounts',hKh:'Khmer name',hGender:'Gender',hAcctName:'Account name',hCur:'Cur.',edit:'Edit',noWing:'No Wing accounts yet — use Import from Excel',
+wReq:'Wing # and Account name are required',wUpd:'Wing account updated',wAdded:'Wing account added',wDelConfirm:'Delete Wing account {0}?',
+iTotal:'Wing accounts in file',iNew:'New',iDupDb:'Already in database (skipped)',iDupFile:'Repeated in file (removed)',addN:'Add {0} new accounts',cancel:'Cancel',
+nothingNew:'Nothing new to add: every Wing account in this file is already in the database.',addedN:'Added {0} new Wing accounts',
+noWingSheet:'No Wing accounts found: the file needs an "Update Wing Info" sheet (Wing # in column E)',
+rYear:'Year',rAllYears:'All years',rBasis:'Count',bPaid:'Paid events only',bChecked:'Checked and Paid',bAll:'All uploaded events',rExport:'⬇ Excel report',
+rNote:'Month = the day the event was marked Paid. Events not yet paid use their end date.',rMonthly:'Total per month',rCommune:'Total per commune',rMatrix:'Month × commune',
+rTotal:'Total (KHR)',rEvents:'Events',rPays:'Payments',rEmpty:'No events match these filters',hMonth:'Month',noCommune:'(no commune)',rLoading:'Loading…',
+months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+lAll:'All changes',lWing:'Wing accounts',lEvent:'Events',lRole:'Roles',lExp:'Downloads',lSearch:'Search…',lRefresh:'Refresh',lMore:'Show older',
+hWhen:'When',hWho:'Who',hAction:'Action',hWhat:'What',hDetail:'Details',
+a_add:'Added',a_edit:'Edited',a_delete:'Deleted',a_upload:'Uploaded',a_replace:'Replaced',a_status:'Status',a_roleset:'Role set',a_roleremove:'Role removed',a_excel:'Excel',a_bank:'Bank file',
+e_wing:'Wing account',e_event:'Event',e_role:'User',e_export:'Download',
+lEmpty:'No changes recorded yet',lNote:'Every change to Wing accounts, events and roles is recorded by the database itself. Nobody can edit or remove these lines from this app.',
+dEvent:'{0} people · {1} KHR',dRep:'{0} → {1} people · {2} → {3} KHR',dExp:'{0} payees · {1} KHR',
+f_wing_no:'Wing #',f_khmer_name:'Khmer name',f_gender:'Gender',f_phone:'Phone',f_account_name:'Account name',f_currency:'Currency',
+misTitle:'Missing Wing accounts',misScan:'Find missing accounts',
+misHelp:'Finds every Wing # that is not in the Wing list, in events not yet Paid and in the file you just uploaded. Look them all up in Wing in one go, then paste the names here (or type them in the table) and save them all at once.',
+misNone:'No missing Wing accounts',misCount:'{0} missing Wing accounts',misCopy:'Copy numbers',misCopied:'Copied {0} numbers',misCsv:'⬇ List (CSV)',misPaste:'Paste names',
+misPasteHelp:'Paste two columns from Excel or Wing: Wing # then account name. One account per line.',misApply:'Fill names',misFilled:'Filled {0} of {1}',
+misSave:'Save {0} filled accounts',misSaved:'Saved {0} Wing accounts',misGo:'Fill {0} missing Wing accounts',hEvents:'Events',hAcctFill:'Account name (as in Wing)',misUnsaved:'(not saved yet)',misNoName:'Type or paste at least one account name',
+sTplTitle:'Excel template',
+sTplHtml:'Upload <b>Partner_Payment_Checking_FY26…xlsx</b> once. Every download is built from it, so formulas, checks and the Wing master list stay intact. New Wing accounts found inside it are added to the database automatically; ones already there are skipped.',
+sTplUp:'Upload / replace template',tplStored:'✔ Template stored · updated {0}',tplNone:'No template uploaded yet',
+tplDone:'Template saved · {0} new Wing accounts added, {1} already existed',tplWingFail:'Template saved, but Wing accounts could not be read: {0}',
+sBankTitle:'Bank file format',
+sBankHelp:'Set the columns your bank or Wing bulk-payment upload expects: header name, what goes in it, and the order. The file is built from the payment preview (History tab) and only when every selected event is Checked or Paid.',
+bType:'File type',bHeader:'Include header row',bCol:'Column header',bSrc:'Content',bText:'Fixed text',bAdd:'+ Add column',bSave:'Save format',bSaved:'Bank file format saved',bReset:'Reset to default',
+src_seq:'Row number',src_wing_no:'Wing account #',src_account_name:'Account name',src_khmer_name:'Khmer name',src_phone:'Phone',src_amount:'Amount (KHR)',src_currency:'Currency',src_text:'Fixed text',
+bTextHint:'For fixed text, {events} = event codes and {date} = today',
+bankNeed:'A bank file needs every selected event to be Checked or Paid',bankUnknown:'Add the {0} unknown Wing account(s) first. A bank file cannot contain unknown accounts.',
+bankConfirm:'Create bank file for {0} payees, total {1} KHR?',bankReady:'Bank file ready — {0} payees',bankEmpty:'Nothing to pay',
+ sRolesTitle:'Team roles',
+regLink:'Create account (first time)',forgotLink:'Forgot password',backLink:'Back to sign in',regBtn:'Create account',pw2:'Repeat password',resetBtn:'Send reset link',newpwBtn:'Save new password',
+regHelp:'Use the email your admin added for you, then choose your own password.',resetHelp:'Enter your email and we will send a link to choose a new password.',newpwHelp:'Choose a new password.',
+pwShort:'Password must be at least 8 characters',pwMismatch:'The two passwords do not match',regDenied:'This email has not been added by an admin yet. Ask your admin to add it in Setup.',
+regCheckMail:'Account created. Check your inbox ({0}) and click the confirmation link, then sign in.',alreadyReg:'This email already has an account. Use Forgot password if you cannot sign in.',resetSent:'If this email has an account, a link to choose a new password has been sent.',pwSaved:'Password saved',
+hStatus:'Login',stNone:'Not signed up yet',stWait:'Waiting for email confirmation',stNever:'Account created, not signed in yet',stLast:'Last sign-in {0}',stNoRole:'Has a login but no role (works as officer)',
+rEmails:'One or more emails (separate with space, comma or new line)',rolesSaved:'Saved {0} emails',
+sRolesHelp:'Add each team member\'s email and choose a role. The person then opens the app, clicks Create account and chooses their own password. Only emails added here can create an account. Officers can upload events, mark them Checked and manage Wing accounts. Admins can also mark Paid, delete events and Wing accounts, change the template and manage this list. Only admins can see this list.',
+hRole:'Role',rAdd:'Add / update',rRemove:'Remove',roleSaved:'Role saved',roleRemoved:'Role removed',roleConfirm:'Remove the role for {0}? They become an officer.',
+noAdminBanner:'No admin is set yet. Run schema_v2.sql in Supabase (with your email) so someone can mark events Paid.',
+needSql:'Roles are not set up yet: run schema_v2.sql in Supabase → SQL Editor. Until then everyone has full access.',
+runSql:'run schema_v2.sql in Supabase',onlyAdminSettings:'Only an admin can change settings.'
+},km:{
+title:'ប្រព័ន្ធបង់ប្រាក់ដៃគូ',sub:'កម្មវិធីតំបន់ មង្គលបូរី ២',signin:'ចូលប្រើប្រាស់',email:'អ៊ីមែល',pw:'ពាក្យសម្ងាត់',signout:'ចាកចេញ',admin:'អ្នកគ្រប់គ្រង',officer:'មន្ត្រី',
+tUp:'១ · ផ្ទុកឡើង',tHist:'២ · ប្រវត្តិ និងទាញយក',tWing:'៣ · គណនី Wing',tRep:'របាយការណ៍ប្រចាំខែ',tLog:'កំណត់ត្រាការផ្លាស់ប្តូរ',tSet:'ការកំណត់',
+howTitle:'របៀបប្រើប្រាស់',
+how1:'<b>ផ្ទុកឡើង</b>បញ្ជីអ្នកចូលរួមដែលបានបញ្ជាក់ពីប្រព័ន្ធ PAR រួចពិនិត្យមើលជាមុន។',
+how2:'ប្រសិនបើជួរណាសរសេរថា <b>មិនមានក្នុងបញ្ជី Wing</b> សូមចុច <b>បន្ថែម Wing</b> រួចវាយឈ្មោះគណនី។',
+how3:'ចុច <b>រក្សាទុក</b>។ ការមើលការបង់ប្រាក់ជាមុននឹងបើក៖ សូមពិនិត្យជួរពណ៌ក្រហម និងចំនួនសរុប។',
+how4:'ចុច <b>ទាញយក Excel</b> ហើយផ្ញើទៅពិនិត្យ។ នៅក្នុងប្រវត្តិ សូមដាក់ស្ថានភាពជា <b>បានត្រួតពិនិត្យ</b>។ មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចដាក់ <b>បានបង់</b>។',
+upTitle:'ផ្ទុកឡើងបញ្ជីអ្នកចូលរួមដែលបានបញ្ជាក់',chooseFile:'ជ្រើសរើសឯកសារ participant_export',allowEq:'ប្រាក់ឧបត្ថម្ភ =',modeTotal:'ជួរសរុប (ប្រាក់ឧបត្ថម្ភប្រចាំថ្ងៃ)',modeSnack:'សរុប + ប្រាក់អាហារសម្រន់',
+mProject:'គម្រោង',mArea:'តំបន់',mLocation:'ទីកន្លែង',mDates:'កាលបរិច្ឆេទ',mFac:'អ្នកសម្របសម្រួល',mFile:'ឯកសារ',
+sParts:'អ្នកចូលរួម',sPay:'ត្រូវបង់',sTotal:'ប្រាក់ឧបត្ថម្ភសរុប (រៀល)',sNotIn:'មិនមានក្នុងបញ្ជី Wing',sErr:'កំហុស',sWarn:'ការព្រមាន',
+hName:'ឈ្មោះ',hSex:'ភេទ',hVillage:'ភូមិ',hCommune:'ឃុំ',hWing:'លេខ Wing',hD1:'ថ្ងៃទី ១',hD2:'ថ្ងៃទី ២',hAllow:'ប្រាក់ឧបត្ថម្ភ',hCheck:'ការត្រួតពិនិត្យ',
+fNoWing:'គ្មានលេខ Wing',fLead:'បានបន្ថែមលេខ 0 ខាងមុខ',fLen:'ពិនិត្យប្រវែងលេខ',fDupW:'លេខ Wing ស្ទួន',fNotIn:'មិនមានក្នុងបញ្ជី Wing',fAlso:'បានបង់រួចក្នុង {0}',fNoPay:'មិនមានការបង់',ok:'ត្រឹមត្រូវ',
+addWing:'បន្ថែម Wing',save:'រក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ',saving:'កំពុងរក្សាទុក…',savedMsg:'បានរក្សាទុក ✔ — សូមទៅកាន់ ប្រវត្តិ និងទាញយក',
+cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',
+errConfirm:'{0} ជួរគ្មានលេខ Wing។ ជួរទាំងនោះនឹងត្រូវរក្សាទុក ប៉ុន្តែមិនដាក់ក្នុង Excel ទេ។ បន្តដែរឬទេ?',
+replaceConfirm:'សកម្មភាព {0} បានរក្សាទុករួចហើយ។ ជំនួសដោយឯកសារនេះឬ? ស្ថានភាពនឹងត្រឡប់ទៅជា បានផ្ទុកឡើង។',
+replacePaid:'សកម្មភាព {0} ត្រូវបានដាក់ថា បានបង់ រួចហើយ។ ការជំនួសមិនអាចត្រឡប់វិញបានទេ។ បន្តដែរឬទេ?',
+paidLocked:'សកម្មភាព {0} បានបង់រួច។ មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចជំនួសបាន។',
+savedToast:'បានរក្សាទុកអ្នកចូលរួម {0} នាក់ សម្រាប់ {1}',saveFail:'រក្សាទុកមិនបានសម្រេច៖ {0}',
+dupToast:'អ្នកចូលរួម {0} នាក់ ត្រូវបានបង់រួចហើយក្នុងសកម្មភាពផ្សេងនៅថ្ងៃដូចគ្នា',
+phEv:'ស្វែងរកលេខកូដសកម្មភាព ចំណងជើង កាលបរិច្ឆេទ…',prevBtn:'មើលបញ្ជីបង់ប្រាក់ជាមុន',rawCsv:'⬇ CSV ដើម',del:'លុប',
+hEvent:'លេខកូដសកម្មភាព',hTitle:'ចំណងជើង',hDates:'កាលបរិច្ឆេទ',hPeople:'ចំនួនអ្នក',hTot:'សរុប (រៀល)',hStatus:'ស្ថានភាព',hUp:'ផ្ទុកឡើង',noEv:'មិនទាន់មានសកម្មភាពទេ',
+histHelp:'ជ្រើសរើសសកម្មភាពមួយ ឬច្រើន រួចមើលជាមុន។ ប្រាក់ឧបត្ថម្ភត្រូវបូកបញ្ចូលគ្នាតាមលេខ Wing។ អ្នកទាញយក Excel ពីទំព័រមើលជាមុន។',
+st_Uploaded:'បានផ្ទុកឡើង',st_Checked:'បានត្រួតពិនិត្យ',st_Paid:'បានបង់',paidOn:'បានបង់ថ្ងៃ {0}',pickOne:'សូមជ្រើសរើសសកម្មភាពយ៉ាងតិចមួយ',
+delConfirm:'លុបសកម្មភាព {0} និងអ្នកចូលរួមរបស់វាជាអចិន្ត្រៃយ៍ឬ?',deleted:'បានលុប',adminOnly:'មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចធ្វើបាន',paidConfirm:'ដាក់ {0} ថា បានបង់ ឬ?',
+pvTitle:'ការមើលការបង់ប្រាក់ជាមុន',dlExcel:'⬇ ទាញយក Excel',dlBank:'⬇ ឯកសារធនាគារ',hNo2:'ល.រ',hPartner:'ឈ្មោះដៃគូ',hPhone:'ទូរស័ព្ទ',hWingNo:'លេខ WING',hWingName:'ឈ្មោះ WING',hAcct:'ឈ្មោះគណនី',hPhoneCo:'ក្រុមហ៊ុនទូរស័ព្ទ',hChecking:'ការត្រួតពិនិត្យ',
+correct:'ត្រឹមត្រូវ',wrong:'ខុស',unknown:'មិនស្គាល់',addWingAcct:'បន្ថែមគណនី Wing',
+pvNote:'ដូចគ្នានឹងបញ្ជីបង់ប្រាក់ក្នុង workbook (គ្មានថ្លៃសេវា Wing)។ ជួរក្រហមមិនទាន់មានគណនី Wing៖ សូមបន្ថែម នោះការមើលជាមុននឹងធ្វើបច្ចុប្បន្នភាព។',
+sPayees:'អ្នកទទួលប្រាក់',sTotalPay:'ចំនួនត្រូវបង់សរុប (រៀល)',sUnk:'គណនី Wing មិនស្គាល់',
+wUnknown:'លេខ Wing {0} មិនមានក្នុងបញ្ជីគណនី Wing។ សូមបន្ថែមក្នុងជួរក្រហមខាងក្រោម បើមិនដូច្នោះទេ ឈ្មោះ ភេទ និងទូរស័ព្ទនឹងនៅទទេក្នុង Excel។',
+wSkipped:'អ្នកចូលរួមដែលត្រូវបង់ {0} នាក់ គ្មានលេខ Wing ហើយត្រូវបានលើកចេញ។',w300:'អ្នកទទួលប្រាក់ច្រើនជាង ៣០០ នាក់៖ សន្លឹកបញ្ជីបង់ប្រាក់មានតែ ៣០០ ជួរប៉ុណ្ណោះ។',
+typeAcct:'សូមវាយឈ្មោះគណនីដូចក្នុង Wing រួចចុចរក្សាទុក',
+needTpl:'សូមផ្ទុកឡើងឯកសារគំរូ Excel ជាមុនសិន (ផ្ទាំងការកំណត់)',tplMax:'Data Entry ក្នុងគំរូទុកបានអតិបរមា ៩៩៩ ជួរ ប៉ុន្តែអ្នកបានជ្រើស {0}',wingMax:'បញ្ជី Wing វែងជាងគំរូ (៤,៩៩៩)',xlReady:'Excel រួចរាល់ — {0} ជួរ គណនី Wing {1}',
+wAddTitle:'បន្ថែម ឬកែប្រែគណនី Wing',phWingNo:'លេខ Wing (គណនី ឬទូរស័ព្ទ)',phKh:'ឈ្មោះជាអក្សរខ្មែរ',phPhone:'លេខទូរស័ព្ទ',phAcct:'ឈ្មោះគណនី (ដូចក្នុង Wing)',wSave:'រក្សាទុកគណនី',wClear:'សម្អាត',wCsv:'⬇ បញ្ជី Wing (CSV)',wImport:'នាំចូលគណនី Wing ថ្មីពី Excel',
+wHelp:'ការរក្សាទុកនៅទីនេះនឹងកែប្រែលេខ Wing ដែលមានស្រាប់ ឬបន្ថែមលេខថ្មី។ <b>នាំចូល</b> អានសន្លឹក <i>Update Wing Info</i> នៃ workbook បង់ប្រាក់ដៃគូណាមួយ ហើយបន្ថែមតែគណនី Wing ថ្មីប៉ុណ្ណោះ។ គណនីដែលមានក្នុងមូលដ្ឋានទិន្នន័យរួចហើយ និងជួរដែលស្ទួន នឹងត្រូវរំលង។',
+phWQ:'ស្វែងរកលេខ Wing ឈ្មោះ ទូរស័ព្ទ…',wCount:'{0} ក្នុងចំណោម {1} គណនី',hKh:'ឈ្មោះខ្មែរ',hGender:'ភេទ',hAcctName:'ឈ្មោះគណនី',hCur:'រូបិយប័ណ្ណ',edit:'កែប្រែ',noWing:'មិនទាន់មានគណនី Wing ទេ — សូមប្រើ នាំចូលពី Excel',
+wReq:'ត្រូវការលេខ Wing និងឈ្មោះគណនី',wUpd:'បានកែប្រែគណនី Wing',wAdded:'បានបន្ថែមគណនី Wing',wDelConfirm:'លុបគណនី Wing {0} ឬ?',
+iTotal:'គណនី Wing ក្នុងឯកសារ',iNew:'ថ្មី',iDupDb:'មានក្នុងមូលដ្ឋានទិន្នន័យរួច (រំលង)',iDupFile:'ស្ទួនក្នុងឯកសារ (បានដកចេញ)',addN:'បន្ថែមគណនីថ្មី {0}',cancel:'បោះបង់',
+nothingNew:'គ្មានអ្វីថ្មីត្រូវបន្ថែមទេ៖ គណនី Wing ទាំងអស់ក្នុងឯកសារនេះមានក្នុងមូលដ្ឋានទិន្នន័យរួចហើយ។',addedN:'បានបន្ថែមគណនី Wing ថ្មី {0}',
+noWingSheet:'រកមិនឃើញគណនី Wing ទេ៖ ឯកសារត្រូវមានសន្លឹក "Update Wing Info" (លេខ Wing នៅជួរឈរ E)',
+rYear:'ឆ្នាំ',rAllYears:'គ្រប់ឆ្នាំ',rBasis:'រាប់',bPaid:'សកម្មភាពដែលបានបង់ប៉ុណ្ណោះ',bChecked:'បានត្រួតពិនិត្យ និងបានបង់',bAll:'សកម្មភាពដែលបានផ្ទុកឡើងទាំងអស់',rExport:'⬇ របាយការណ៍ Excel',
+rNote:'ខែ = ថ្ងៃដែលសកម្មភាពត្រូវបានដាក់ថា បានបង់។ សកម្មភាពមិនទាន់បង់ប្រើកាលបរិច្ឆេទបញ្ចប់។',rMonthly:'សរុបតាមខែ',rCommune:'សរុបតាមឃុំ',rMatrix:'ខែ × ឃុំ',
+rTotal:'សរុប (រៀល)',rEvents:'សកម្មភាព',rPays:'ចំនួនបង់',rEmpty:'គ្មានសកម្មភាពត្រូវនឹងតម្រងទាំងនេះទេ',hMonth:'ខែ',noCommune:'(គ្មានឃុំ)',rLoading:'កំពុងផ្ទុក…',
+months:['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'],
+lAll:'ការផ្លាស់ប្តូរទាំងអស់',lWing:'គណនី Wing',lEvent:'សកម្មភាព',lRole:'តួនាទី',lExp:'ការទាញយក',lSearch:'ស្វែងរក…',lRefresh:'ផ្ទុកឡើងវិញ',lMore:'បង្ហាញចាស់ជាងនេះ',
+hWhen:'ពេលវេលា',hWho:'អ្នកធ្វើ',hAction:'ប្រតិបត្តិការ',hWhat:'អ្វី',hDetail:'ព័ត៌មានលម្អិត',
+a_add:'បានបន្ថែម',a_edit:'បានកែប្រែ',a_delete:'បានលុប',a_upload:'បានផ្ទុកឡើង',a_replace:'បានជំនួស',a_status:'ស្ថានភាព',a_roleset:'កំណត់តួនាទី',a_roleremove:'ដកតួនាទី',a_excel:'Excel',a_bank:'ឯកសារធនាគារ',
+e_wing:'គណនី Wing',e_event:'សកម្មភាព',e_role:'អ្នកប្រើ',e_export:'ការទាញយក',
+lEmpty:'មិនទាន់មានការកត់ត្រាទេ',lNote:'រាល់ការផ្លាស់ប្តូរគណនី Wing សកម្មភាព និងតួនាទី ត្រូវបានកត់ត្រាដោយមូលដ្ឋានទិន្នន័យផ្ទាល់។ គ្មាននរណាអាចកែ ឬលុបបន្ទាត់ទាំងនេះពីកម្មវិធីនេះបានទេ។',
+dEvent:'{0} នាក់ · {1} រៀល',dRep:'{0} → {1} នាក់ · {2} → {3} រៀល',dExp:'អ្នកទទួល {0} នាក់ · {1} រៀល',
+f_wing_no:'លេខ Wing',f_khmer_name:'ឈ្មោះខ្មែរ',f_gender:'ភេទ',f_phone:'ទូរស័ព្ទ',f_account_name:'ឈ្មោះគណនី',f_currency:'រូបិយប័ណ្ណ',
+misTitle:'គណនី Wing ដែលខ្វះ',misScan:'រកគណនីដែលខ្វះ',
+misHelp:'រកលេខ Wing ទាំងអស់ដែលមិនមានក្នុងបញ្ជី Wing ក្នុងសកម្មភាពដែលមិនទាន់បានបង់ និងក្នុងឯកសារដែលទើបផ្ទុកឡើង។ ស្វែងរកទាំងអស់ក្នុង Wing តែម្តង រួចបិទភ្ជាប់ឈ្មោះនៅទីនេះ (ឬវាយក្នុងតារាង) ហើយរក្សាទុកទាំងអស់ព្រមគ្នា។',
+misNone:'គ្មានគណនី Wing ដែលខ្វះទេ',misCount:'ខ្វះគណនី Wing {0}',misCopy:'ចម្លងលេខ',misCopied:'បានចម្លងលេខ {0}',misCsv:'⬇ បញ្ជី (CSV)',misPaste:'បិទភ្ជាប់ឈ្មោះ',
+misPasteHelp:'បិទភ្ជាប់ពីរជួរឈរពី Excel ឬ Wing៖ លេខ Wing រួចឈ្មោះគណនី។ មួយគណនីមួយបន្ទាត់។',misApply:'បំពេញឈ្មោះ',misFilled:'បានបំពេញ {0} ក្នុងចំណោម {1}',
+misSave:'រក្សាទុកគណនីដែលបានបំពេញ {0}',misSaved:'បានរក្សាទុកគណនី Wing {0}',misGo:'បំពេញគណនី Wing ដែលខ្វះ {0}',hEvents:'សកម្មភាព',hAcctFill:'ឈ្មោះគណនី (ដូចក្នុង Wing)',misUnsaved:'(មិនទាន់រក្សាទុក)',misNoName:'សូមវាយ ឬបិទភ្ជាប់ឈ្មោះគណនីយ៉ាងតិចមួយ',
+sTplTitle:'ឯកសារគំរូ Excel',
+sTplHtml:'ផ្ទុកឡើង <b>Partner_Payment_Checking_FY26…xlsx</b> តែម្តង។ រាល់ការទាញយកត្រូវបានបង្កើតពីឯកសារនេះ ដូច្នេះរូបមន្ត ការត្រួតពិនិត្យ និងបញ្ជីគណនី Wing នៅដដែល។ គណនី Wing ថ្មីដែលរកឃើញក្នុងឯកសារនឹងត្រូវបន្ថែមក្នុងមូលដ្ឋានទិន្នន័យដោយស្វ័យប្រវត្តិ ហើយគណនីដែលមានរួចហើយនឹងត្រូវរំលង។',
+sTplUp:'ផ្ទុកឡើង / ជំនួសឯកសារគំរូ',tplStored:'✔ មានឯកសារគំរូ · ធ្វើបច្ចុប្បន្នភាព {0}',tplNone:'មិនទាន់មានឯកសារគំរូទេ',
+tplDone:'បានរក្សាទុកគំរូ · បានបន្ថែមគណនី Wing ថ្មី {0} មានរួចហើយ {1}',tplWingFail:'បានរក្សាទុកគំរូ ប៉ុន្តែមិនអាចអានគណនី Wing បាន៖ {0}',
+sBankTitle:'ទម្រង់ឯកសារធនាគារ',
+sBankHelp:'កំណត់ជួរឈរដែលធនាគារ ឬការផ្ទុកឡើងបង់ប្រាក់ជាកញ្ចប់របស់ Wing ត្រូវការ៖ ឈ្មោះក្បាលជួរ ខ្លឹមសារ និងលំដាប់។ ឯកសារត្រូវបានបង្កើតពីការមើលការបង់ប្រាក់ជាមុន (ផ្ទាំងប្រវត្តិ) ហើយបានតែនៅពេលសកម្មភាពដែលបានជ្រើសទាំងអស់ជា បានត្រួតពិនិត្យ ឬ បានបង់។',
+bType:'ប្រភេទឯកសារ',bHeader:'មានជួរក្បាលតារាង',bCol:'ក្បាលជួរ',bSrc:'ខ្លឹមសារ',bText:'អត្ថបទថេរ',bAdd:'+ បន្ថែមជួរឈរ',bSave:'រក្សាទុកទម្រង់',bSaved:'បានរក្សាទុកទម្រង់ឯកសារធនាគារ',bReset:'ត្រឡប់ទៅលំនាំដើម',
+src_seq:'លេខរៀង',src_wing_no:'លេខគណនី Wing',src_account_name:'ឈ្មោះគណនី',src_khmer_name:'ឈ្មោះខ្មែរ',src_phone:'ទូរស័ព្ទ',src_amount:'ចំនួនទឹកប្រាក់ (រៀល)',src_currency:'រូបិយប័ណ្ណ',src_text:'អត្ថបទថេរ',
+bTextHint:'សម្រាប់អត្ថបទថេរ {events} = លេខកូដសកម្មភាព និង {date} = ថ្ងៃនេះ',
+bankNeed:'ឯកសារធនាគារត្រូវការសកម្មភាពដែលបានជ្រើសទាំងអស់ជា បានត្រួតពិនិត្យ ឬ បានបង់',bankUnknown:'សូមបន្ថែមគណនី Wing មិនស្គាល់ {0} ជាមុនសិន។ ឯកសារធនាគារមិនអាចមានគណនីមិនស្គាល់បានទេ។',
+bankConfirm:'បង្កើតឯកសារធនាគារសម្រាប់អ្នកទទួល {0} នាក់ សរុប {1} រៀលឬ?',bankReady:'ឯកសារធនាគាររួចរាល់ — អ្នកទទួល {0} នាក់',bankEmpty:'គ្មានអ្វីត្រូវបង់ទេ',
+ sRolesTitle:'តួនាទីក្រុមការងារ',
+regLink:'បង្កើតគណនី (លើកដំបូង)',forgotLink:'ភ្លេចពាក្យសម្ងាត់',backLink:'ត្រឡប់ទៅចូលគណនី',regBtn:'បង្កើតគណនី',pw2:'ពាក្យសម្ងាត់ម្តងទៀត',resetBtn:'ផ្ញើតំណកំណត់ឡើងវិញ',newpwBtn:'រក្សាទុកពាក្យសម្ងាត់ថ្មី',
+regHelp:'ប្រើអ៊ីមែលដែលអ្នកគ្រប់គ្រងបានបន្ថែមឱ្យអ្នក រួចជ្រើសរើសពាក្យសម្ងាត់ផ្ទាល់ខ្លួន។',resetHelp:'បញ្ចូលអ៊ីមែលរបស់អ្នក យើងនឹងផ្ញើតំណសម្រាប់ជ្រើសរើសពាក្យសម្ងាត់ថ្មី។',newpwHelp:'សូមជ្រើសរើសពាក្យសម្ងាត់ថ្មី។',
+pwShort:'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ',pwMismatch:'ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ',regDenied:'អ៊ីមែលនេះមិនទាន់ត្រូវបានអ្នកគ្រប់គ្រងបន្ថែមទេ។ សូមស្នើអ្នកគ្រប់គ្រងបន្ថែមវាក្នុងផ្ទាំងការកំណត់។',
+regCheckMail:'បានបង្កើតគណនី។ សូមពិនិត្យប្រអប់សារ ({0}) ហើយចុចតំណបញ្ជាក់ រួចចូលគណនី។',alreadyReg:'អ៊ីមែលនេះមានគណនីរួចហើយ។ ប្រើ ភ្លេចពាក្យសម្ងាត់ ប្រសិនបើចូលមិនបាន។',resetSent:'ប្រសិនបើអ៊ីមែលនេះមានគណនី តំណសម្រាប់ជ្រើសរើសពាក្យសម្ងាត់ថ្មីត្រូវបានផ្ញើហើយ។',pwSaved:'បានរក្សាទុកពាក្យសម្ងាត់',
+hStatus:'គណនីចូល',stNone:'មិនទាន់បង្កើតគណនី',stWait:'កំពុងរង់ចាំការបញ្ជាក់អ៊ីមែល',stNever:'បានបង្កើតគណនី មិនទាន់ចូលប្រើ',stLast:'ចូលចុងក្រោយ {0}',stNoRole:'មានគណនី តែគ្មានតួនាទី (ធ្វើការជាមន្ត្រី)',
+rEmails:'អ៊ីមែលមួយ ឬច្រើន (ដាក់ដកឃ្លា សញ្ញាក្បៀស ឬបន្ទាត់ថ្មី)',rolesSaved:'បានរក្សាទុក {0} អ៊ីមែល',
+sRolesHelp:'បន្ថែមអ៊ីមែលរបស់សមាជិកក្រុម ហើយជ្រើសរើសតួនាទី។ បន្ទាប់មកអ្នកនោះបើកកម្មវិធី ចុច បង្កើតគណនី ហើយកំណត់ពាក្យសម្ងាត់ដោយខ្លួនឯង។ មានតែអ៊ីមែលដែលបានបន្ថែមនៅទីនេះប៉ុណ្ណោះដែលអាចបង្កើតគណនីបាន។ មន្ត្រីអាចផ្ទុកឡើងសកម្មភាព ដាក់ថា បានត្រួតពិនិត្យ និងគ្រប់គ្រងគណនី Wing។ អ្នកគ្រប់គ្រងអាចដាក់ បានបង់ លុបសកម្មភាព និងគណនី Wing ប្តូរឯកសារគំរូ និងគ្រប់គ្រងបញ្ជីនេះ។ មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលឃើញបញ្ជីនេះ។',
+hRole:'តួនាទី',rAdd:'បន្ថែម / កែប្រែ',rRemove:'ដកចេញ',roleSaved:'បានរក្សាទុកតួនាទី',roleRemoved:'បានដកតួនាទី',roleConfirm:'ដកតួនាទីរបស់ {0} ឬ? អ្នកនោះនឹងក្លាយជាមន្ត្រី។',
+noAdminBanner:'មិនទាន់មានអ្នកគ្រប់គ្រងទេ។ សូមដំណើរការ schema_v2.sql ក្នុង Supabase (ជាមួយអ៊ីមែលរបស់អ្នក) ដើម្បីឱ្យមានអ្នកអាចដាក់សកម្មភាពថា បានបង់។',
+needSql:'តួនាទីមិនទាន់បានដំឡើងទេ៖ សូមដំណើរការ schema_v2.sql ក្នុង Supabase → SQL Editor។ រហូតដល់ពេលនោះ អ្នកទាំងអស់មានសិទ្ធិពេញលេញ។',
+runSql:'សូមដំណើរការ schema_v2.sql ក្នុង Supabase',onlyAdminSettings:'មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចប្តូរការកំណត់។'
+}};
+
+const LS=(()=>{try{return window.localStorage}catch(e){return null}})();
+let lang=(LS&&LS.getItem('pp_lang'))||((navigator.language||'').toLowerCase().startsWith('km')?'km':'en');
+const t=(k,...a)=>{let s=(T[lang][k]??T.en[k]??k);a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('.langsel').forEach(s=>s.value=lang);
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ document.title=t('title')+' · MBR2';
+ [drawEvents,drawMaster,renderPv,drawMis,()=>parsed&&render(),()=>rep&&drawRep(),drawLog,drawRoles,drawBank,drawRoleTag,drawTpl,fillYears].forEach(f=>{try{f()}catch(e){}})}
+document.querySelectorAll('.langsel').forEach(s=>s.onchange=()=>{lang=s.value;try{LS&&LS.setItem('pp_lang',lang)}catch(e){}applyLang()});
+function toast(m,e){const x=$('toast');x.textContent=m;x.className='show'+(e?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>x.className='',5000)}
+
+/* ---------- auth, roles & tabs ---------- */
+async function gate(s){$('login').hidden=!!s;$('app').hidden=!s;
+ if(s){sess=s.user.email;$('who').textContent=sess;await loadRole();loadEvents();loadMaster();checkTpl();loadBank()}}
+const MODES={in:['pw','loginBtn','lnkReg','lnkForgot'],reg:['pw','pw2','regBtn','lnkBack'],forgot:['resetBtn','lnkBack'],newpw:['pw','pw2','newpwBtn']},ALLC=['pw','pw2','loginBtn','regBtn','resetBtn','newpwBtn','lnkReg','lnkForgot','lnkBack'];
+let lmode='in';
+function setMode(m){lmode=m;ALLC.forEach(i=>$(i).hidden=!MODES[m].includes(i));$('em').hidden=m==='newpw';
+ $('pw').autocomplete=m==='in'?'current-password':'new-password';$('pw').value='';$('pw2').value='';
+ const h={reg:'regHelp',forgot:'resetHelp',newpw:'newpwHelp'}[m];$('loginHelp').hidden=!h;if(h)$('loginHelp').textContent=t(h)}
+$('lnkReg').onclick=e=>{e.preventDefault();setMode('reg')};$('lnkForgot').onclick=e=>{e.preventDefault();setMode('forgot')};$('lnkBack').onclick=e=>{e.preventDefault();setMode('in')};
+const okMail=v=>/^\S+@\S+\.\S+$/.test(v);
+$('loginBtn').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?toast(error.message,1):gate(data.session)};
+$('regBtn').onclick=async()=>{const email=$('em').value.trim().toLowerCase(),p=$('pw').value;
+ if(!okMail(email))return toast(t('email'),1);if(p.length<8)return toast(t('pwShort'),1);if(p!==$('pw2').value)return toast(t('pwMismatch'),1);
+ const b=$('regBtn');b.disabled=true;
+ try{const{data,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:APP_URL}});
+  if(error)return toast(/database error|saving new user|not allowed/i.test(error.message)?t('regDenied'):error.message,1);
+  if(data.user&&data.user.identities&&!data.user.identities.length)return toast(t('alreadyReg'),1);
+  if(data.session)return gate(data.session);
+  setMode('in');toast(t('regCheckMail',email))}finally{b.disabled=false}};
+$('resetBtn').onclick=async()=>{const email=$('em').value.trim().toLowerCase();if(!okMail(email))return toast(t('email'),1);
+ const b=$('resetBtn');b.disabled=true;try{await sb.auth.resetPasswordForEmail(email,{redirectTo:APP_URL})}catch(x){}finally{b.disabled=false}
+ setMode('in');toast(t('resetSent'))};
+$('newpwBtn').onclick=async()=>{const p=$('pw').value;if(p.length<8)return toast(t('pwShort'),1);if(p!==$('pw2').value)return toast(t('pwMismatch'),1);
+ const{error}=await sb.auth.updateUser({password:p});if(error)return toast(error.message,1);
+ try{history.replaceState(null,'',location.pathname)}catch(x){}toast(t('pwSaved'));const{data:{session}}=await sb.auth.getSession();setMode('in');gate(session)};
+[ 'em','pw','pw2' ].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter'){const b={in:'loginBtn',reg:'regBtn',forgot:'resetBtn',newpw:'newpwBtn'}[lmode];$(b).click()}});
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=false;$('app').hidden=true;setMode('newpw')}});
+$('logout').onclick=async()=>{await sb.auth.signOut();gate(null)};
+async function loadRole(){const em=(sess||'').toLowerCase(),{data,error}=await sb.from('pp_roles').select('*').order('email');
+ legacy=!!error;roles=data||[];role=legacy?'admin':((roles.find(r=>(r.email||'').toLowerCase()===em)||{}).role||'officer');
+  hasAdmin=true;team=[];
+  if(!legacy){const h=await sb.rpc('pp_has_admin');hasAdmin=h.error?roles.some(r=>r.role==='admin'):!!h.data;
+   if(isAdmin()){const tm=await sb.rpc('pp_team');if(!tm.error)team=tm.data||[]}}
+ document.body.classList.toggle('is-admin',isAdmin());drawRoleTag();drawRoles();drawEvents()}
+function drawRoleTag(){const none=!legacy&&!hasAdmin;const lo=document.querySelector('#l_f option[value=role]');if(lo)lo.hidden=!isAdmin();
+ $('roleTag').textContent=legacy?'':t(role);$('banner').hidden=!(legacy||none);$('banner').textContent=legacy?t('needSql'):t('noAdminBanner');
+ $('noSet').hidden=isAdmin()}
+const TABS=['up','hist','wing','rep','log','set'];
+function tab(x,skip){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===x));TABS.forEach(y=>$('t-'+y).hidden=y!==x);
+ if(x==='hist'&&!skip)loadEvents();if(x==='rep')repLoad();if(x==='log')loadLog()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- parse the exported participant list (HTML disguised as .xls) ---------- */
+const normWing=r=>{const d=String(r||'').replace(/\D/g,'');return d&&d[0]!=='0'?'0'+d:d};
+function parseExport(html,fname){
+ const d=new DOMParser().parseFromString(html,'text/html');
+ const L=[...d.querySelectorAll('label')].map(l=>l.textContent.replace(/\s+/g,' ').trim());
+ const after=s=>{const i=(s||'').indexOf('៖');return i<0?(s||'').trim():s.slice(i+1).trim()};
+ const tl=L.find(l=>/E-\d+-\d+-\d+/.test(l))||'', code=(tl.match(/E-\d+-\d+-\d+/)||[fname.replace(/\.\w+$/,'')])[0];
+ const dt=L.join(' ').match(/(\d{4}-\d{2}-\d{2})\D+(\d{4}-\d{2}-\d{2})/);
+ const ev={event_code:code,title:after(tl).replace(/\/?\s*E-\d+-\d+-\d+/,'').replace(/\/\s*$/,'').trim(),ap:after(L[0]),project:after(L[1]),
+  location:(L.find(l=>l.includes('ទីកន្លែង'))||'').split('ទីកន្លែង ៖').pop().trim(),date_from:dt?dt[1]:null,date_to:dt?dt[2]:null,
+  facilitator:(d.querySelector('strong')||{}).textContent||'',file_name:fname};
+ const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
+ const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o}).filter(o=>o['Name']);
+ if(!rows.length)throw new Error('no participant table found');
+ return{ev,rows:rows.map((o,i)=>({no:+o['No.']||i+1,name:o['Name'],sex:o['Sex'],age:+o['age']||null,role:o['role'],title:o['Title'],village:o['Village'],commune:o['Commune'],
+  wing_raw:o['Wing#']||'',wing_no:normWing(o['Wing#']),mobile:o['Mobile']||'',snack:num(o['Snack Allowance']),other:num(o['Other']),remark:o['Remark']||'',
+  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))};
+}
+
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=parseExport(await f.text(),f.name);if(!master.length)await loadMaster();parsed=px;render();checkDup()}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
+$('mode').onchange=()=>parsed&&render();
+
+function render(){
+ const{ev,rows}=parsed,seen={};rows.forEach(r=>{r.allowance=r.total+($('mode').value==='snack'?r.snack:0);seen[r.wing_no]=(seen[r.wing_no]||0)+1});
+ let err=0,warn=0,miss=0;
+ rows.forEach(r=>{const f=[];
+  if(!r.wing_no)f.push(['err','fNoWing']);else{if(!findW(r)&&r.wing_no!==r.wing_raw.replace(/\D/g,''))f.push(['ok','fLead']);
+   if(r.wing_no.length<8||r.wing_no.length>10)f.push(['warn','fLen']);if(seen[r.wing_no]>1)f.push(['warn','fDupW']);if(!findW(r)){f.push(['warn','fNotIn']);miss++}}
+  if(r.dup)f.push(['warn','fAlso',r.dup]);
+  if(r.allowance<=0)f.push(['warn','fNoPay']);r.flags=f;f.forEach(x=>x[0]==='err'?err++:x[0]==='warn'&&warn++)});
+ const pay=rows.filter(r=>r.allowance>0&&r.wing_no);
+ $('prev').hidden=false;$('evTitle').textContent=ev.event_code+' · '+ev.title;
+ $('evMeta').innerHTML=[['mProject',ev.project],['mArea',ev.ap],['mLocation',ev.location],['mDates',(ev.date_from||'')+' → '+(ev.date_to||'')],['mFac',ev.facilitator],['mFile',ev.file_name]].map(x=>`<div>${t(x[0])}: <b>${esc(x[1])}</b></div>`).join('');
+ $('stats').innerHTML=[['sParts',rows.length],['sPay',pay.length],['sTotal',fmt(pay.reduce((a,r)=>a+r.allowance,0))],['sNotIn',miss],['sErr',err],['sWarn',warn]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
+ $('rows').innerHTML=rows.map((r,i)=>`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.sex)}</td><td>${esc(r.village)}</td><td>${esc(r.commune)}</td><td>${esc(r.wing_no)}</td><td>${esc(r.d1_status)}</td><td>${esc(r.d2_status)}</td><td class="n">${fmt(r.allowance)}</td><td>${r.flags.map(x=>`<span class="tag ${x[0]}">${esc(t(x[1],x[2]))}</span>`).join(' ')||`<span class="tag ok">${t('ok')}</span>`} ${r.wing_no&&!findW(r)?`<button class="s sm" data-up="${i}">${t('addWing')}</button>`:''}</td></tr>`).join('');
+ $('misUp').innerHTML=miss?` <button class="s" data-mis="up">${esc(t('misGo',miss))}</button>`:'';parsed.err=err;$('save').disabled=false;$('saveMsg').textContent=''}
+
+$('save').onclick=async()=>{
+ const{ev,rows}=parsed;if(parsed.err&&!confirm(t('errConfirm',parsed.err)))return;
+ $('save').disabled=true;$('saveMsg').textContent=t('saving');
+ const stop=m=>{$('save').disabled=false;$('saveMsg').textContent='';if(m)toast(m,1)};
+ const{data:ex}=await sb.from('pp_events').select('id,status').eq('event_code',ev.event_code).maybeSingle();
+ const tot=rows.filter(r=>r.wing_no).reduce((a,r)=>a+r.allowance,0),meta={...ev,attendee_count:rows.length,total_amount:tot};let id;
+ if(ex){
+  if(ex.status==='Paid'){if(!isAdmin())return stop(t('paidLocked',ev.event_code));if(!confirm(t('replacePaid',ev.event_code)))return stop()}
+  else if(!confirm(t('replaceConfirm',ev.event_code)))return stop();
+  const d=await sb.from('pp_attendees').delete().eq('event_id',ex.id);if(d.error)return stop(d.error.message);
+  const u=await sb.from('pp_events').update({...meta,status:'Uploaded',paid_at:null}).eq('id',ex.id);if(u.error)return stop(u.error.message);id=ex.id}
+ else{const{data:e,error}=await sb.from('pp_events').insert(meta).select('id').single();if(error)return stop(error.message);id=e.id}
+ for(let i=0;i<rows.length;i+=400){const part=rows.slice(i,i+400).map(({flags,dup,...r})=>({...r,event_id:id}));
+  const{error:e2}=await sb.from('pp_attendees').insert(part);
+  if(e2){if(!ex)await sb.from('pp_events').delete().eq('id',id);return stop(t('saveFail',e2.message))}}
+ $('saveMsg').textContent=t('savedMsg');toast(t('savedToast',rows.length,ev.event_code));parsed=null;$('prev').hidden=true;await loadEvents();tab('hist',1);
+ const ck=document.querySelector('.ck[value="'+id+'"]');if(ck)ck.checked=true;preview()};
+
+/* ---------- duplicate-payment guard ---------- */
+async function checkDup(){try{if(!events.length)await loadEvents();const ev=parsed.ev;if(!ev.date_from||!ev.date_to)return;
+ const ov=events.filter(x=>x.event_code!==ev.event_code&&x.date_from&&x.date_from<=ev.date_to&&x.date_to>=ev.date_from);if(!ov.length)return;
+ const code={};ov.forEach(x=>code[x.id]=x.event_code);const old={};(await people(ov.map(x=>x.id),'event_id,wing_no,allowance')).filter(r=>r.allowance>0).forEach(r=>old[r.wing_no]=code[r.event_id]);
+ let n=0;parsed.rows.forEach(r=>{r.dup=old[r.wing_no]||old[dg(r.wing_raw)]||'';if(r.dup)n++});if(n){render();toast(t('dupToast',n),1)}}catch(x){}}
+/* ---------- helpers: xlsx sheets ---------- */
+const RNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships',dp=new DOMParser();
+async function sheetPath(zip,name){const wd=dp.parseFromString(await zip.file('xl/workbook.xml').async('string'),'application/xml');
+ const sh=[...wd.getElementsByTagName('sheet')].find(s=>s.getAttribute('name')===name);if(!sh)throw new Error('Sheet "'+name+'" not found');
+ const rel=[...dp.parseFromString(await zip.file('xl/_rels/workbook.xml.rels').async('string'),'application/xml').getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===sh.getAttributeNS(RNS,'id')).getAttribute('Target');
+ return rel.startsWith('/')?rel.slice(1):'xl/'+rel}
+const cn=s=>{let n=0;for(const ch of s.replace(/\d/g,''))n=n*26+ch.charCodeAt(0)-64;return n};
+async function openSheet(zip,name){const path=await sheetPath(zip,name),sx=dp.parseFromString(await zip.file(path).async('string'),'application/xml');
+ const NS=sx.documentElement.namespaceURI,sd=sx.getElementsByTagName('sheetData')[0],rows={};[...sd.children].forEach(r=>rows[r.getAttribute('r')]=r);
+ const cell=(r,col)=>{let row=rows[r];if(!row){row=sx.createElementNS(NS,'row');row.setAttribute('r',r);sd.insertBefore(row,[...sd.children].find(x=>+x.getAttribute('r')>r)||null);rows[r]=row}
+  const ref=col+r;let c=[...row.children].find(x=>x.getAttribute('r')===ref);
+  if(!c){c=sx.createElementNS(NS,'c');c.setAttribute('r',ref);row.insertBefore(c,[...row.children].find(x=>cn(x.getAttribute('r'))>cn(ref))||null)}
+  while(c.firstChild)c.removeChild(c.firstChild);c.removeAttribute('t');return c};
+ return{has:r=>!!rows[r],
+  put(r,col,v,isNum){const c=cell(r,col);if(v===''||v==null)return;
+   if(isNum){const e=sx.createElementNS(NS,'v');e.textContent=v;c.appendChild(e)}
+   else{c.setAttribute('t','inlineStr');const i=sx.createElementNS(NS,'is'),t=sx.createElementNS(NS,'t');t.textContent=v;i.appendChild(t);c.appendChild(i)}},
+  putF(r,col,fm){const c=cell(r,col),f=sx.createElementNS(NS,'f');f.textContent=fm;c.appendChild(f)},
+  save(){zip.file(path,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(sx))}}}
+async function readSheet(zip,name){const ss=zip.file('xl/sharedStrings.xml')?[...dp.parseFromString(await zip.file('xl/sharedStrings.xml').async('string'),'application/xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ const sx=dp.parseFromString(await zip.file(await sheetPath(zip,name)).async('string'),'application/xml');
+ return[...sx.getElementsByTagName('row')].map(r=>{const o={};[...r.children].forEach(c=>{const col=c.getAttribute('r').replace(/\d/g,''),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+  o[col]=t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):v?(t==='s'?ss[+v.textContent]:v.textContent):''});return o})}
+
+/* minimal .xlsx writer: sheets=[{name,rows:[[cell,…]]}], cell = text | number | {v,b:1} (bold) */
+async function mkXlsx(sheets){const z=new JSZip(),XE=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+ colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s},
+ H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+ names=sheets.map((s,i)=>XE(String(s.name||'Sheet'+(i+1)).replace(/[\\\/?*\[\]:]/g,' ').slice(0,31)));
+ z.file('[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>');
+ z.file('_rels/.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+ z.file('xl/workbook.xml',H+`<workbook xmlns="${NS}" xmlns:r="${RN}"><sheets>${names.map((n,i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`);
+ z.file('xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${RN}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${RN}/styles" Target="styles.xml"/></Relationships>`);
+ z.file('xl/styles.xml',H+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+ sheets.forEach((s,si)=>{const width=Math.max(1,...s.rows.map(r=>r.length));
+  const rows=s.rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>{const o=c!==null&&typeof c==='object'?c:{v:c},v=o.v;if(v===''||v==null)return'';const ref=colL(ci)+(ri+1);
+   return typeof v==='number'&&isFinite(v)?`<c r="${ref}" s="${o.b?3:2}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${o.b?' s="1"':''}><is><t xml:space="preserve">${XE(v)}</t></is></c>`}).join('')+'</row>').join('');
+  z.file(`xl/worksheets/sheet${si+1}.xml`,H+`<worksheet xmlns="${NS}"><cols><col min="1" max="1" width="26" customWidth="1"/>${width>1?`<col min="2" max="${width}" width="18" customWidth="1"/>`:''}</cols><sheetData>${rows}</sheetData></worksheet>`)});
+ return z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+
+
+/* ---------- history ---------- */
+const PH={"0109":"Smart","0159":"Smart","0169":"Smart","0699":"Smart","0709":"Smart","0819":"Smart","0869":"Smart","0879":"Smart","0939":"Smart","0989":"Smart","09610":"Smart","0119":"CellCard","0129":"CellCard","0149":"CellCard","0179":"CellCard","0619":"CellCard","07610":"CellCard","0779":"CellCard","0789":"CellCard","0799":"CellCard","0859":"CellCard","0899":"CellCard","0929":"CellCard","0959":"CellCard","0999":"CellCard","08810":"MetFone","09710":"MetFone","07110":"MetFone","03110":"MetFone","0609":"MetFone","0669":"MetFone","0679":"MetFone","0689":"MetFone","0909":"MetFone","0139":"qb","0809":"qb","0839":"qb","0849":"qb","01810":"Seatel","03810":"CooTel","01110":"CellCard","01210":"CellCard","01410":"CellCard","01710":"CellCard","06110":"CellCard","0769":"CellCard","07710":"CellCard","07810":"CellCard","08510":"CellCard","08910":"CellCard","09210":"CellCard","09510":"CellCard","09910":"CellCard","01010":"Smart","01510":"Smart","01610":"Smart","06910":"Smart","07010":"Smart","08110":"Smart","08610":"Smart","08710":"Smart","09310":"Smart","0969":"Smart","09810":"Smart","0319":"MetFone","06010":"MetFone","06610":"MetFone","06710":"MetFone","06810":"MetFone","0719":"MetFone","0889":"MetFone","09010":"MetFone","0979":"MetFone","0189":"Seatel"},dg=s=>String(s||'').replace(/\D/g,''),clean=s=>String(s||'').replace(/[\s\u00a0]/g,''),company=p=>PH[p.slice(0,3)+p.length]||'Un-Known';
+const findW=r=>[dg(r.wing_raw),r.wing_no,dg(r.wing_raw).replace(/^0/,'')].map(k=>mmap[k]).find(Boolean)||null;
+
+async function loadEvents(){const{data,error}=await sb.from('pp_events').select('*').order('created_at',{ascending:false});if(error)return toast(error.message,1);events=data;drawEvents()}
+function drawEvents(){const q=$('q').value.toLowerCase(),keep=new Set([...document.querySelectorAll('.ck:checked')].map(c=>c.value));
+ $('evs').innerHTML=events.filter(e=>(e.event_code+e.title+e.date_from+e.date_to+(e.status||'')+t('st_'+(e.status||'Uploaded'))).toLowerCase().includes(q)).map(e=>{const st=e.status||'Uploaded',lock=st==='Paid'&&!isAdmin();
+  return`<tr><td><input type="checkbox" class="ck" value="${e.id}" ${keep.has(e.id)?'checked':''}></td><td><b>${esc(e.event_code)}</b></td><td>${esc(e.title)}</td><td>${e.date_from||''} → ${e.date_to||''}</td><td class="n">${e.attendee_count}</td><td class="n">${fmt(e.total_amount)}</td><td><select class="st" data-id="${e.id}" ${lock?'disabled':''} title="${e.paid_at?esc(t('paidOn',e.paid_at)):''}">${['Uploaded','Checked','Paid'].map(s=>`<option value="${s}" ${st===s?'selected':''} ${s==='Paid'&&!isAdmin()?'disabled':''}>${t('st_'+s)}</option>`).join('')}</select></td><td>${new Date(e.created_at).toLocaleDateString()} <span class="mut">${esc((e.uploaded_email||'').split('@')[0])}</span></td></tr>`}).join('')||`<tr><td colspan="8" class="mut">${t('noEv')}</td></tr>`}
+$('q').oninput=drawEvents;
+$('evs').onchange=async e=>{const s=e.target;if(!s.classList.contains('st'))return;const ev=events.find(x=>x.id===s.dataset.id),old=ev.status||'Uploaded';
+ if(s.value==='Paid'&&!isAdmin()){s.value=old;return toast(t('adminOnly'),1)}
+ if(s.value==='Paid'&&!confirm(t('paidConfirm',ev.event_code))){s.value=old;return}
+ const paid=s.value==='Paid'?today():null,{data,error}=await sb.from('pp_events').update({status:s.value,paid_at:paid}).eq('id',ev.id).select('id');
+ if(error||!data||!data.length){s.value=old;return toast(error?error.message:t('adminOnly'),1)}
+ ev.status=s.value;ev.paid_at=paid;s.title=paid?t('paidOn',paid):'';toast(ev.event_code+' → '+t('st_'+s.value))};
+$('all').onchange=e=>document.querySelectorAll('.ck').forEach(c=>c.checked=e.target.checked);
+const picked=()=>{const ids=[...document.querySelectorAll('.ck:checked')].map(c=>c.value);if(!ids.length)toast(t('pickOne'),1);return ids};
+async function people(ids,cols){let out=[],a=0;for(;;){const{data,error}=await sb.from('pp_attendees').select(cols).in('event_id',ids).order('event_id').order('no').range(a,a+999);
+ if(error)throw error;out=out.concat(data);if(data.length<1000)return out;a+=1000}}
+function save_(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+$('del').onclick=async()=>{const ids=picked();if(!ids.length)return;if(!isAdmin())return toast(t('adminOnly'),1);if(!confirm(t('delConfirm',ids.length)))return;
+ const{data,error}=await sb.from('pp_events').delete().in('id',ids).select('id');
+ if(error)return toast(error.message,1);if(!data||!data.length)return toast(t('adminOnly'),1);
+ toast(t('deleted')+' · '+data.length);$('pv').hidden=true;loadEvents()};
+$('dlC').onclick=async()=>{const ids=picked();if(!ids.length)return;try{const r=await people(ids,'*');const cols=Object.keys(r[0]||{});
+ save_(new Blob(['\ufeff'+[cols.join(',')].concat(r.map(o=>cols.map(c=>csvCell(o[c])).join(','))).join('\n')],{type:'text/csv'}),'partner_payment_raw.csv')}catch(x){toast(x.message,1)}};
+const note=(action,ref,detail)=>{try{sb.rpc('pp_note',{p_action:action,p_ref:ref,p_detail:detail}).then(()=>{},()=>{})}catch(e){}};
+
+/* ---------- payment preview ---------- */
+async function preview(){const ids=picked();if(!ids.length)return;$('prevBtn').disabled=true;
+ try{await loadMaster();const all=(await people(ids,'no,name,sex,mobile,wing_raw,wing_no,allowance')).filter(r=>r.allowance>0);
+  pv={ids,att:all.filter(r=>r.wing_no),skipped:all.filter(r=>!r.wing_no).length};renderPv();$('pv').hidden=false;$('pv').scrollIntoView({behavior:'smooth'})}
+ catch(x){toast(x.message,1)}$('prevBtn').disabled=false}
+$('prevBtn').onclick=preview;
+function renderPv(){if(!pv)return;const g={},L=[];
+ pv.att.forEach(r=>{const m=findW(r),k=m?m.wing_no:r.wing_no;r.key=k;if(!g[k]){g[k]={k,m,r,amt:0};L.push(g[k])}g[k].amt+=+r.allowance});pv.list=L;
+ let A=0,bad=0;
+ $('pvrows').innerHTML=L.map((x,i)=>{const m=x.m,ph=m?clean(m.phone):'';A+=x.amt;if(!m)bad++;
+  return`<tr class="${m?'':'bad'}"><td>${i+1}</td><td>${m?esc(m.khmer_name):'<i class="mut">'+esc(x.r.name)+' (PAR)</i>'}</td><td>${esc(m?m.gender:x.r.sex)}</td><td>${esc(ph)}</td><td>${esc(x.k)}</td><td>${m?esc(m.account_name):''}</td><td class="n">${fmt(x.amt)}</td><td>${m?`<span class="tag ok">${t('correct')}</span>`:`<span class="tag err">${t('wrong')}</span>`}</td><td>${m?esc(m.account_name):t('unknown')}</td><td>${m?company(ph):'Un-Known'}</td><td>${m?'':`<button class="s sm" data-add="${i}">${t('addWingAcct')}</button>`}</td></tr>`}).join('');
+ pv.total=A;pv.bad=bad;
+ $('pvStats').innerHTML=[['sPayees',L.length],['sTotalPay',fmt(A)],['sUnk',bad]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
+ const w=[];if(bad)w.push(t('wUnknown',bad));
+ if(pv.skipped)w.push(t('wSkipped',pv.skipped));if(L.length>300)w.push(t('w300'));
+ $('pvWarn').innerHTML=w.map(x=>`<p><span class="tag warn">${esc(x)}</span></p>`).join('')+(bad?`<p><button class="p" data-mis="hist">${esc(t('misGo',bad))}</button></p>`:'')}
+$('pvrows').onclick=e=>{const i=e.target.dataset.add;if(i==null)return;const x=pv.list[+i];
+ retTab='hist';fillW({wing_no:x.k,khmer_name:x.r.name,gender:x.r.sex==='Male'?'ប្រុស':'ស្រី',phone:x.r.mobile,account_name:'',currency:'KHR'});tab('wing');$('w_en').focus();toast(t('typeAcct'))};
+
+/* ---------- download Excel (Data Entry + Wing master) ---------- */
+$('dlX').onclick=async()=>{if(!pv)return;$('dlX').disabled=true;
+ try{const codes=events.filter(e=>pv.ids.includes(e.id)).map(e=>e.event_code);
+  const{data:tb,error}=await sb.storage.from('templates').download(TPL);if(error)throw new Error(t('needTpl'));
+  if(pv.att.length>999)throw new Error(t('tplMax',pv.att.length));
+  const zip=await JSZip.loadAsync(tb),de=await openSheet(zip,'Data Entry');
+  for(let r=2;r<=1000;r++){const p=pv.att[r-2];de.put(r,'D',p?p.key:'');de.put(r,'F',p?p.allowance:'',1)}de.save();
+  if(master.length){if(master.length>4999)throw new Error(t('wingMax'));
+   const uw=await openSheet(zip,'Update Wing Info');
+   for(let r=2;r<=5000;r++){const m=master[r-2];if(!m&&!uw.has(r))continue;
+    uw.put(r,'B',m?m.khmer_name:'');uw.put(r,'C',m?m.gender:'');uw.put(r,'D',m?clean(m.phone):'');uw.put(r,'E',m?m.wing_no:'');uw.put(r,'F',m?m.account_name:'');uw.put(r,'G',m?m.currency||'KHR':'')}uw.save()}
+  const pl=await openSheet(zip,'Payment List');for(let r=3;r<=302;r++)pl.putF(r,'H','IF(G'+r+'="","",0)');pl.save();
+  for(const n of Object.keys(zip.files).filter(n=>/^xl\/tables\/.*\.xml$/.test(n))){const tx=await zip.file(n).async('string'),t2=tx.replace(/(<tableColumn [^>]*name="WING Fee"[^>]*>\s*<calculatedColumnFormula>)[^<]*(<\/calculatedColumnFormula>)/,'$1IF(G3="","",0)$2');if(t2!==tx)zip.file(n,t2)}
+  let wbx=await zip.file('xl/workbook.xml').async('string');
+  wbx=wbx.replace(/<calcPr([^>]*?)\/>/,(m,a)=>'<calcPr'+a.replace(/\s*fullCalcOnLoad="[^"]*"/,'')+' fullCalcOnLoad="1"/>');zip.file('xl/workbook.xml',wbx);
+  save_(await zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Partner_Payment_Checking_'+codes.join('_').slice(0,80)+'.xlsx');
+  note('excel',codes.join(', '),{payees:pv.list.length,total:pv.total});
+  toast(t('xlReady',pv.att.length,master.length))}
+ catch(x){toast(x.message,1)}$('dlX').disabled=false};
+
+/* ---------- bank file ---------- */
+const BF_DEF={type:'csv',header:true,cols:[{h:'No.',s:'seq'},{h:'Wing account',s:'wing_no'},{h:'Account name',s:'account_name'},{h:'Amount',s:'amount'},{h:'Currency',s:'currency'},{h:'Remark',s:'text',x:'Partner allowance {events}'}]};
+const SRC=['seq','wing_no','account_name','khmer_name','phone','amount','currency','text'],clone=o=>JSON.parse(JSON.stringify(o));
+async function loadBank(){bank=clone(BF_DEF);try{const{data}=await sb.from('pp_settings').select('value').eq('key','bank_format').maybeSingle();
+ if(data&&data.value&&Array.isArray(data.value.cols)&&data.value.cols.length)bank=data.value}catch(e){}bankEd=clone(bank);drawBank()}
+function drawBank(){if(!bankEd||!$('bk'))return;const b=bankEd,n=b.cols.length;
+ $('bk').innerHTML=`<div class="row" style="margin-bottom:10px"><label class="row" style="gap:6px">${t('bType')} <select id="bk_type">${['csv','xlsx'].map(x=>`<option value="${x}" ${b.type===x?'selected':''}>${x.toUpperCase()}</option>`).join('')}</select></label><label class="row" style="gap:6px"><input type="checkbox" id="bk_hdr" ${b.header?'checked':''}> ${t('bHeader')}</label></div>
+ <div class="wrap" style="max-height:none"><table><thead><tr><th>${t('bCol')}</th><th>${t('bSrc')}</th><th>${t('bText')}</th><th></th></tr></thead><tbody>${b.cols.map((c,i)=>`<tr><td><input type="text" data-k="h" data-i="${i}" value="${esc(c.h)}"></td><td><select data-k="s" data-i="${i}">${SRC.map(s=>`<option value="${s}" ${c.s===s?'selected':''}>${t('src_'+s)}</option>`).join('')}</select></td><td><input type="text" data-k="x" data-i="${i}" value="${esc(c.x||'')}" ${c.s==='text'?'':'disabled'}></td><td><button class="s sm" data-a="up" data-i="${i}" ${i?'':'disabled'}>↑</button> <button class="s sm" data-a="dn" data-i="${i}" ${i<n-1?'':'disabled'}>↓</button> <button class="s sm d" data-a="rm" data-i="${i}" ${n>1?'':'disabled'}>✕</button></td></tr>`).join('')}</tbody></table></div><p class="mut" style="margin:6px 0 0">${t('bTextHint')}</p>`}
+$('bk').oninput=e=>{const d=e.target.dataset;if(d.k&&bankEd.cols[+d.i])bankEd.cols[+d.i][d.k]=e.target.value};
+$('bk').onchange=e=>{const el=e.target,d=el.dataset;if(el.id==='bk_type')bankEd.type=el.value;else if(el.id==='bk_hdr')bankEd.header=el.checked;
+ else if(d.k==='s'){bankEd.cols[+d.i].s=el.value;drawBank()}};
+$('bk').onclick=e=>{const d=e.target.dataset;if(!d.a)return;const i=+d.i,c=bankEd.cols;
+ if(d.a==='rm'&&c.length>1)c.splice(i,1);else if(d.a==='up'&&i>0)[c[i-1],c[i]]=[c[i],c[i-1]];else if(d.a==='dn'&&i<c.length-1)[c[i+1],c[i]]=[c[i],c[i+1]];drawBank()};
+$('bk_add').onclick=()=>{bankEd.cols.push({h:'',s:'text',x:''});drawBank()};
+$('bk_reset').onclick=()=>{bankEd=clone(BF_DEF);drawBank()};
+$('bk_save').onclick=async()=>{const{data,error}=await sb.from('pp_settings').upsert({key:'bank_format',value:bankEd,updated_by:sess,updated_at:new Date().toISOString()},{onConflict:'key'}).select('key');
+ if(error||!data||!data.length)return toast(error?error.message:t('adminOnly'),1);bank=clone(bankEd);toast(t('bSaved'))};
+function bankRows(codes){const f=bank||BF_DEF,date=today(),v=(x,m,i)=>({seq:i+1,wing_no:m.wing_no,account_name:m.account_name,khmer_name:m.khmer_name,phone:clean(m.phone),amount:Math.round(x.amt),currency:m.currency||'KHR'}),
+  rows=pv.list.map((x,i)=>f.cols.map(c=>c.s==='text'?String(c.x||'').split('{events}').join(codes.join('/')).split('{date}').join(date):v(x,x.m,i)[c.s]));
+ return{f,rows:f.header?[f.cols.map(c=>c.h)].concat(rows):rows}}
+$('dlB').onclick=async()=>{if(!pv)return;
+ const sel=events.filter(e=>pv.ids.includes(e.id));if(sel.some(e=>(e.status||'Uploaded')==='Uploaded'))return toast(t('bankNeed'),1);
+ if(pv.bad)return toast(t('bankUnknown',pv.bad),1);if(!pv.list.length)return toast(t('bankEmpty'),1);
+ if(!bank)await loadBank();
+ if(!confirm(t('bankConfirm',pv.list.length,fmt(pv.total))))return;
+ const codes=sel.map(e=>e.event_code),{f,rows}=bankRows(codes),base='Bank_payment_'+codes.join('_').slice(0,60)+'_'+today();
+ if(f.type==='xlsx')save_(await mkXlsx([{name:'Payment',rows:rows.map((r,i)=>r.map(c=>f.header&&i===0?{v:c,b:1}:c))}]),base+'.xlsx');
+ else save_(new Blob(['\ufeff'+rows.map(r=>r.map(c=>typeof c==='number'?c:csvCell(c)).join(',')).join('\r\n')],{type:'text/csv'}),base+'.csv');
+ note('bank',codes.join(', '),{payees:pv.list.length,total:pv.total});toast(t('bankReady',pv.list.length))};
+
+/* ---------- Wing accounts ---------- */
+async function loadMaster(){let out=[],a=0;for(;;){const{data,error}=await sb.from('pp_wing').select('*').order('seq').range(a,a+999);if(error){toast(error.message,1);return}out=out.concat(data);if(data.length<1000)break;a+=1000}
+ master=out;mmap={};out.forEach(m=>mmap[m.wing_no]=m);drawMaster();renderPv();if(parsed)render()}
+function drawMaster(){const q=$('w_q').value.toLowerCase(),f=master.filter(m=>(m.wing_no+m.khmer_name+m.account_name+m.phone).toLowerCase().includes(q));
+ $('w_n').textContent=t('wCount',f.length,master.length);
+ $('w_rows').innerHTML=f.slice(0,300).map(m=>`<tr><td><b>${esc(m.wing_no)}</b></td><td>${esc(m.khmer_name)}</td><td>${esc(m.gender)}</td><td>${esc(m.phone)}</td><td>${esc(m.account_name)}</td><td>${esc(m.currency)}</td><td><button class="s sm" data-e="${esc(m.wing_no)}">${t('edit')}</button> <button class="s sm d adm" data-x="${esc(m.wing_no)}">${t('del')}</button></td></tr>`).join('')||`<tr><td colspan="7" class="mut">${t('noWing')}</td></tr>`}
+$('w_q').oninput=drawMaster;
+$('w_csv').onclick=()=>{const c=['wing_no','khmer_name','gender','phone','account_name','currency'];
+ save_(new Blob(['\ufeff'+[c.join(',')].concat(master.map(m=>c.map(k=>csvCell(m[k])).join(','))).join('\n')],{type:'text/csv'}),'wing_accounts_'+today()+'.csv')};
+function fillW(m){$('w_no').value=m.wing_no||'';$('w_kh').value=m.khmer_name||'';$('w_g').value=(m.gender||'ស្រី').trim()==='ប្រុស'?'ប្រុស':'ស្រី';$('w_ph').value=m.phone||'';$('w_en').value=m.account_name||'';$('w_cur').value=m.currency||'KHR'}
+$('w_clr').onclick=()=>fillW({});
+$('w_rows').onclick=async e=>{const d=e.target.dataset;if(d.e){fillW(mmap[d.e]);scrollTo(0,0)}
+ if(d.x&&confirm(t('wDelConfirm',d.x))){const{data,error}=await sb.from('pp_wing').delete().eq('wing_no',d.x).select('wing_no');
+  if(error)return toast(error.message,1);if(!data||!data.length)return toast(t('adminOnly'),1);toast(t('deleted'));loadMaster()}};
+async function saveWing(rows){for(let i=0;i<rows.length;i+=500){const{error}=await sb.from('pp_wing').upsert(rows.slice(i,i+500),{onConflict:'wing_no'});if(error)throw error}}
+$('w_save').onclick=async()=>{const no=dg($('w_no').value);if(no.length<7||!$('w_en').value.trim())return toast(t('wReq'),1);
+ try{await saveWing([{wing_no:no,khmer_name:$('w_kh').value.trim(),gender:$('w_g').value,phone:clean($('w_ph').value),account_name:$('w_en').value.trim(),currency:$('w_cur').value.trim()||'KHR',updated_at:new Date().toISOString(),updated_by:sess}]);
+  toast(mmap[no]?t('wUpd'):t('wAdded'));fillW({});await loadMaster();if(retTab){tab(retTab,1);retTab=''}}catch(x){toast(x.message,1)}};
+async function extractWings(f){const R=await readSheet(await JSZip.loadAsync(f),'Update Wing Info'),m=new Map();let dupFile=0;
+ R.forEach(o=>{const no=dg(o.E);if(no.length<7)return;if(m.has(no)){dupFile++;return}
+  m.set(no,{wing_no:no,khmer_name:String(o.B||'').trim(),gender:String(o.C||'').trim(),phone:clean(o.D),account_name:String(o.F||'').trim(),currency:String(o.G||'').trim()||'KHR',updated_at:new Date().toISOString(),updated_by:sess})});
+ if(!m.size)throw new Error(t('noWingSheet'));
+ const fresh=[...m.values()].filter(x=>!mmap[x.wing_no]);return{file:f.name,total:m.size,dupFile,fresh,dupDb:m.size-fresh.length}}
+
+$('w_imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{await loadMaster();wImp=await extractWings(f);showImp()}catch(x){toast(x.message,1)}};
+function showImp(){const r=wImp,n=r.fresh.length;$('w_res').hidden=false;
+ $('w_res').innerHTML=`<h2>${esc(r.file)}</h2><div class="stats">${[[r.total,'iTotal'],[n,'iNew'],[r.dupDb,'iDupDb'],[r.dupFile,'iDupFile']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${t(x[1])}</span></div>`).join('')}</div>`+
+ (n?`<div class="wrap" style="max-height:260px"><table><thead><tr><th>${t('hWing')}</th><th>${t('hKh')}</th><th>${t('hGender')}</th><th>${t('hPhone')}</th><th>${t('hAcctName')}</th></tr></thead><tbody>${r.fresh.slice(0,200).map(m=>`<tr><td>${esc(m.wing_no)}</td><td>${esc(m.khmer_name)}</td><td>${esc(m.gender)}</td><td>${esc(m.phone)}</td><td>${esc(m.account_name)}</td></tr>`).join('')}</tbody></table></div><div class="row" style="margin-top:10px"><button class="p" id="w_add">${t('addN',n)}</button><button class="s" id="w_no_add">${t('cancel')}</button></div>`:`<p class="mut">${t('nothingNew')}</p>`)}
+$('w_res').onclick=async e=>{if(e.target.id==='w_no_add'){$('w_res').hidden=true;wImp=null;return}if(e.target.id!=='w_add')return;e.target.disabled=true;
+ try{await saveWing(wImp.fresh);toast(t('addedN',wImp.fresh.length));$('w_res').hidden=true;wImp=null;await loadMaster()}catch(x){toast(x.message,1);e.target.disabled=false}};
+$('rows').onclick=e=>{const i=e.target.dataset.up;if(i==null)return;const r=parsed.rows[+i];retTab='up';
+ fillW({wing_no:r.wing_no,khmer_name:r.name,gender:r.sex==='Male'?'ប្រុស':'ស្រី',phone:clean(r.mobile),currency:'KHR'});tab('wing');$('w_en').focus();toast(t('typeAcct'))};
+
+
+/* ---------- missing Wing accounts: find all, fill all, save all ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mis]');if(b){retTab=b.dataset.mis;tab('wing');scanMissing()}});
+$('mis_scan').onclick=()=>{retTab='';scanMissing()};
+async function scanMissing(){$('mis_body').innerHTML=`<p class="mut">${t('rLoading')}</p>`;
+ try{if(!events.length)await loadEvents();await loadMaster();const M={},add=(r,code)=>{if(!r.wing_no||dg(r.wing_no).length<7||findW(r))return;const k=r.wing_no;
+   const m=M[k]=M[k]||{no:k,name:r.name||'',sex:r.sex||'',phone:clean(r.mobile),codes:new Set(),acct:''};m.codes.add(code)};
+  if(parsed)parsed.rows.forEach(r=>{if(r.allowance>0)add(r,parsed.ev.event_code+' '+t('misUnsaved'))});
+  const open=events.filter(e=>(e.status||'Uploaded')!=='Paid');
+  if(open.length){const code={};open.forEach(e=>code[e.id]=e.event_code);(await people(open.map(e=>e.id),'event_id,name,sex,mobile,wing_raw,wing_no,allowance')).filter(r=>r.allowance>0).forEach(r=>add(r,code[r.event_id]))}
+  mis=Object.values(M);drawMis()}catch(x){toast(x.message,1)}}
+function drawMis(){const b=$('mis_body');if(!mis)return;if(!mis.length){b.innerHTML=`<p><span class="tag ok">${t('misNone')}</span></p>`;return}
+ const filled=mis.filter(m=>m.acct.trim()).length;
+ b.innerHTML=`<div class="row" style="margin:8px 0"><b>${t('misCount',mis.length)}</b><span class="grow"></span><button class="s" id="mis_copy">${t('misCopy')}</button><button class="s" id="mis_csv">${t('misCsv')}</button></div>
+ <div class="row" style="align-items:flex-start;margin-bottom:10px"><textarea id="mis_ta" rows="4" class="grow" placeholder="${esc(t('misPasteHelp'))}" style="min-width:260px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><button class="s" id="mis_apply">${t('misApply')}</button></div>
+ <div class="wrap" style="max-height:420px"><table><thead><tr><th>#</th><th>${t('hWing')}</th><th>${t('hName')}</th><th>${t('hSex')}</th><th>${t('hPhone')}</th><th>${t('hEvents')}</th><th>${t('hAcctFill')}</th></tr></thead><tbody>${mis.map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.no)}</b></td><td>${esc(m.name)}</td><td>${esc(m.sex)}</td><td>${esc(m.phone)}</td><td>${esc([...m.codes].join(', '))}</td><td><input type="text" data-mi="${i}" value="${esc(m.acct)}" style="min-width:200px"></td></tr>`).join('')}</tbody></table></div>
+ <div class="row" style="margin-top:10px"><button class="p" id="mis_save" ${filled?'':'disabled'}>${t('misSave',filled)}</button></div>`}
+$('mis_body').oninput=e=>{const i=e.target.dataset.mi;if(i==null)return;mis[+i].acct=e.target.value;const n=mis.filter(m=>m.acct.trim()).length,sv=$('mis_save');sv.disabled=!n;sv.textContent=t('misSave',n)};
+$('mis_body').onclick=async e=>{const id=e.target.id;if(!mis)return;
+ if(id==='mis_copy'){const txt=mis.map(m=>m.no).join('\n');try{await navigator.clipboard.writeText(txt)}catch(x){const ta=$('mis_ta');ta.value=txt;ta.select();document.execCommand('copy')}toast(t('misCopied',mis.length))}
+ if(id==='mis_csv')save_(new Blob(['\ufeff'+['wing_no,name_in_PAR,sex,phone,account_name'].concat(mis.map(m=>[m.no,m.name,m.sex,m.phone,m.acct].map(csvCell).join(','))).join('\r\n')],{type:'text/csv'}),'missing_wing_'+today()+'.csv');
+ if(id==='mis_apply'){let n=0;$('mis_ta').value.split(/\r?\n/).forEach(line=>{const c=line.split(/\t|;|,/).map(x=>x.trim().replace(/^"|"$/g,'')).filter(Boolean);if(c.length<2)return;
+   const k=normWing(c[0]),m=mis.find(x=>x.no===k);if(m){m.acct=c.slice(1).join(' ');n++}});drawMis();toast(t('misFilled',n,mis.length))}
+ if(id==='mis_save'){const rows=mis.filter(m=>m.acct.trim()).map(m=>({wing_no:dg(m.no),khmer_name:m.name,gender:m.sex==='Male'?'ប្រុស':'ស្រី',phone:m.phone,account_name:m.acct.trim(),currency:'KHR',updated_at:new Date().toISOString(),updated_by:sess}));
+  if(!rows.length)return toast(t('misNoName'),1);e.target.disabled=true;
+  try{await saveWing(rows);toast(t('misSaved',rows.length));await loadMaster();if(retTab){const r=retTab;retTab='';tab(r,1)}else scanMissing()}catch(x){toast(x.message,1);e.target.disabled=false}}};
+
+/* ---------- monthly report ---------- */
+const payDate=e=>(e.status==='Paid'&&e.paid_at)||e.date_to||e.date_from||(e.created_at||'').slice(0,10);
+const basisOk=(e,b)=>b==='paid'?e.status==='Paid':b==='checked'?(e.status==='Paid'||e.status==='Checked'):true;
+function fillYears(){const sel=$('r_year');if(!sel)return;const b=$('r_basis').value,cur=(yearTouched?sel.value:''),
+ yrs=[...new Set(events.filter(e=>basisOk(e,b)).map(e=>payDate(e).slice(0,4)).filter(Boolean))].sort().reverse();
+ sel.innerHTML=yrs.map(y=>`<option value="${y}">${y}</option>`).join('')+`<option value="all">${t('rAllYears')}</option>`;
+ sel.value=[...sel.options].some(o=>o.value===cur)?cur:(yrs[0]||'all')}
+const mLabel=(m,all)=>{const[y,mo]=m.split('-');return T[lang].months[+mo-1]+(all?" '"+y.slice(2):'')};
+async function repLoad(){if(!events.length)await loadEvents();fillYears();
+ const b=$('r_basis').value,y=$('r_year').value,sel=events.filter(e=>basisOk(e,b)&&(y==='all'||payDate(e).startsWith(y)));
+ $('r_stats').innerHTML=`<div class="stat"><b>…</b><span>${t('rLoading')}</span></div>`;
+ try{const sig=e=>e.id+'|'+e.attendee_count+'|'+e.total_amount,need=sel.filter(e=>!repCache[sig(e)]);
+  if(need.length){const rows=await people(need.map(e=>e.id),'event_id,commune,wing_no,allowance'),by={};rows.forEach(r=>(by[r.event_id]=by[r.event_id]||[]).push(r));need.forEach(e=>repCache[sig(e)]=by[e.id]||[])}
+  const M={},C={},X={};let total=0,pays=0;
+  sel.forEach(e=>{const m=payDate(e).slice(0,7);if(!m)return;M[m]=M[m]||{amt:0,ev:0,pay:0};M[m].ev++;
+   (repCache[sig(e)]||[]).forEach(r=>{if(!r.wing_no||!(r.allowance>0))return;const c=(r.commune||'').trim()||'\u0000',a=+r.allowance;
+    M[m].amt+=a;M[m].pay++;C[c]=C[c]||{amt:0,pay:0};C[c].amt+=a;C[c].pay++;X[m]=X[m]||{};X[m][c]=(X[m][c]||0)+a;total+=a;pays++})});
+  rep={all:y==='all',months:Object.keys(M).sort().map(m=>({m,...M[m]})),communes:Object.keys(C).map(c=>({c,...C[c]})).sort((p,q)=>q.amt-p.amt),X,total,pays,events:sel.length};drawRep()}
+ catch(x){toast(x.message,1)}}
+$('r_year').onchange=()=>{yearTouched=true;repLoad()};$('r_basis').onchange=repLoad;
+const cName=c=>c==='\u0000'?t('noCommune'):c,compact=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace(/\.0$/,'')+'M':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
+function colChart(items){if(!items.length)return'';const step=64,L=10,W=Math.max(340,items.length*step+L*2),H=230,B=34,T0=24,mx=Math.max(...items.map(i=>i.v))||1,bw=40;
+ return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">`+items.map((it,i)=>{const h=Math.max(1,Math.round((H-B-T0)*it.v/mx)),x=L+step*i+(step-bw)/2,y=H-B-h;
+  return`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="var(--pri)"/><text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="11" fill="var(--ink)">${compact(it.v)}</text><text x="${x+bw/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mut)">${esc(it.l)}</text>`}).join('')+`<line x1="${L}" x2="${W-L}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/></svg>`}
+function rowChart(items){if(!items.length)return'';const rh=26,LW=150,W=620,H=items.length*rh+8,mx=Math.max(...items.map(i=>i.v))||1;
+ return`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">`+items.map((it,i)=>{const w=Math.max(2,Math.round((W-LW-60)*it.v/mx)),y=4+i*rh;
+  return`<text x="${LW-8}" y="${y+16}" text-anchor="end" font-size="12" fill="var(--ink)">${esc(it.l.length>20?it.l.slice(0,19)+'…':it.l)}</text><rect x="${LW}" y="${y+3}" width="${w}" height="${rh-8}" rx="3" fill="var(--pri)"/><text x="${LW+w+6}" y="${y+16}" font-size="11" fill="var(--mut)">${compact(it.v)}</text>`}).join('')+`</svg>`}
+function drawRep(){if(!rep)return;const r=rep;
+ $('r_stats').innerHTML=[['rTotal',fmt(r.total)],['rEvents',r.events],['rPays',r.pays]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
+ if(!r.months.length){$('r_c1').innerHTML=$('r_c2').innerHTML=`<p class="mut">${t('rEmpty')}</p>`;$('r_tbl').innerHTML='';return}
+ $('r_c1').innerHTML=colChart(r.months.map(m=>({l:mLabel(m.m,r.all),v:m.amt})));
+ $('r_c2').innerHTML=rowChart(r.communes.map(c=>({l:cName(c.c),v:c.amt})));
+ $('r_tbl').innerHTML=`<thead><tr><th>${t('hMonth')}</th>${r.communes.map(c=>`<th class="n">${esc(cName(c.c))}</th>`).join('')}<th class="n">${t('rTotal')}</th></tr></thead><tbody>${r.months.map(m=>`<tr><td>${mLabel(m.m,true)}</td>${r.communes.map(c=>`<td class="n">${(r.X[m.m]||{})[c.c]?fmt(r.X[m.m][c.c]):''}</td>`).join('')}<td class="n"><b>${fmt(m.amt)}</b></td></tr>`).join('')}<tr class="tot"><td>${t('rTotal')}</td>${r.communes.map(c=>`<td class="n">${fmt(c.amt)}</td>`).join('')}<td class="n">${fmt(r.total)}</td></tr></tbody>`}
+$('r_x').onclick=async()=>{if(!rep||!rep.months.length)return toast(t('rEmpty'),1);const r=rep,B=a=>a.map(v=>({v,b:1})),Tt=a=>a.map(v=>({v,b:1}));
+ const s1=[B([t('hMonth'),t('rEvents'),t('rPays'),t('rTotal')])].concat(r.months.map(m=>[mLabel(m.m,true),m.ev,m.pay,m.amt]),[Tt([t('rTotal'),r.events,r.pays,r.total])]),
+  s2=[B([t('hCommune'),t('rPays'),t('rTotal')])].concat(r.communes.map(c=>[cName(c.c),c.pay,c.amt]),[Tt([t('rTotal'),r.pays,r.total])]),
+  s3=[B([t('hMonth')].concat(r.communes.map(c=>cName(c.c)),[t('rTotal')]))].concat(r.months.map(m=>[mLabel(m.m,true)].concat(r.communes.map(c=>(r.X[m.m]||{})[c.c]||0),[m.amt])),[Tt([t('rTotal')].concat(r.communes.map(c=>c.amt),[r.total]))]);
+ save_(await mkXlsx([{name:'Per month',rows:s1},{name:'Per commune',rows:s2},{name:'Month x commune',rows:s3}]),'Partner_Payment_Report_'+($('r_year').value)+'_'+today()+'.xlsx')};
+
+/* ---------- change log ---------- */
+async function loadLog(){const{data,error}=await sb.from('pp_log').select('*').order('at',{ascending:false}).limit(logLimit);
+ if(error){logRows=[];$('l_rows').innerHTML=`<tr><td colspan="5" class="mut">${esc(error.message)} — ${t('runSql')}</td></tr>`;return}logRows=data;drawLog()}
+function descLog(r){const d=r.detail||{};switch(r.entity+':'+r.action){
+ case'wing:add':case'wing:delete':return[d.account_name,d.khmer_name,d.phone].filter(Boolean).join(' · ');
+ case'wing:edit':{const o=d.old||{},n=d.new||{};return Object.keys(n).filter(k=>k!=='wing_no'&&String(o[k]??'')!==String(n[k]??'')).map(k=>`${t('f_'+k)}: ${o[k]||'—'} → ${n[k]||'—'}`).join('; ')}
+ case'event:upload':return[d.title,t('dEvent',d.people,fmt(d.total))].filter(Boolean).join(' · ');
+ case'event:replace':return t('dRep',d.old_people,d.people,fmt(d.old_total),fmt(d.total));
+ case'event:status':return t('st_'+d.from)+' → '+t('st_'+d.to);
+ case'event:delete':return[d.title,t('dEvent',d.people,fmt(d.total)),t('st_'+(d.status||'Uploaded'))].filter(Boolean).join(' · ');
+ case'role:role-set':case'role:role-remove':return t(d.role||'officer');
+ case'export:excel':case'export:bank':return t('dExp',d.payees,fmt(d.total))}return''}
+function drawLog(){const f=$('l_f').value,q=$('l_q').value.toLowerCase();
+ const L=logRows.map(r=>({r,d:descLog(r)})).filter(x=>(f==='all'||x.r.entity===f)&&(!q||(x.r.ref+' '+x.r.by_email+' '+x.d).toLowerCase().includes(q)));
+ $('l_rows').innerHTML=L.map(({r,d})=>`<tr><td>${esc(new Date(r.at).toLocaleString())}</td><td>${esc((r.by_email||'').split('@')[0])}</td><td><span class="tag ${r.action==='delete'||r.action==='role-remove'?'err':r.action==='edit'||r.action==='replace'?'warn':'ok'}">${t('a_'+r.action.replace('-',''))}</span></td><td><span class="mut">${t('e_'+r.entity)}</span> <b>${esc(r.ref)}</b></td><td class="wt">${esc(d)}</td></tr>`).join('')||`<tr><td colspan="5" class="mut">${t('lEmpty')}</td></tr>`;
+ $('l_more').hidden=logRows.length<logLimit}
+$('l_f').onchange=drawLog;$('l_q').oninput=drawLog;$('l_r').onclick=loadLog;$('l_more').onclick=()=>{logLimit+=300;loadLog()};
+
+/* ---------- template ---------- */
+async function checkTpl(){const{data}=await sb.storage.from('templates').list('',{search:TPL});const f=(data||[]).find(x=>x.name===TPL);tplDate=f?new Date(f.updated_at||f.created_at).toLocaleDateString():null;drawTpl()}
+function drawTpl(){if(tplDate===undefined)return;$('tplSt').textContent=tplDate?t('tplStored',tplDate):t('tplNone')}
+$('tpl').onchange=async e=>{const f=e.target.files[0];if(!f)return;const{error}=await sb.storage.from('templates').upload(TPL,f,{upsert:true,contentType:f.type||'application/octet-stream'});
+ if(error)toast(error.message,1);else{checkTpl();try{await loadMaster();const r=await extractWings(f);if(r.fresh.length)await saveWing(r.fresh);toast(t('tplDone',r.fresh.length,r.dupDb));await loadMaster()}catch(x){toast(t('tplWingFail',x.message),1)}}e.target.value=''};
+
+/* ---------- team roles ---------- */
+function loginSt(r){if(r.reg===undefined)return'';if(!r.reg)return`<span class="tag">${t('stNone')}</span>`;if(!r.conf)return`<span class="tag warn">${t('stWait')}</span>`;
+  return r.last?`<span class="tag ok">${t('stLast',esc(new Date(r.last).toLocaleDateString()))}</span>`:`<span class="tag">${t('stNever')}</span>`}
+function drawRoles(){const me=(sess||'').toLowerCase();
+ const rows=team.length?team.map(x=>({email:x.t_email,role:x.t_role,reg:x.t_registered,conf:x.t_confirmed,last:x.t_last_sign_in})):roles.map(x=>({email:x.email,role:x.role}));
+ $('rl').innerHTML=rows.map(r=>{const nr=!r.role;return`<tr><td>${esc(r.email)}</td><td><select data-em="${esc(r.email)}">${['officer','admin'].map(x=>`<option value="${x}" ${(r.role||'officer')===x?'selected':''}>${t(x)}</option>`).join('')}</select></td><td>${nr?`<span class="tag">${t('stNoRole')}</span>`:loginSt(r)}</td><td><button class="s sm d" data-rm="${esc(r.email)}" ${nr||r.email.toLowerCase()===me?'disabled':''}>${t('rRemove')}</button></td></tr>`}).join('')}
+async function setRole(email,rl){const{data,error}=await sb.from('pp_roles').upsert({email:email.toLowerCase(),role:rl,updated_at:new Date().toISOString(),updated_by:sess},{onConflict:'email'}).select('email');
+ if(error||!data||!data.length){toast(error?error.message:t('adminOnly'),1);return false}toast(t('roleSaved'));await loadRole();return true}
+$('r_add').onclick=async()=>{const list=[...new Set($('r_em').value.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+ if(!list.length||list.some(e=>!okMail(e)))return toast(t('email'),1);
+ const rl=$('r_role').value,now=new Date().toISOString(),{data,error}=await sb.from('pp_roles').upsert(list.map(email=>({email,role:rl,updated_at:now,updated_by:sess})),{onConflict:'email'}).select('email');
+ if(error||!data||data.length<list.length){toast(error?error.message:t('adminOnly'),1);await loadRole();return}
+ toast(t('rolesSaved',list.length));$('r_em').value='';await loadRole()};
+$('rl').onchange=async e=>{const em=e.target.dataset.em;if(em&&!await setRole(em,e.target.value))loadRole()};
+$('rl').onclick=async e=>{const em=e.target.dataset.rm;if(!em||!confirm(t('roleConfirm',em)))return;
+ const{data,error}=await sb.from('pp_roles').delete().eq('email',em).select('email');if(error||!data||!data.length)return toast(error?error.message:t('adminOnly'),1);toast(t('roleRemoved'));loadRole()};
+
+/* ---------- start ---------- */
+applyLang();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{const{data:{session}}=await sb.auth.getSession();if(RECOVERY){$('login').hidden=false;$('app').hidden=true;setMode('newpw')}else gate(session)})();
+</script></body></html>
