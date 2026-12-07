@@ -329,3 +329,20 @@ end $$;
 drop trigger if exists pp_signup_guard_t on auth.users;
 create trigger pp_signup_guard_t before insert on auth.users
   for each row execute function pp_signup_guard();
+-- Run in the PARTNER PAYMENT Supabase project (SQL Editor).
+-- Stores which Scope of Works activity each payment event belongs to.
+create table if not exists public.pp_scope_link (
+  event_code text primary key,          -- same code as pp_events.event_code
+  staff      text not null,             -- Scope of Works staff name
+  bcode      text not null default '',  -- budget line code (e.g. 55.02)
+  bdesc      text not null,             -- budget line description (exact)
+  l3         text not null default '',  -- activity number inside the budget line ('' = whole line)
+  label      text,                      -- activity code shown in the app
+  updated_by text,
+  updated_at timestamptz not null default now()
+);
+alter table public.pp_scope_link enable row level security;
+
+drop policy if exists pp_scope_link_all on public.pp_scope_link;
+create policy pp_scope_link_all on public.pp_scope_link
+  for all to authenticated using (true) with check (true);
