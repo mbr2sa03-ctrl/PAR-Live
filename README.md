@@ -92,6 +92,7 @@ You can also type names directly in the table.
 
 ## Troubleshooting
 
+- *Downloaded Excel opens empty, or Excel says "We found a problem with some content"* → update to the latest `index.html` (older versions could write a doubled XML header into the template's sheets). Open the downloaded file in **Excel on a computer**, click **Enable Editing**, and if Excel asks about updating links choose **Don't Update**. The names, sex, phone and Wing names are formulas that Excel fills in when the file opens; phone previews and some viewers do not calculate formulas and show them blank.
 - *"Cannot read file"* when uploading the participant list → the app accepts the original export from the PAR system **and** the same file after it was opened and saved in Excel as **.xlsx**. It cannot read an old-style binary `.xls`: open it in Excel → Save As → *Excel Workbook (.xlsx)*. The file must still have the heading rows, the header row (No., Name, Wing# …) and the participant rows.
 - *"This email has not been added by an admin yet"* → an admin must add that exact email in Setup → Team roles first. The same rule applies if you create a user in Supabase → Authentication → Users: add the email in Setup first.
 - *Confirmation or reset email does not arrive* → check spam. Supabase's built-in email sender allows only a few emails per hour, so add people gradually, or set up your own email sender in Authentication → SMTP Settings, or create the user in Authentication → Users with auto-confirm ticked.

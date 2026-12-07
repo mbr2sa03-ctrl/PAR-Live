@@ -449,7 +449,10 @@ async function openSheet(zip,name){const path=await sheetPath(zip,name),sx=dp.pa
    if(isNum){const e=sx.createElementNS(NS,'v');e.textContent=v;c.appendChild(e)}
    else{c.setAttribute('t','inlineStr');const i=sx.createElementNS(NS,'is'),t=sx.createElementNS(NS,'t');t.textContent=v;i.appendChild(t);c.appendChild(i)}},
   putF(r,col,fm){const c=cell(r,col),f=sx.createElementNS(NS,'f');f.textContent=fm;c.appendChild(f)},
-  save(){zip.file(path,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(sx))}}}
+  save(){/* Chrome/Edge already write an XML declaration when the template sheet had one; keep exactly one */
+    const x=new XMLSerializer().serializeToString(sx).replace(/^\s*(<\?xml[^>]*\?>\s*)+/,'');
+    if(dp.parseFromString(x,'application/xml').getElementsByTagName('parsererror').length)throw new Error('Excel sheet could not be written: '+path);
+    zip.file(path,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+x)}}}
 async function readSheet(zip,name){const ss=zip.file('xl/sharedStrings.xml')?[...dp.parseFromString(await zip.file('xl/sharedStrings.xml').async('string'),'application/xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  const sx=dp.parseFromString(await zip.file(await sheetPath(zip,name)).async('string'),'application/xml');
  return[...sx.getElementsByTagName('row')].map(r=>{const o={};[...r.children].forEach(c=>{const col=c.getAttribute('r').replace(/\d/g,''),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
