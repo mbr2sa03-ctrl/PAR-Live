@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partner Payment System · MBR2</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -42,15 +41,12 @@ body:not(.is-admin) .adm{display:none!important}
 .charts h3{font-size:13px;margin:0 0 6px;color:var(--mut);font-weight:600}.cbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
 .cbox svg{display:block;max-width:none}
 td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
-#login a{font-size:13px;color:var(--pri);text-decoration:none}#login a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style></head><body>
 <div id="login" hidden><div class="card">
 <div class="row"><h2 class="grow" style="margin:0" data-i="title"></h2><select class="langsel" aria-label="Language"><option value="en">English</option><option value="km">ខ្មែរ</option></select></div>
-<p class="mut" id="loginHelp" hidden></p>
-<input id="em" type="email" data-p="email" autocomplete="username"><input id="pw" type="password" data-p="pw" autocomplete="current-password"><input id="pw2" type="password" data-p="pw2" autocomplete="new-password" hidden>
-<button class="p" id="loginBtn" data-i="signin"></button><button class="p" id="regBtn" data-i="regBtn" hidden></button><button class="p" id="resetBtn" data-i="resetBtn" hidden></button><button class="p" id="newpwBtn" data-i="newpwBtn" hidden></button>
-<div class="row" style="justify-content:space-between"><a href="#" id="lnkReg" data-i="regLink"></a><a href="#" id="lnkForgot" data-i="forgotLink"></a><a href="#" id="lnkBack" data-i="backLink" hidden></a></div></div></div>
+<input id="em" type="email" data-p="email"><input id="pw" type="password" data-p="pw">
+<button class="p" id="loginBtn" data-i="signin"></button></div></div>
 
 <div id="app" hidden>
 <header><h1><span data-i="title"></span> <small>· <span data-i="sub"></span></small></h1><span class="chip" id="roleTag"></span><small id="who"></small>
@@ -69,13 +65,15 @@ td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
 <h2 id="evTitle"></h2><div class="meta" id="evMeta"></div>
 <div class="stats" id="stats"></div>
 <div class="wrap"><table><thead><tr><th>#</th><th data-i="hName"></th><th data-i="hSex"></th><th data-i="hVillage"></th><th data-i="hCommune"></th><th data-i="hWing"></th><th data-i="hD1"></th><th data-i="hD2"></th><th class="n" data-i="hAllow"></th><th data-i="hCheck"></th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="row" style="margin-top:12px"><button class="p" id="save" data-i="save"></button><span class="mut" id="saveMsg"></span><span id="misUp"></span></div>
+<div class="card" style="margin:12px 0 0;background:var(--bg)"><h2 data-i="scTitle"></h2><p class="mut" style="margin:0 0 8px" data-i="scHelp"></p><div class="f" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0"><select id="upS"></select><select id="upB"></select><select id="upA"></select></div></div>
+<div class="row" style="margin-top:12px"><button class="p" id="save" data-i="save"></button><span class="mut" id="saveMsg"></span></div>
 </div></section>
 
 <section id="t-hist" hidden><div class="card">
 <div class="row" style="margin-bottom:10px"><input type="text" id="q" class="grow" data-p="phEv">
-<button class="p" id="prevBtn" data-i="prevBtn"></button><button class="s" id="dlC" data-i="rawCsv"></button><button class="s d adm" id="del" data-i="del"></button></div>
-<div class="wrap"><table><thead><tr><th><input type="checkbox" id="all"></th><th data-i="hEvent"></th><th data-i="hTitle"></th><th data-i="hDates"></th><th class="n" data-i="hPeople"></th><th class="n" data-i="hTot"></th><th data-i="hStatus"></th><th data-i="hUp"></th></tr></thead><tbody id="evs"></tbody></table></div>
+<button class="p" id="prevBtn" data-i="prevBtn"></button><button class="s" id="dlC" data-i="rawCsv"></button><button class="s" id="scSync" data-i="scSyncAll"></button><button class="s d adm" id="del" data-i="del"></button></div>
+<div id="lkEd" class="card" hidden style="background:var(--bg)"><h2 id="lkT"></h2><div class="f" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><select id="lkS"></select><select id="lkB"></select><select id="lkA"></select></div><div class="row"><button class="p" id="lkSave" data-i="scSave"></button><button class="s d" id="lkClear" data-i="scClear"></button><button class="s" id="lkX" data-i="cancel"></button></div></div>
+<div class="wrap"><table><thead><tr><th><input type="checkbox" id="all"></th><th data-i="hEvent"></th><th data-i="hTitle"></th><th data-i="hDates"></th><th class="n" data-i="hPeople"></th><th class="n" data-i="hTot"></th><th data-i="hStatus"></th><th data-i="hScope"></th><th data-i="hUp"></th></tr></thead><tbody id="evs"></tbody></table></div>
 <p class="mut" data-i="histHelp"></p>
 </div>
 <div id="pv" class="card" hidden><div class="row"><h2 class="grow" style="margin:0" data-i="pvTitle"></h2><button class="s" id="dlB" data-i="dlBank"></button><button class="p" id="dlX" data-i="dlExcel"></button></div>
@@ -89,8 +87,6 @@ td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
 <button class="s" id="w_csv" data-i="wCsv"></button><label class="s" style="padding:9px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer"><span data-i="wImport"></span><input id="w_imp" type="file" accept=".xlsx" hidden></label></div>
 <p class="mut" data-h="wHelp"></p></div>
 <div id="w_res" class="card" hidden></div>
-<div class="card" id="mis"><div class="row"><h2 class="grow" style="margin:0" data-i="misTitle"></h2><button class="p" id="mis_scan" data-i="misScan"></button></div>
-<p class="mut" data-i="misHelp"></p><div id="mis_body"></div></div>
 <div class="card"><div class="row" style="margin-bottom:10px"><input type="text" id="w_q" class="grow" data-p="phWQ"><span class="mut" id="w_n"></span></div>
 <div class="wrap"><table><thead><tr><th data-i="hWing"></th><th data-i="hKh"></th><th data-i="hGender"></th><th data-i="hPhone"></th><th data-i="hAcctName"></th><th data-i="hCur"></th><th></th></tr></thead><tbody id="w_rows"></tbody></table></div></div></section>
 
@@ -116,9 +112,13 @@ td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
 <div class="row"><label class="p adm"><span data-i="sTplUp"></span><input id="tpl" type="file" accept=".xlsx" hidden></label><span id="tplSt" class="mut"></span></div></div>
 <div class="card adm"><h2 data-i="sBankTitle"></h2><p class="mut" data-i="sBankHelp"></p><div id="bk"></div>
 <div class="row" style="margin-top:10px"><button class="s" id="bk_add" data-i="bAdd"></button><span class="grow"></span><button class="s" id="bk_reset" data-i="bReset"></button><button class="p" id="bk_save" data-i="bSave"></button></div></div>
+<div class="card"><h2 data-i="scSetTitle"></h2><p class="mut" data-i="scSetHelp"></p><p id="scSt" class="mut"></p>
+<div class="f" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><input type="email" id="sc_em" data-p="email"><input type="password" id="sc_pw" data-p="pw"></div>
+<div class="row"><button class="p" id="sc_in" data-i="scConnect"></button><button class="s" id="sc_out" data-i="scDisconnect"></button></div>
+<div class="row adm" style="margin-top:12px"><label class="row" style="gap:6px"><span data-i="scFx"></span><input type="text" id="sc_fx" inputmode="decimal" style="width:90px"></label><button class="p" id="sc_fxs" data-i="scFxSave"></button></div></div>
 <div class="card adm"><h2 data-i="sRolesTitle"></h2><p class="mut" data-i="sRolesHelp"></p>
-<div class="wrap" style="max-height:340px"><table><thead><tr><th data-i="email"></th><th data-i="hRole"></th><th data-i="hStatus"></th><th></th></tr></thead><tbody id="rl"></tbody></table></div>
-<div class="row" style="margin-top:10px;align-items:flex-start"><textarea id="r_em" rows="2" class="grow" data-p="rEmails" style="min-width:240px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><select id="r_role"><option value="officer" data-i="officer"></option><option value="admin" data-i="admin"></option></select><button class="p" id="r_add" data-i="rAdd"></button></div></div>
+<div class="wrap" style="max-height:300px"><table><thead><tr><th data-i="email"></th><th data-i="hRole"></th><th></th></tr></thead><tbody id="rl"></tbody></table></div>
+<div class="row" style="margin-top:10px"><input type="text" id="r_em" class="grow" data-p="email"><select id="r_role"><option value="officer" data-i="officer"></option><option value="admin" data-i="admin"></option></select><button class="p" id="r_add" data-i="rAdd"></button></div></div>
 <p class="mut" id="noSet" hidden data-i="onlyAdminSettings"></p>
 </section>
 </main></div><div id="toast"></div>
@@ -127,12 +127,19 @@ td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
 const SUPABASE_URL='https://sageimjpqiadajxosdem.supabase.co', SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNhZ2VpbWpwcWlhZGFqeG9zZGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1ODk1OTQsImV4cCI6MjExMjE2NTU5NH0.VK9gOjUk1pcRddKCLRajCN3eZCA9bLd_WgYl-Tm7XRw', TPL='partner_payment_template.xlsx';
 
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+/* ---------- Scope of Works link (budget tracking) ---------- */
+// Scope of Works Supabase project (same URL and anon key as its config.js).
+const SCOPE_URL='https://zvgjisxhreoqkgkmxmqe.supabase.co', SCOPE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp2Z2ppc3hocmVvcWtna214bXFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2ODYzNDksImV4cCI6MjExMDI2MjM0OX0.-kd9Fk-06m1vERU785eukTo04Q3KjvpvMMSMJkCmYQg', SCOPE_FY=['2026-10','2027-09'];
+const sbS=(SCOPE_URL&&SCOPE_KEY)?supabase.createClient(SCOPE_URL,SCOPE_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pp-scope-auth'}}):null;
+// Snapshot of the published Scope of Works plan: staff > budget line > activity [l3, code, text, budget]
+const SCOPE_CAT=[{"n":"Soy Bonthoeurt","b":[{"c":"55.02","d":"Households have access to latrines for defecation.","k":"ITT output","m":7901,"a":[["01","55.02.01","Coordinate with PDRD to form and train the Sanitation Action Group (SAG), CCWC, Village leader, VHSGs on Community Led Total Sanitation (CLT",1256.0],["02","55.02.02","Coordinate with PDRD and local authority to implement CLTS with a special focus on MVC households for hardware subsidies (rural household sa",2625.0],["04","55.02.04","Conduct the reflection meeting with local authority, VHSGs, SAGs to follow up and monitor on CLTS progress and ODF celebration",2798.0],["05","55.02.05","Mobilize local authority, Youth group, SAGs and VHSGs to conduct village-cleaning campaign and waste management",1222.0]]},{"c":"55.04","d":"Community members have access to improved source of drinking water and treat water before consumption","k":"ITT output","m":9091.75,"a":[["01","55.04.01","Coordinate with PDRD to form the community groups (WSUG and WMC), capacity building, including DRR, environment and Climate Change Adaptatio",650.0],["03","55.04.03","Engagement with private sectors to construct/upgrade water points (piped water connection, borehole, common pond, water jar) with DRR/CCA co",6287.75],["04","55.04.04","Capacity building/training of local government officials and rural water operators on financing for WASH improvement.",1128.0],["06","55.04.06","Co-ordinate with PDRD to conduct awareness sessions, campaigns on safe drinking water, water storage with special emphasis on MVC households",1026.0]]},{"c":"69.01","d":"Local education authorities have increased knowledge and skills on teacher supervision using UL methodologies","k":"ITT output","m":4964.25,"a":[["01","69.01.01","Conduct training for Coaching and Feedback to PoE, DoE, SDs, and Staff of World Vision.",2100.0],["02","69.01.02","Collaborate with PoE, DoE and SD to do regular monitoring at school level - i.e. conduct classroom observation and feedback sessions, SSF an",1215.0],["03","69.01.03","Conduct quarterly review meetings with PoE and DoE who are supporting teacher training for primary school classes.",1649.25]]},{"c":"69.02","d":"Improved support on children with low learning outcome through remediation","k":"ITT output","m":3330,"a":[["01","69.02.01","Introduction meeting between SMC & CRFs on reporting the learning outcomes to the parents",1740.0],["02","69.02.02","Conduct quarterly meeting with teachers, parents, and CRFs on low performance children (Grade 1-6)",1020.0],["03","69.02.03","Work with school director to ensure that s/he conducts monthly meeting with the teachers to conduct the on-going remedial activities for low",570.0]]},{"c":"69.03","d":"Support mobilization and joint actions of CSOs and other key stakeholders to improved Cambodian Education system, especially to respond to the impact of COVID-19","k":"ITT output","m":2060,"a":[["01","69.03.01","Develop evidence based recommendations and related communication products and activities to share them with our targets",1000.0],["02","69.03.02","Implement advocacy actions with partners to engage the government for improved policies and budgets",500.0],["04","69.03.04","Capacity building and strengthen DoE, DMK and POE on function transfer",190.0],["05","69.03.05","Share the finding on 'School Budget' to relevant stakeholders at district level (half day workshop) to develop action plan responding the ke",370.0]]},{"c":"76.01","d":"Local formal and informal child protection mechanisms are mobilized to organize and coordinate child protection supports in community","k":"ITT output","m":1500,"a":[["06","76.01.06","Collaborate with schools and local duty bearers to organize International Children's Day",1500.0]]},{"c":"76.02","d":"Strengthened local community based services and support mechanisms to effectively prevent and respond to child protection incidents","k":"ITT output","m":5743.75,"a":[["01","76.02.01","Empowers and coaches CP&A group to implement R&R mechanism and ensure Vulnerable Children and Families are adequately supported",793.75],["02","76.02.02","Provides ongoing monitoring and support to CP&A group on their effort to implementation, regular reflection, learning and documentation",3600.0],["03","76.02.03","Coordinate with Provincial WCCC to provide training on Child Protection guide book for CCWC",600.0],["05","76.02.05","Conduct annual meeting with CP&A representatives to planning, monitoring and evaluation, and celebration",750.0]]},{"c":"40.04-S02","d":"Increased engagement and dialogue between citizens, local leaders, and government to improve public service (commune administration, health center, primary school)","k":"ITT output","m":10236,"a":[["01","40.04.01-S02","Work with with other sectors, projects and LNGOs to coordinate and implement social accountability in the Commune (either CVA or ISAF).",113.0],["03","40.04.03-S02","Establish team of citizen volunteer factilitators (CVA Working Group or CAFs) and conduct full training.",4618.0],["04","40.04.04-S02","Increase access to information and polcy information through pubilc education, information on public services and policy standards, and loca",960.0],["05","40.04.05-S02","Conduct data collection process (Monitoring Standards in CVA, or Serice Provider Self Assessment in ISAF) with service providers.",1035.0],["06","40.04.06-S02","Support citizen facilitators (CVAWG or CAFs) to conduct Citizen Monitoring meetings (Community Scorecards) with service users for all target",1560.0],["07","40.04.07-S02","Conduct interface meetings to produce an Action Plans between service receivers and service provider.",1380.0],["08","40.04.08-S02","Work with citizen representatievs (CVA Working group or CAFs) to monitor the implementation of the Action Plan, including integration into C",570.0]]},{"c":"","d":"Ground shelter for bicycle","k":"Community GN","m":1400,"a":[["","Community GN","Ground shelter for bicycle",1400]]},{"c":"","d":"Commune shelter","k":"Community GN","m":1000,"a":[["","Community GN","Commune shelter",1000]]},{"c":"","d":"Church renovation in Nasarin","k":"Community Gift","m":1000,"a":[["","Community Gift","Church renovation in Nasarin",1000]]},{"c":"","d":"Health center renovation","k":"Community Gift","m":1000,"a":[["","Community Gift","Health center renovation",1000]]},{"c":"","d":"Pre-school in Kouk Krasang","k":"Community Gift","m":1000,"a":[["","Community Gift","Pre-school in Kouk Krasang",1000]]},{"c":"40.01.14-S02","d":"Long Term Response (15 MVF), moved from Phorn Sokchea 40.01.14","k":"ITT output","m":2250.0,"a":[["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",2250.0]]}]},{"n":"Hien Piphup","b":[{"c":"54.01","d":"Increased the availability of quality Early Childhood Care and Development (ECCD) services at the community level (using ECD or GMIA approaches)","k":"ITT output","m":35069.35,"a":[["01","54.01.01","Conduct orientation workshops for the CCWC, HC's and VHSGs on ECCD and GMIA program implementation.",1621.97],["02","54.01.02","Co-ordinate with Health centre staff, CCWC to conduct initial training, monitor and supervise CHW/ VHSG (Potential youths…) on ECCD curricul",1855.0],["03","54.01.03","Conduct periodical trainings to the facilitators, volunteers, VHSGs, parent group leaders on ECD or GMIA",3336.0],["04","54.01.04","Conduct the behaviour change sessions to the parents, caregivers, grandmothers on a periodical basis.(ECD Manual or GMIA Facilitation Guide)",15460.38],["05","54.01.05","Conduct bi-monthly (once in 2 months) Intergenerational meetings for the adult household members with children under 5 years, especially spo",7812.0],["06","54.01.06","Conduct reflection meetings for the key stakeholders and facilitators to review the progress of the ECD or GMIA implementation.",2004.0],["07","54.01.07","Co-ordinate with CCWC members to ensure allocation of budget for health, nutrition, WASH and ECD centers in the Commune Investment Plan (CIP",69.0],["09","54.01.09","Develop/adapt, print, and distribute IEC materials and training manuals for core parent leaders, parenting group facilitators or GMIA facili",393.0],["10","54.01.10","Provide Capacity building to Commune Agriculture Officer to develop action to support families with children on nutrition sensitive agricult",202.0],["11","54.01.11","Conduct National Nutrition Day at sub-national level (provincial and district) to contribute to ENOUGH",2316.0]]},{"c":"55.03","d":"Increased access to handwashing facilities for mothers and caregivers.","k":"ITT output","m":6590,"a":[["01","55.03.01","CDF create community awareness with CCWC, SAG on household level cleaning campaign and environment cleaning campaign (including appropriate ",4390.0],["02","55.03.02","Provide hygiene kit, WASH facilities and distribute IEC materials to mothers/caregivers of MVC families.",2200.0]]},{"c":"67.02","d":"Community-based Inclusive Reading Camps established with standard","k":"ITT output","m":21088.95,"a":[["01","67.02.01","Conduct awareness meeting with local authorities (CC, CCWC, village chief) and community member on the rationale of Reading Camp & RAP.",600.0],["02","67.02.02","Mobilise the community to ensure supply of new reading materials to the book boxes in all Reading Camps",1000.0],["03","67.02.03","Provide Reading Camps with literacy materials and resources for renovation/new construction.",15402.0],["04","67.02.04","Conduct monitoring visit for the reading camp (New camps: 3 times/year, Existing camps: 2 times/year)",2150.0],["05","67.02.05","Visit for the reading camp from CC, CCWV, and Village Chief (twice per year)",60.0],["06","67.02.06","Work with the local authorities to conduct household mapping to find the MVC, dropout, and out of school children",976.95],["07","67.02.07","Conduct home visit to the households of the children who are MVCs, dropout, out-of-school, and children at risk of dropout",900.0]]},{"c":"","d":"Smart TV and LCD","k":"Community GN","m":2500,"a":[["","Community GN","Smart TV and LCD",2500]]},{"c":"40.01.14-S02","d":"Long Term Response (15 MVF), moved from Phorn Sokchea 40.01.14","k":"ITT output","m":2250.0,"a":[["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",2250.0]]}]},{"n":"Leap Sophy","b":[{"c":"68.01","d":"Target schools achieved RGC minimum standards for library facilities & materials","k":"ITT output","m":12869.05,"a":[["01","68.01.01","Conduct ToT/Refresher training on MoEYS Library Curriculum to PoE and DoE",300.0],["02","68.01.02","Conduct training to Librarians, school directors, and school cluster directors on MoEYS' library curriculum (6 days)",5391.53],["03","68.01.03","Work with community, school directors, and librarian to procure books and materials for libraries (as possible).",5255.0],["04","68.01.04","Mobilize the resources to run Mobile Library, esp. when schools close.",450.0],["05","68.01.05","Develop plan with community, school directors, and librarian to improve library facilities.",90.0],["06","68.01.06","Mobilize local communities to demand improved library services through National Reading Day (March).",1382.52]]},{"c":"68.02","d":"Key stakeholders equipped with knowledge of positive discipline","k":"ITT output","m":5200,"a":[["01","68.02.01","Conduct training/refresher ToT on Child Protection in School to staffs and partners (PoE, DoE).",300.0],["02","68.02.02","Conduct refresher training on Child Protection in School to teachers, and school directors.",4900.0]]},{"c":"75.01","d":"Caregivers improved knowledge and practices positive discipline and are connected to protection support services","k":"ITT output","m":28738.5,"a":[["01","75.01.01","Conduct start up workshop to identify local partners, their contribution, responsibilities and capacity to implement celebrating families",322.0],["02","75.01.02","Organize Celebrating Families ToT and Home Visit Guidance to community local partners (local community partners/facilitators, faith leaders,",2200.0],["03","75.01.03","Support local partners (local community partners/facilitators, faith leaders, community volunteers) to implement CF intervention in their ta",18630.0],["04","75.01.04","Support local partners to form male and female parents support groups",3000.0],["05","75.01.05","Conduct home visits to most vulnerable families to identify support needs and refer them to receive available support services in the commun",3000.0],["06","75.01.06","Organize annual celebrating families learning and reflection",1586.5]]},{"c":"75.02","d":"Community members increased awareness of child protection risks and participated in protecting vulnerable boys and girls","k":"ITT output","m":1300,"a":[["01","75.02.01","Engage local community influencers to conduct awareness sessions to promote positive parenting practices in their communities",1300.0]]},{"c":"","d":"Trash burner in Talam health center","k":"Community GN","m":2500,"a":[["","Community GN","Trash burner in Talam health center",2500]]},{"c":"","d":"School environment improvement in 3 schools","k":"Community Gift","m":5000,"a":[["","Community Gift","School environment improvement in 3 schools",5000]]},{"c":"40.01.14-S02","d":"Long Term Response (15 MVF), moved from Phorn Sokchea 40.01.14","k":"ITT output","m":2250.0,"a":[["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",2250.0]]}]},{"n":"Loum Sopheara","b":[{"c":"67.01","d":"Parents/caregivers have increased knowledge and skills to support literacy skill development of their children.","k":"ITT output","m":14912.72,"a":[["01","67.01.01","Conduct bi-weekly Reading Awareness Promotion (RAP) Session.",3195.0],["02","67.01.02","Facilitate the selection and replacement of Community Reading Facilitators.",900.0],["03","67.01.03","Conduct ToT training/refresher training on Reading Awareness Promotion (RAP), Reading Camp Curriculum and facilitation skills for Community ",3000.0],["04","67.01.04","Conduct monthly Reflection meetings with Community Reading Facilitators",3500.0],["05","67.01.05","Mobilize the caregivers/parents to set up reading corners in their houses",1500.0],["06","67.01.06","Coordinate annual cross-learning visits for Community Reading Facilitators to enhance out of school reading initiatives",1317.72],["07","67.01.07","Facilitate Annual Reading Celebration in the reading camp/community",1500.0]]},{"c":"74.01","d":"Children and adolescents are trained on life skills and participation skills","k":"ITT output","m":17008,"a":[["01","74.01.01","Conduct community and MVC mapping to engage RC adolescent, adolescent boys, girls, vulnerable and children with disability into CAY Clubs",2100.0],["02","74.01.02","Conduct ToT on Life Skills Curriculums to CAY Club Facilitators",2000.0],["03","74.01.03","Facilitate regular life skills training sessions to CAY clubs",6858.0],["04","74.01.04","Facilitate regular learning and reflection with CAY club participants and facilitators",6050.0]]},{"c":"74.02","d":"Children and adolescents increased capacity to manage projects and campaigns contributing ending violence against children and other social issues.","k":"ITT output","m":12842,"a":[["01","74.02.01","Conduct ToT to CAY Club Facilitators on how support CAY clubs develop and implement community projects and/or initiatives (CSLP)",1332.5],["02","74.02.02","Support CAY clubs develop and implement community projects and/or initiatives",6215.75],["03","74.02.03","Support CAY clubs mobilize resources and engage communities in the implementation of their community projects/initiatives",3078.75],["04","74.02.04","Support CAY club members to engage in the local decision making process such as ACRP, PQSRT, and WVI-C's decision making process",615.0],["05","74.02.05","Support CAY club members to engage and participate in the local social accountability process",400.0],["06","74.02.06","Support CAY club members engage in the local and national level child and youth networks",1200.0]]},{"c":"","d":"Library","k":"Community GN","m":9000,"a":[["","Community GN","Library",9000]]},{"c":"","d":"Smart TV","k":"Community GN","m":1200,"a":[["","Community GN","Smart TV",1200]]},{"c":"40.01.14-S02","d":"Long Term Response (10 MVF), moved from Phorn Sokchea 40.01.14","k":"ITT output","m":1500.0,"a":[["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",1500.0]]}]},{"n":"Leak Lida","b":[{"c":"55.01","d":"Health Centers (HC) have appropriate WASH infrastructure for clean deliveries to prevent the spread of infections","k":"ITT output","m":3196,"a":[["01","55.01.01","Build and maintain WASH facilities construction/renovation with standard design (GESI and DRR/CCA) in health centers issued by the Ministry ",2850.0],["02","55.01.02","Coordinate with PHD to conduct the training on Six Cleans and WASH safe birth to HC staff and VHSG and then Support for Outreach program (3 ",346.0]]},{"c":"66.01","d":"UL teachers have increased knowledge and apply learner-centered pedagogical skills","k":"ITT output","m":7499.58,"a":[["01","66.01.01","Conduct ToT to UL master trainers",443.4],["02","66.01.02","Conduct UL training by including the learner-centred pedagogical skills, inclusive education, and SSF to AP Staff and education partners (Do",1088.38],["03","66.01.03","Conduct UL training by including the learner-centred pedagogical skills, inclusive education, and SSF for school director and teachers grade",5109.0],["04","66.01.04","Support Back-to-school Campaign by the government",858.8]]},{"c":"66.02","d":"Increase the amount of locally relevant reading materials available for boys and girls","k":"ITT output","m":5984,"a":[["01","66.02.01","Work with the school to plan, procure, and distribute storybooks, workbooks, charts, posters, etc to ensure print rich classrooms",4230.0],["02","66.02.02","Mobilize the teachers and student council to produce teaching and learning materials quarterly through engaging with the school directors",704.0],["03","66.02.03","Participate in the monthly Thursday Technical Meeting with the school on TLM topic",1050.0]]},{"c":"","d":"Smart TV and LCD","k":"Community GN","m":1200,"a":[["","Community GN","Smart TV and LCD",1200]]},{"c":"","d":"Carola on Ou Thom and Pongro primary schools","k":"Community Gift","m":2200,"a":[["","Community Gift","Carola on Ou Thom and Pongro primary schools",2200]]},{"c":"40.01.14-S02","d":"Long Term Response (10 MVF), moved from Phorn Sokchea 40.01.14","k":"ITT output","m":1500.0,"a":[["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",1500.0]]}]},{"n":"Phorn Sokchea","b":[{"c":"40.01-S02","d":"Community stakeholders (CBOs, FBOs, AC, representatives of community members, youths and children) and duty bearers are engaged in planning process, implementation, monitoring and review to address key CWB issues and priorities.","k":"ITT output","m":35009.12,"a":[["09","40.01.09-S02","Form CRP leading group (members should select from starter group) and build their capacity on CRP (Exisiting AP)",1461.0],["10","40.01.10-S02","CRP leading group facilitate CRP process with engagement of wider community stakeholders to develop CRP plan and budget (Existing AP)",1185.0],["11","40.01.11-S02","Incoporate CRP plans with government Commune Investment Plan (CIP), annual AP plan and other partner's plan as agreed in CRP budget and plan",1739.37],["12","40.01.12-S02","CRP leading group conduct quarterly meeting with community stakeholders and duty bearers to monitor and review the CRP plans. (Existing AP)",1660.0],["14","40.01.14-S02","Provide interventions (based on causes of vulnerability) to MVC through partnering with youths, church/other faith members, CRP Leading Grou",28963.75]]},{"c":"40.02-S02","d":"Capacity of CBOs, FBOs, LNGOs and community groups are strengthened and implementation of community initiatives for CWB.","k":"ITT output","m":27537,"a":[["03","40.02.03-S02","Conduct capacity assessment of potential partners (CBOs, FBOs, LNGOs) and community groups using appropriate tool (OCAT and CCSA); and devel",717.0],["04","40.02.04-S02","Organize capacity building for CBOs, FBOs, LNGOs and community groups following the agreed CBP",728.0],["05","40.02.05-S02","Orient CBOs, FBOs, LNGOs and community groups about micro-project development (micro-project can link to ACRP)",960.0],["06","40.02.06-S02","Support to implement and monitor micro-project",23500.0],["07","40.02.07-S02","CBOs, FBOs, LNGO and community groups conduct reflections on the progress of implementing their micro-projects and effectiveness of micro-pr",1632.0]]},{"c":"40.03-S02","d":"Functioning, inclusive  mechanisms are in place for community members, including girls and boys, to be informed, provide feedback (and make complaints) to WV and partners.","k":"ITT output","m":448,"a":[["02","40.03.02-S02","Establish and Implement Contextulize Community Feedback and Response System at AP level",448.0]]},{"c":"81.01-S18","d":"Community Partners, children’s clubs/groups and community volunteers have increased knowledge and skills on Child Sponsorship and its contribution to CWB","k":"ITT output","m":5250,"a":[["01","81.01.01-S18","Conducts training on Child Sponsorship Basic Orientation (CSBO) to selected local authority and key partners especially youth volunteers.",746.0],["02","81.01.02-S18","Uses CE (Community Engagement) tool to coordinates and engage potential community group member to develop key sponsorship and communication ",746.0],["03","81.01.03-S18","Coordinate community group member to conduct sponsorship Awareness session to parents, caregiver and wider community.",2368.0],["04","81.01.04-S18","Conduct training on Sponsorship Essentials to key partners and youth volunteers in order to promote understanding on Community led care & pr",738.0],["05","81.01.05-S18","Community key partners conduct regular reflection among community people on sponsorship understanding (Semi-annually)",427.0],["06","81.01.06-S18","Coordinates capacity building session to sponsorship volunteer (key partner, local authority or youth volunteer) to enable them provide an e",225.0]]},{"c":"81.02-S18","d":"RC selection and registration is completed based on agreed upon plans by community partners and volunteers.","k":"ITT output","m":678,"a":[["05","81.02.05-S18","Cooperates with members of the AP team, local authorities, key partners and caregivers to conduct RC recruitment and reflection",678.0]]},{"c":"81.03-S18","d":"Child sponsorship is integrated in programme planning and implementation process to strengthen community led care and protection; and promote child participation and voice.","k":"ITT output","m":9073,"a":[["01","81.03.01-S18","Conduct SIP Reflection (with AP staff, community key partners, children, and parents/caregivers) to identify the current situation of sponso",162.0],["02","81.03.02-S18","Conduct Sponsorship Annual Planning with local authorities, key partners, parents/children, and children to strengthen community led-care an",412.0],["04","81.03.04-S18","Work with the local authority to identify potential community people, partners and/or youth volunteers to form CLCM (Community-Led Child Mon",738.0],["05","81.03.05-S18","Cooperates with relevant partners to provide capacity-building sessions to increase capacity of CLCM members and enable them to play the rol",1557.0],["06","81.03.06-S18","Coordinates regular reflection meetings with CLCM members to share the good practices and challenges that need to address.",2712.0],["07","81.03.07-S18","Works with CLCM members and existing child protection committee to report and respond/support actions that help reduce risks or improve the ",3492.0]]},{"c":"81.04-S18","d":"Integrated activities for sponsor communications completed with quality","k":"ITT output","m":46190.4,"a":[["01","81.04.01-S18","Coordinates, engages, and empowers volunteers, and community key partners to produce good quality and on-time delivery of Rich Media Content",1750.0],["02","81.04.02-S18","Leads and among staff, youth, and community key partners to review quality of RC data and capture Child Update Photo (CUP) for the productio",7000.0],["03","81.04.03-S18","Works with community key partners and volunteers to facilitate Registered Children to complete Child Expression Worksheet (CEW).",22128.4],["04","81.04.04-S18","Capacitates and engages (including regular reflections) volunteers and community key partners to produce good quality and on-time delivery o",15312.0]]},{"c":"44.02-S15","d":"Target communities led climate change mitigation intervention for well-being of their children","k":"ITT output","m":4850.6,"a":[["01","44.02.01-S15","DMC (DCDM,CCDM,VDMG) with other skill partners facilitate training to community partners/groups (Ex: AC, Youth Groups, SSC/SDMC …) including",828.0],["02","44.02.02-S15","Cooperate with community groups and local authorities for waste management campaign in the community",1022.6],["05","44.02.05-S15","Support community groups on implementing Mircro project/ Financeial Partnering on Climate Climage mitigation/ Environment issues",3000.0]]}]}];
+let scopeLinks={},fxRate=4000,scopeUser='';
+
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
  fmt=n=>Number(n||0).toLocaleString('en-US'),num=s=>parseFloat(String(s).replace(/[^0-9.\-]/g,''))||0,
  today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-const RECOVERY=/type=recovery/.test(location.hash),APP_URL=location.origin+location.pathname;
-let team=[],hasAdmin=true,parsed=null,events=[],master=[],mmap={},sess='',pv=null,retTab='',wImp=null,roles=[],role='officer',legacy=false,
- bank=null,bankEd=null,rep=null,repCache={},logRows=[],logLimit=300,tplDate=undefined,yearTouched=false,mis=null;
+let parsed=null,events=[],master=[],mmap={},sess='',pv=null,retTab='',wImp=null,roles=[],role='officer',legacy=false,
+ bank=null,bankEd=null,rep=null,repCache={},logRows=[],logLimit=300,tplDate=undefined,yearTouched=false;
 const isAdmin=()=>legacy||role==='admin';
 const T={en:{
 title:'Partner Payment System',sub:'Mongkol Borei II AP',signin:'Sign in',email:'Email',pw:'Password',signout:'Sign out',admin:'Admin',officer:'Officer',
@@ -148,7 +155,7 @@ sParts:'Participants',sPay:'To be paid',sTotal:'Total allowance (KHR)',sNotIn:'N
 hName:'Name',hSex:'Sex',hVillage:'Village',hCommune:'Commune',hWing:'Wing #',hD1:'Day 1',hD2:'Day 2',hAllow:'Allowance',hCheck:'Check',
 fNoWing:'No Wing #',fLead:'Added leading 0',fLen:'Check length',fDupW:'Duplicate Wing #',fNotIn:'Not in Wing list',fAlso:'Also paid in {0}',fNoPay:'No payment',ok:'OK',
 addWing:'Add Wing',save:'Save to database',saving:'Saving…',savedMsg:'Saved ✔ — go to History & Download',
-cannotRead:'Cannot read file: {0}',oldXls:'This is an old-style .xls file. Open it in Excel and Save As .xlsx, or upload the original export from the system.',
+cannotRead:'Cannot read file: {0}',
 errConfirm:'{0} row(s) have no Wing #. They will be saved but left out of the Excel. Continue?',
 replaceConfirm:'Event {0} is already saved. Replace it with this file? Its status goes back to Uploaded.',
 replacePaid:'Event {0} is already marked Paid. Replacing it cannot be undone. Continue?',
@@ -186,11 +193,6 @@ e_wing:'Wing account',e_event:'Event',e_role:'User',e_export:'Download',
 lEmpty:'No changes recorded yet',lNote:'Every change to Wing accounts, events and roles is recorded by the database itself. Nobody can edit or remove these lines from this app.',
 dEvent:'{0} people · {1} KHR',dRep:'{0} → {1} people · {2} → {3} KHR',dExp:'{0} payees · {1} KHR',
 f_wing_no:'Wing #',f_khmer_name:'Khmer name',f_gender:'Gender',f_phone:'Phone',f_account_name:'Account name',f_currency:'Currency',
-misTitle:'Missing Wing accounts',misScan:'Find missing accounts',
-misHelp:'Finds every Wing # that is not in the Wing list, in events not yet Paid and in the file you just uploaded. Look them all up in Wing in one go, then paste the names here (or type them in the table) and save them all at once.',
-misNone:'No missing Wing accounts',misCount:'{0} missing Wing accounts',misCopy:'Copy numbers',misCopied:'Copied {0} numbers',misCsv:'⬇ List (CSV)',misPaste:'Paste names',
-misPasteHelp:'Paste two columns from Excel or Wing: Wing # then account name. One account per line.',misApply:'Fill names',misFilled:'Filled {0} of {1}',
-misSave:'Save {0} filled accounts',misSaved:'Saved {0} Wing accounts',misGo:'Fill {0} missing Wing accounts',hEvents:'Events',hAcctFill:'Account name (as in Wing)',misUnsaved:'(not saved yet)',misNoName:'Type or paste at least one account name',
 sTplTitle:'Excel template',
 sTplHtml:'Upload <b>Partner_Payment_Checking_FY26…xlsx</b> once. Every download is built from it, so formulas, checks and the Wing master list stay intact. New Wing accounts found inside it are added to the database automatically; ones already there are skipped.',
 sTplUp:'Upload / replace template',tplStored:'✔ Template stored · updated {0}',tplNone:'No template uploaded yet',
@@ -202,18 +204,18 @@ src_seq:'Row number',src_wing_no:'Wing account #',src_account_name:'Account name
 bTextHint:'For fixed text, {events} = event codes and {date} = today',
 bankNeed:'A bank file needs every selected event to be Checked or Paid',bankUnknown:'Add the {0} unknown Wing account(s) first. A bank file cannot contain unknown accounts.',
 bankConfirm:'Create bank file for {0} payees, total {1} KHR?',bankReady:'Bank file ready — {0} payees',bankEmpty:'Nothing to pay',
- sRolesTitle:'Team roles',
-regLink:'Create account (first time)',forgotLink:'Forgot password',backLink:'Back to sign in',regBtn:'Create account',pw2:'Repeat password',resetBtn:'Send reset link',newpwBtn:'Save new password',
-regHelp:'Use the email your admin added for you, then choose your own password.',resetHelp:'Enter your email and we will send a link to choose a new password.',newpwHelp:'Choose a new password.',
-pwShort:'Password must be at least 8 characters',pwMismatch:'The two passwords do not match',regDenied:'This email has not been added by an admin yet. Ask your admin to add it in Setup.',
-regCheckMail:'Account created. Check your inbox ({0}) and click the confirmation link, then sign in.',alreadyReg:'This email already has an account. Use Forgot password if you cannot sign in.',resetSent:'If this email has an account, a link to choose a new password has been sent.',pwSaved:'Password saved',
-hStatus:'Login',stNone:'Not signed up yet',stWait:'Waiting for email confirmation',stNever:'Account created, not signed in yet',stLast:'Last sign-in {0}',stNoRole:'Has a login but no role (works as officer)',
-rEmails:'One or more emails (separate with space, comma or new line)',rolesSaved:'Saved {0} emails',
-sRolesHelp:'Add each team member\'s email and choose a role. The person then opens the app, clicks Create account and chooses their own password. Only emails added here can create an account. Officers can upload events, mark them Checked and manage Wing accounts. Admins can also mark Paid, delete events and Wing accounts, change the template and manage this list. Only admins can see this list.',
+sRolesTitle:'Team roles',
+sRolesHelp:'Create the login in Supabase → Authentication → Users, then give the person a role here. Officers can upload events, mark them Checked and manage Wing accounts. Admins can also mark Paid, delete events and Wing accounts, change the template and manage roles. Anyone without a role is an officer.',
 hRole:'Role',rAdd:'Add / update',rRemove:'Remove',roleSaved:'Role saved',roleRemoved:'Role removed',roleConfirm:'Remove the role for {0}? They become an officer.',
 noAdminBanner:'No admin is set yet. Run schema_v2.sql in Supabase (with your email) so someone can mark events Paid.',
 needSql:'Roles are not set up yet: run schema_v2.sql in Supabase → SQL Editor. Until then everyone has full access.',
-runSql:'run schema_v2.sql in Supabase',onlyAdminSettings:'Only an admin can change settings.'
+runSql:'run schema_v2.sql in Supabase',onlyAdminSettings:'Only an admin can change settings.',
+scTitle:'Scope of Works budget link',scHelp:'Pick the staff, budget line and activity this payment belongs to. The amount is added to Scope of Works budget tracking in the month of the paid date (the event end date until it is paid).',
+scStaff:'Staff\u2026',scBud:'Budget line\u2026',scAct:'Activity\u2026',hScope:'Scope of Works',scNone:'Not linked',scLink:'Link',scFor:'Scope of Works link for {0}',scSave:'Save link',scClear:'Remove link',
+scNoLink:'No Scope of Works activity is selected. This event will not count in budget tracking. Save anyway?',scIncomplete:'Choose staff, budget line and activity.',scLinkFail:'Link not saved: {0}. Run Part 3 of schema_full_v3.sql in Supabase, or an admin must change a Paid event.',scSaved:'Linked to {0}',
+scNoCfg:'Scope of Works project is not set: put its URL and anon key at SCOPE_URL / SCOPE_KEY in this file.',scNoLogin:'Connect to Scope of Works first (Setup tab).',scSynced:'Scope of Works updated: {0} event(s)',scOutFY:'{0} outside FY27, not counted',scSyncFail:'Scope of Works sync failed: {0}',
+scSyncAll:'Sync to Scope of Works',scSetTitle:'Scope of Works connection',scSetHelp:'Sign in with your Scope of Works account so payments reach its budget tracking. The rate converts KHR to USD.',scConnect:'Connect',scDisconnect:'Disconnect',scConnected:'Connected as {0}',scOff:'Not connected to Scope of Works',
+scFx:'KHR per 1 USD',scFxSave:'Save rate',scBad:'Rate must be a number above 0',scFxSaved:'Rate saved: {0} KHR = 1 USD'
 },km:{
 title:'ប្រព័ន្ធបង់ប្រាក់ដៃគូ',sub:'កម្មវិធីតំបន់ មង្គលបូរី ២',signin:'ចូលប្រើប្រាស់',email:'អ៊ីមែល',pw:'ពាក្យសម្ងាត់',signout:'ចាកចេញ',admin:'អ្នកគ្រប់គ្រង',officer:'មន្ត្រី',
 tUp:'១ · ផ្ទុកឡើង',tHist:'២ · ប្រវត្តិ និងទាញយក',tWing:'៣ · គណនី Wing',tRep:'របាយការណ៍ប្រចាំខែ',tLog:'កំណត់ត្រាការផ្លាស់ប្តូរ',tSet:'ការកំណត់',
@@ -228,7 +230,7 @@ sParts:'អ្នកចូលរួម',sPay:'ត្រូវបង់',sTotal:'
 hName:'ឈ្មោះ',hSex:'ភេទ',hVillage:'ភូមិ',hCommune:'ឃុំ',hWing:'លេខ Wing',hD1:'ថ្ងៃទី ១',hD2:'ថ្ងៃទី ២',hAllow:'ប្រាក់ឧបត្ថម្ភ',hCheck:'ការត្រួតពិនិត្យ',
 fNoWing:'គ្មានលេខ Wing',fLead:'បានបន្ថែមលេខ 0 ខាងមុខ',fLen:'ពិនិត្យប្រវែងលេខ',fDupW:'លេខ Wing ស្ទួន',fNotIn:'មិនមានក្នុងបញ្ជី Wing',fAlso:'បានបង់រួចក្នុង {0}',fNoPay:'មិនមានការបង់',ok:'ត្រឹមត្រូវ',
 addWing:'បន្ថែម Wing',save:'រក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ',saving:'កំពុងរក្សាទុក…',savedMsg:'បានរក្សាទុក ✔ — សូមទៅកាន់ ប្រវត្តិ និងទាញយក',
-cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',oldXls:'នេះជាឯកសារ .xls បែបចាស់។ សូមបើកក្នុង Excel រួច Save As .xlsx ឬផ្ទុកឡើងឯកសារដើមពីប្រព័ន្ធ។',
+cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',
 errConfirm:'{0} ជួរគ្មានលេខ Wing។ ជួរទាំងនោះនឹងត្រូវរក្សាទុក ប៉ុន្តែមិនដាក់ក្នុង Excel ទេ។ បន្តដែរឬទេ?',
 replaceConfirm:'សកម្មភាព {0} បានរក្សាទុករួចហើយ។ ជំនួសដោយឯកសារនេះឬ? ស្ថានភាពនឹងត្រឡប់ទៅជា បានផ្ទុកឡើង។',
 replacePaid:'សកម្មភាព {0} ត្រូវបានដាក់ថា បានបង់ រួចហើយ។ ការជំនួសមិនអាចត្រឡប់វិញបានទេ។ បន្តដែរឬទេ?',
@@ -266,11 +268,6 @@ e_wing:'គណនី Wing',e_event:'សកម្មភាព',e_role:'អ្ន�
 lEmpty:'មិនទាន់មានការកត់ត្រាទេ',lNote:'រាល់ការផ្លាស់ប្តូរគណនី Wing សកម្មភាព និងតួនាទី ត្រូវបានកត់ត្រាដោយមូលដ្ឋានទិន្នន័យផ្ទាល់។ គ្មាននរណាអាចកែ ឬលុបបន្ទាត់ទាំងនេះពីកម្មវិធីនេះបានទេ។',
 dEvent:'{0} នាក់ · {1} រៀល',dRep:'{0} → {1} នាក់ · {2} → {3} រៀល',dExp:'អ្នកទទួល {0} នាក់ · {1} រៀល',
 f_wing_no:'លេខ Wing',f_khmer_name:'ឈ្មោះខ្មែរ',f_gender:'ភេទ',f_phone:'ទូរស័ព្ទ',f_account_name:'ឈ្មោះគណនី',f_currency:'រូបិយប័ណ្ណ',
-misTitle:'គណនី Wing ដែលខ្វះ',misScan:'រកគណនីដែលខ្វះ',
-misHelp:'រកលេខ Wing ទាំងអស់ដែលមិនមានក្នុងបញ្ជី Wing ក្នុងសកម្មភាពដែលមិនទាន់បានបង់ និងក្នុងឯកសារដែលទើបផ្ទុកឡើង។ ស្វែងរកទាំងអស់ក្នុង Wing តែម្តង រួចបិទភ្ជាប់ឈ្មោះនៅទីនេះ (ឬវាយក្នុងតារាង) ហើយរក្សាទុកទាំងអស់ព្រមគ្នា។',
-misNone:'គ្មានគណនី Wing ដែលខ្វះទេ',misCount:'ខ្វះគណនី Wing {0}',misCopy:'ចម្លងលេខ',misCopied:'បានចម្លងលេខ {0}',misCsv:'⬇ បញ្ជី (CSV)',misPaste:'បិទភ្ជាប់ឈ្មោះ',
-misPasteHelp:'បិទភ្ជាប់ពីរជួរឈរពី Excel ឬ Wing៖ លេខ Wing រួចឈ្មោះគណនី។ មួយគណនីមួយបន្ទាត់។',misApply:'បំពេញឈ្មោះ',misFilled:'បានបំពេញ {0} ក្នុងចំណោម {1}',
-misSave:'រក្សាទុកគណនីដែលបានបំពេញ {0}',misSaved:'បានរក្សាទុកគណនី Wing {0}',misGo:'បំពេញគណនី Wing ដែលខ្វះ {0}',hEvents:'សកម្មភាព',hAcctFill:'ឈ្មោះគណនី (ដូចក្នុង Wing)',misUnsaved:'(មិនទាន់រក្សាទុក)',misNoName:'សូមវាយ ឬបិទភ្ជាប់ឈ្មោះគណនីយ៉ាងតិចមួយ',
 sTplTitle:'ឯកសារគំរូ Excel',
 sTplHtml:'ផ្ទុកឡើង <b>Partner_Payment_Checking_FY26…xlsx</b> តែម្តង។ រាល់ការទាញយកត្រូវបានបង្កើតពីឯកសារនេះ ដូច្នេះរូបមន្ត ការត្រួតពិនិត្យ និងបញ្ជីគណនី Wing នៅដដែល។ គណនី Wing ថ្មីដែលរកឃើញក្នុងឯកសារនឹងត្រូវបន្ថែមក្នុងមូលដ្ឋានទិន្នន័យដោយស្វ័យប្រវត្តិ ហើយគណនីដែលមានរួចហើយនឹងត្រូវរំលង។',
 sTplUp:'ផ្ទុកឡើង / ជំនួសឯកសារគំរូ',tplStored:'✔ មានឯកសារគំរូ · ធ្វើបច្ចុប្បន្នភាព {0}',tplNone:'មិនទាន់មានឯកសារគំរូទេ',
@@ -282,18 +279,18 @@ src_seq:'លេខរៀង',src_wing_no:'លេខគណនី Wing',src_accoun
 bTextHint:'សម្រាប់អត្ថបទថេរ {events} = លេខកូដសកម្មភាព និង {date} = ថ្ងៃនេះ',
 bankNeed:'ឯកសារធនាគារត្រូវការសកម្មភាពដែលបានជ្រើសទាំងអស់ជា បានត្រួតពិនិត្យ ឬ បានបង់',bankUnknown:'សូមបន្ថែមគណនី Wing មិនស្គាល់ {0} ជាមុនសិន។ ឯកសារធនាគារមិនអាចមានគណនីមិនស្គាល់បានទេ។',
 bankConfirm:'បង្កើតឯកសារធនាគារសម្រាប់អ្នកទទួល {0} នាក់ សរុប {1} រៀលឬ?',bankReady:'ឯកសារធនាគាររួចរាល់ — អ្នកទទួល {0} នាក់',bankEmpty:'គ្មានអ្វីត្រូវបង់ទេ',
- sRolesTitle:'តួនាទីក្រុមការងារ',
-regLink:'បង្កើតគណនី (លើកដំបូង)',forgotLink:'ភ្លេចពាក្យសម្ងាត់',backLink:'ត្រឡប់ទៅចូលគណនី',regBtn:'បង្កើតគណនី',pw2:'ពាក្យសម្ងាត់ម្តងទៀត',resetBtn:'ផ្ញើតំណកំណត់ឡើងវិញ',newpwBtn:'រក្សាទុកពាក្យសម្ងាត់ថ្មី',
-regHelp:'ប្រើអ៊ីមែលដែលអ្នកគ្រប់គ្រងបានបន្ថែមឱ្យអ្នក រួចជ្រើសរើសពាក្យសម្ងាត់ផ្ទាល់ខ្លួន។',resetHelp:'បញ្ចូលអ៊ីមែលរបស់អ្នក យើងនឹងផ្ញើតំណសម្រាប់ជ្រើសរើសពាក្យសម្ងាត់ថ្មី។',newpwHelp:'សូមជ្រើសរើសពាក្យសម្ងាត់ថ្មី។',
-pwShort:'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ',pwMismatch:'ពាក្យសម្ងាត់ទាំងពីរមិនដូចគ្នាទេ',regDenied:'អ៊ីមែលនេះមិនទាន់ត្រូវបានអ្នកគ្រប់គ្រងបន្ថែមទេ។ សូមស្នើអ្នកគ្រប់គ្រងបន្ថែមវាក្នុងផ្ទាំងការកំណត់។',
-regCheckMail:'បានបង្កើតគណនី។ សូមពិនិត្យប្រអប់សារ ({0}) ហើយចុចតំណបញ្ជាក់ រួចចូលគណនី។',alreadyReg:'អ៊ីមែលនេះមានគណនីរួចហើយ។ ប្រើ ភ្លេចពាក្យសម្ងាត់ ប្រសិនបើចូលមិនបាន។',resetSent:'ប្រសិនបើអ៊ីមែលនេះមានគណនី តំណសម្រាប់ជ្រើសរើសពាក្យសម្ងាត់ថ្មីត្រូវបានផ្ញើហើយ។',pwSaved:'បានរក្សាទុកពាក្យសម្ងាត់',
-hStatus:'គណនីចូល',stNone:'មិនទាន់បង្កើតគណនី',stWait:'កំពុងរង់ចាំការបញ្ជាក់អ៊ីមែល',stNever:'បានបង្កើតគណនី មិនទាន់ចូលប្រើ',stLast:'ចូលចុងក្រោយ {0}',stNoRole:'មានគណនី តែគ្មានតួនាទី (ធ្វើការជាមន្ត្រី)',
-rEmails:'អ៊ីមែលមួយ ឬច្រើន (ដាក់ដកឃ្លា សញ្ញាក្បៀស ឬបន្ទាត់ថ្មី)',rolesSaved:'បានរក្សាទុក {0} អ៊ីមែល',
-sRolesHelp:'បន្ថែមអ៊ីមែលរបស់សមាជិកក្រុម ហើយជ្រើសរើសតួនាទី។ បន្ទាប់មកអ្នកនោះបើកកម្មវិធី ចុច បង្កើតគណនី ហើយកំណត់ពាក្យសម្ងាត់ដោយខ្លួនឯង។ មានតែអ៊ីមែលដែលបានបន្ថែមនៅទីនេះប៉ុណ្ណោះដែលអាចបង្កើតគណនីបាន។ មន្ត្រីអាចផ្ទុកឡើងសកម្មភាព ដាក់ថា បានត្រួតពិនិត្យ និងគ្រប់គ្រងគណនី Wing។ អ្នកគ្រប់គ្រងអាចដាក់ បានបង់ លុបសកម្មភាព និងគណនី Wing ប្តូរឯកសារគំរូ និងគ្រប់គ្រងបញ្ជីនេះ។ មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលឃើញបញ្ជីនេះ។',
+sRolesTitle:'តួនាទីក្រុមការងារ',
+sRolesHelp:'បង្កើតគណនីចូលក្នុង Supabase → Authentication → Users រួចផ្តល់តួនាទីនៅទីនេះ។ មន្ត្រីអាចផ្ទុកឡើងសកម្មភាព ដាក់ថា បានត្រួតពិនិត្យ និងគ្រប់គ្រងគណនី Wing។ អ្នកគ្រប់គ្រងអាចដាក់ បានបង់ លុបសកម្មភាព និងគណនី Wing ប្តូរឯកសារគំរូ និងគ្រប់គ្រងតួនាទី។ អ្នកដែលគ្មានតួនាទីជាមន្ត្រី។',
 hRole:'តួនាទី',rAdd:'បន្ថែម / កែប្រែ',rRemove:'ដកចេញ',roleSaved:'បានរក្សាទុកតួនាទី',roleRemoved:'បានដកតួនាទី',roleConfirm:'ដកតួនាទីរបស់ {0} ឬ? អ្នកនោះនឹងក្លាយជាមន្ត្រី។',
 noAdminBanner:'មិនទាន់មានអ្នកគ្រប់គ្រងទេ។ សូមដំណើរការ schema_v2.sql ក្នុង Supabase (ជាមួយអ៊ីមែលរបស់អ្នក) ដើម្បីឱ្យមានអ្នកអាចដាក់សកម្មភាពថា បានបង់។',
 needSql:'តួនាទីមិនទាន់បានដំឡើងទេ៖ សូមដំណើរការ schema_v2.sql ក្នុង Supabase → SQL Editor។ រហូតដល់ពេលនោះ អ្នកទាំងអស់មានសិទ្ធិពេញលេញ។',
-runSql:'សូមដំណើរការ schema_v2.sql ក្នុង Supabase',onlyAdminSettings:'មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចប្តូរការកំណត់។'
+runSql:'សូមដំណើរការ schema_v2.sql ក្នុង Supabase',onlyAdminSettings:'មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចប្តូរការកំណត់។',
+scTitle:'ការភ្ជាប់ទៅថវិកា Scope of Works',scHelp:'ជ្រើសរើសបុគ្គលិក បន្ទាត់ថវិកា និងសកម្មភាព ដែលការបង់ប្រាក់នេះជាកម្មសិទ្ធិ។ ចំនួនទឹកប្រាក់នឹងត្រូវបន្ថែមទៅការតាមដានថវិកា ក្នុងខែនៃថ្ងៃបង់ប្រាក់ (ឬថ្ងៃបញ្ចប់ព្រឹត្តិការណ៍ ប្រសិនបើមិនទាន់បង់)។',
+scStaff:'បុគ្គលិក…',scBud:'បន្ទាត់ថវិកា…',scAct:'សកម្មភាព…',hScope:'Scope of Works',scNone:'មិនទាន់ភ្ជាប់',scLink:'ភ្ជាប់',scFor:'ការភ្ជាប់ Scope of Works សម្រាប់ {0}',scSave:'រក្សាទុកការភ្ជាប់',scClear:'ដកការភ្ជាប់ចេញ',
+scNoLink:'មិនទាន់បានជ្រើសរើសសកម្មភាព Scope of Works ទេ។ ព្រឹត្តិការណ៍នេះនឹងមិនត្រូវបានរាប់ក្នុងការតាមដានថវិកាឡើយ។ រក្សាទុកដដែលឬ?',scIncomplete:'សូមជ្រើសរើសបុគ្គលិក បន្ទាត់ថវិកា និងសកម្មភាព។',scLinkFail:'មិនអាចរក្សាទុកការភ្ជាប់៖ {0}។ សូមដំណើរការ schema_full_v3.sql (Part 3) ក្នុង Supabase។',scSaved:'បានភ្ជាប់ទៅ {0}',
+scNoCfg:'មិនទាន់កំណត់គម្រោង Scope of Works ទេ៖ សូមដាក់ URL និង anon key នៅ SCOPE_URL / SCOPE_KEY ក្នុងឯកសារនេះ។',scNoLogin:'សូមភ្ជាប់ទៅ Scope of Works ជាមុនសិន (ផ្ទាំងការកំណត់)។',scSynced:'បានធ្វើបច្ចុប្បន្នភាព Scope of Works៖ {0} ព្រឹត្តិការណ៍',scOutFY:'{0} នៅក្រៅ FY27 មិនត្រូវបានរាប់',scSyncFail:'ការផ្ញើទៅ Scope of Works បរាជ័យ៖ {0}',
+scSyncAll:'ផ្ញើទៅ Scope of Works',scSetTitle:'ការតភ្ជាប់ Scope of Works',scSetHelp:'ចូលដោយប្រើគណនី Scope of Works របស់អ្នក ដើម្បីឱ្យការបង់ប្រាក់ទៅដល់ការតាមដានថវិកា។ អត្រាប្តូរប្រាក់បម្លែងរៀលទៅដុល្លារ។',scConnect:'ភ្ជាប់',scDisconnect:'ផ្តាច់',scConnected:'បានភ្ជាប់ជា {0}',scOff:'មិនទាន់ភ្ជាប់ទៅ Scope of Works',
+scFx:'រៀលក្នុង ១ ដុល្លារ',scFxSave:'រក្សាទុកអត្រា',scBad:'អត្រាត្រូវតែជាលេខធំជាង ០',scFxSaved:'បានរក្សាទុកអត្រា៖ {0} រៀល = ១ ដុល្លារ'
 }};
 
 const LS=(()=>{try{return window.localStorage}catch(e){return null}})();
@@ -304,45 +301,20 @@ function applyLang(){document.documentElement.lang=lang;document.querySelectorAl
  document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  document.title=t('title')+' · MBR2';
- [drawEvents,drawMaster,renderPv,drawMis,()=>parsed&&render(),()=>rep&&drawRep(),drawLog,drawRoles,drawBank,drawRoleTag,drawTpl,fillYears].forEach(f=>{try{f()}catch(e){}})}
+ [drawEvents,drawMaster,renderPv,()=>parsed&&render(),()=>rep&&drawRep(),drawLog,drawRoles,drawBank,drawRoleTag,drawTpl,fillYears,scopeRefresh].forEach(f=>{try{f()}catch(e){}})}
 document.querySelectorAll('.langsel').forEach(s=>s.onchange=()=>{lang=s.value;try{LS&&LS.setItem('pp_lang',lang)}catch(e){}applyLang()});
 function toast(m,e){const x=$('toast');x.textContent=m;x.className='show'+(e?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>x.className='',5000)}
 
 /* ---------- auth, roles & tabs ---------- */
 async function gate(s){$('login').hidden=!!s;$('app').hidden=!s;
- if(s){sess=s.user.email;$('who').textContent=sess;await loadRole();loadEvents();loadMaster();checkTpl();loadBank()}}
-const MODES={in:['pw','loginBtn','lnkReg','lnkForgot'],reg:['pw','pw2','regBtn','lnkBack'],forgot:['resetBtn','lnkBack'],newpw:['pw','pw2','newpwBtn']},ALLC=['pw','pw2','loginBtn','regBtn','resetBtn','newpwBtn','lnkReg','lnkForgot','lnkBack'];
-let lmode='in';
-function setMode(m){lmode=m;ALLC.forEach(i=>$(i).hidden=!MODES[m].includes(i));$('em').hidden=m==='newpw';
- $('pw').autocomplete=m==='in'?'current-password':'new-password';$('pw').value='';$('pw2').value='';
- const h={reg:'regHelp',forgot:'resetHelp',newpw:'newpwHelp'}[m];$('loginHelp').hidden=!h;if(h)$('loginHelp').textContent=t(h)}
-$('lnkReg').onclick=e=>{e.preventDefault();setMode('reg')};$('lnkForgot').onclick=e=>{e.preventDefault();setMode('forgot')};$('lnkBack').onclick=e=>{e.preventDefault();setMode('in')};
-const okMail=v=>/^\S+@\S+\.\S+$/.test(v);
-$('loginBtn').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?toast(error.message,1):gate(data.session)};
-$('regBtn').onclick=async()=>{const email=$('em').value.trim().toLowerCase(),p=$('pw').value;
- if(!okMail(email))return toast(t('email'),1);if(p.length<8)return toast(t('pwShort'),1);if(p!==$('pw2').value)return toast(t('pwMismatch'),1);
- const b=$('regBtn');b.disabled=true;
- try{const{data,error}=await sb.auth.signUp({email,password:p,options:{emailRedirectTo:APP_URL}});
-  if(error)return toast(/database error|saving new user|not allowed/i.test(error.message)?t('regDenied'):error.message,1);
-  if(data.user&&data.user.identities&&!data.user.identities.length)return toast(t('alreadyReg'),1);
-  if(data.session)return gate(data.session);
-  setMode('in');toast(t('regCheckMail',email))}finally{b.disabled=false}};
-$('resetBtn').onclick=async()=>{const email=$('em').value.trim().toLowerCase();if(!okMail(email))return toast(t('email'),1);
- const b=$('resetBtn');b.disabled=true;try{await sb.auth.resetPasswordForEmail(email,{redirectTo:APP_URL})}catch(x){}finally{b.disabled=false}
- setMode('in');toast(t('resetSent'))};
-$('newpwBtn').onclick=async()=>{const p=$('pw').value;if(p.length<8)return toast(t('pwShort'),1);if(p!==$('pw2').value)return toast(t('pwMismatch'),1);
- const{error}=await sb.auth.updateUser({password:p});if(error)return toast(error.message,1);
- try{history.replaceState(null,'',location.pathname)}catch(x){}toast(t('pwSaved'));const{data:{session}}=await sb.auth.getSession();setMode('in');gate(session)};
-[ 'em','pw','pw2' ].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter'){const b={in:'loginBtn',reg:'regBtn',forgot:'resetBtn',newpw:'newpwBtn'}[lmode];$(b).click()}});
-sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=false;$('app').hidden=true;setMode('newpw')}});
+ if(s){sess=s.user.email;$('who').textContent=sess;await loadRole();loadEvents();loadMaster();checkTpl();loadBank();loadScope()}}
+$('loginBtn').onclick=async()=>{const{data,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?toast(error.message,1):(gate(data.session),scopeSignIn($('em').value.trim(),$('pw').value,true))};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};
 $('logout').onclick=async()=>{await sb.auth.signOut();gate(null)};
 async function loadRole(){const em=(sess||'').toLowerCase(),{data,error}=await sb.from('pp_roles').select('*').order('email');
  legacy=!!error;roles=data||[];role=legacy?'admin':((roles.find(r=>(r.email||'').toLowerCase()===em)||{}).role||'officer');
-  hasAdmin=true;team=[];
-  if(!legacy){const h=await sb.rpc('pp_has_admin');hasAdmin=h.error?roles.some(r=>r.role==='admin'):!!h.data;
-   if(isAdmin()){const tm=await sb.rpc('pp_team');if(!tm.error)team=tm.data||[]}}
  document.body.classList.toggle('is-admin',isAdmin());drawRoleTag();drawRoles();drawEvents()}
-function drawRoleTag(){const none=!legacy&&!hasAdmin;const lo=document.querySelector('#l_f option[value=role]');if(lo)lo.hidden=!isAdmin();
+function drawRoleTag(){const none=!legacy&&!roles.some(r=>r.role==='admin');
  $('roleTag').textContent=legacy?'':t(role);$('banner').hidden=!(legacy||none);$('banner').textContent=legacy?t('needSql'):t('noAdminBanner');
  $('noSet').hidden=isAdmin()}
 const TABS=['up','hist','wing','rep','log','set'];
@@ -352,45 +324,24 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 
 /* ---------- parse the exported participant list (HTML disguised as .xls) ---------- */
 const normWing=r=>{const d=String(r||'').replace(/\D/g,'');return d&&d[0]!=='0'?'0'+d:d};
-function buildParsed(L,rows,facil,fname){
+function parseExport(html,fname){
+ const d=new DOMParser().parseFromString(html,'text/html');
+ const L=[...d.querySelectorAll('label')].map(l=>l.textContent.replace(/\s+/g,' ').trim());
  const after=s=>{const i=(s||'').indexOf('៖');return i<0?(s||'').trim():s.slice(i+1).trim()};
  const tl=L.find(l=>/E-\d+-\d+-\d+/.test(l))||'', code=(tl.match(/E-\d+-\d+-\d+/)||[fname.replace(/\.\w+$/,'')])[0];
  const dt=L.join(' ').match(/(\d{4}-\d{2}-\d{2})\D+(\d{4}-\d{2}-\d{2})/);
  const ev={event_code:code,title:after(tl).replace(/\/?\s*E-\d+-\d+-\d+/,'').replace(/\/\s*$/,'').trim(),ap:after(L[0]),project:after(L[1]),
   location:(L.find(l=>l.includes('ទីកន្លែង'))||'').split('ទីកន្លែង ៖').pop().trim(),date_from:dt?dt[1]:null,date_to:dt?dt[2]:null,
-  facilitator:facil||'',file_name:fname};
- rows=rows.filter(o=>o['Name']);
+  facilitator:(d.querySelector('strong')||{}).textContent||'',file_name:fname};
+ const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
+ const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o}).filter(o=>o['Name']);
  if(!rows.length)throw new Error('no participant table found');
  return{ev,rows:rows.map((o,i)=>({no:+o['No.']||i+1,name:o['Name'],sex:o['Sex'],age:+o['age']||null,role:o['role'],title:o['Title'],village:o['Village'],commune:o['Commune'],
   wing_raw:o['Wing#']||'',wing_no:normWing(o['Wing#']),mobile:o['Mobile']||'',snack:num(o['Snack Allowance']),other:num(o['Other']),remark:o['Remark']||'',
-  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))}}
-/* original PAR export: an HTML table saved with an Excel name */
-function parseExport(html,fname){
- const d=new DOMParser().parseFromString(html,'text/html');
- const L=[...d.querySelectorAll('label')].map(l=>l.textContent.replace(/\s+/g,' ').trim());
- const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
- const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o});
- return buildParsed(L,rows,(d.querySelector('strong')||{}).textContent,fname)}
-/* the same export after it was opened and saved in Excel as a real .xlsx */
-async function parseXlsx(buf,fname){
- const zip=await JSZip.loadAsync(buf),wd=dp.parseFromString(await zip.file('xl/workbook.xml').async('string'),'application/xml'),sh=wd.getElementsByTagName('sheet')[0];
- if(!sh)throw new Error('no sheet found');
- const grid=await readSheet(zip,sh.getAttribute('name')),cols=o=>Object.keys(o).sort((x,y)=>cn(x)-cn(y)),clean=v=>String(v??'').replace(/\s+/g,' ').trim();
- const hi=grid.findIndex(o=>{const v=Object.values(o).map(clean);return v.includes('Name')&&(v.includes('No.')||v.includes('Wing#'))});
- if(hi<0)throw new Error('no participant table found');
- const L=grid.slice(0,hi).map(o=>cols(o).map(c=>clean(o[c])).filter(Boolean).join(' ')).filter(Boolean);
- const H={};cols(grid[hi]).forEach(c=>H[c]=clean(grid[hi][c]));
- const rows=[];let facil='';
- grid.slice(hi+1).forEach(o=>{const row={};Object.keys(H).forEach(c=>row[H[c]]=clean(o[c]));
-  if(row['Name'])rows.push(row);
-  else{const tx=cols(o).map(c=>clean(o[c])).filter(Boolean).join(' ');if(tx.includes('សម្របសម្រួលដោយ'))facil=tx.split(/[:៖]/).slice(1).join(':').trim()}});
- return buildParsed(L,rows,facil,fname)}
-async function readUpload(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
- if(u[0]===0x50&&u[1]===0x4b)return parseXlsx(buf,f.name);
- if(u[0]===0xD0&&u[1]===0xCF)throw new Error(t('oldXls'));
- return parseExport(new TextDecoder('utf-8').decode(buf),f.name)}
+  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))};
+}
 
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=await readUpload(f);if(!master.length)await loadMaster();parsed=px;render();checkDup()}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=parseExport(await f.text(),f.name);if(!master.length)await loadMaster();parsed=px;render();checkDup();fillPicker('up',scopeLinks[px.ev.event_code]||null)}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
 $('mode').onchange=()=>parsed&&render();
 
 function render(){
@@ -406,10 +357,11 @@ function render(){
  $('evMeta').innerHTML=[['mProject',ev.project],['mArea',ev.ap],['mLocation',ev.location],['mDates',(ev.date_from||'')+' → '+(ev.date_to||'')],['mFac',ev.facilitator],['mFile',ev.file_name]].map(x=>`<div>${t(x[0])}: <b>${esc(x[1])}</b></div>`).join('');
  $('stats').innerHTML=[['sParts',rows.length],['sPay',pay.length],['sTotal',fmt(pay.reduce((a,r)=>a+r.allowance,0))],['sNotIn',miss],['sErr',err],['sWarn',warn]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
  $('rows').innerHTML=rows.map((r,i)=>`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.sex)}</td><td>${esc(r.village)}</td><td>${esc(r.commune)}</td><td>${esc(r.wing_no)}</td><td>${esc(r.d1_status)}</td><td>${esc(r.d2_status)}</td><td class="n">${fmt(r.allowance)}</td><td>${r.flags.map(x=>`<span class="tag ${x[0]}">${esc(t(x[1],x[2]))}</span>`).join(' ')||`<span class="tag ok">${t('ok')}</span>`} ${r.wing_no&&!findW(r)?`<button class="s sm" data-up="${i}">${t('addWing')}</button>`:''}</td></tr>`).join('');
- $('misUp').innerHTML=miss?` <button class="s" data-mis="up">${esc(t('misGo',miss))}</button>`:'';parsed.err=err;$('save').disabled=false;$('saveMsg').textContent=''}
+ parsed.err=err;$('save').disabled=false;$('saveMsg').textContent=''}
 
 $('save').onclick=async()=>{
  const{ev,rows}=parsed;if(parsed.err&&!confirm(t('errConfirm',parsed.err)))return;
+ const pk=getPick('up');if(pk===false)return toast(t('scIncomplete'),1);if(!pk&&!scopeLinks[ev.event_code]&&!confirm(t('scNoLink')))return;
  $('save').disabled=true;$('saveMsg').textContent=t('saving');
  const stop=m=>{$('save').disabled=false;$('saveMsg').textContent='';if(m)toast(m,1)};
  const{data:ex}=await sb.from('pp_events').select('id,status').eq('event_code',ev.event_code).maybeSingle();
@@ -423,7 +375,7 @@ $('save').onclick=async()=>{
  for(let i=0;i<rows.length;i+=400){const part=rows.slice(i,i+400).map(({flags,dup,...r})=>({...r,event_id:id}));
   const{error:e2}=await sb.from('pp_attendees').insert(part);
   if(e2){if(!ex)await sb.from('pp_events').delete().eq('id',id);return stop(t('saveFail',e2.message))}}
- $('saveMsg').textContent=t('savedMsg');toast(t('savedToast',rows.length,ev.event_code));parsed=null;$('prev').hidden=true;await loadEvents();tab('hist',1);
+ $('saveMsg').textContent=t('savedMsg');toast(t('savedToast',rows.length,ev.event_code));parsed=null;$('prev').hidden=true;if(pk)await saveLink(ev.event_code,pk);await loadEvents();syncScope([ev.event_code],true);tab('hist',1);
  const ck=document.querySelector('.ck[value="'+id+'"]');if(ck)ck.checked=true;preview()};
 
 /* ---------- duplicate-payment guard ---------- */
@@ -449,10 +401,7 @@ async function openSheet(zip,name){const path=await sheetPath(zip,name),sx=dp.pa
    if(isNum){const e=sx.createElementNS(NS,'v');e.textContent=v;c.appendChild(e)}
    else{c.setAttribute('t','inlineStr');const i=sx.createElementNS(NS,'is'),t=sx.createElementNS(NS,'t');t.textContent=v;i.appendChild(t);c.appendChild(i)}},
   putF(r,col,fm){const c=cell(r,col),f=sx.createElementNS(NS,'f');f.textContent=fm;c.appendChild(f)},
-  save(){/* Chrome/Edge already write an XML declaration when the template sheet had one; keep exactly one */
-    const x=new XMLSerializer().serializeToString(sx).replace(/^\s*(<\?xml[^>]*\?>\s*)+/,'');
-    if(dp.parseFromString(x,'application/xml').getElementsByTagName('parsererror').length)throw new Error('Excel sheet could not be written: '+path);
-    zip.file(path,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+x)}}}
+  save(){zip.file(path,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(sx))}}}
 async function readSheet(zip,name){const ss=zip.file('xl/sharedStrings.xml')?[...dp.parseFromString(await zip.file('xl/sharedStrings.xml').async('string'),'application/xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
  const sx=dp.parseFromString(await zip.file(await sheetPath(zip,name)).async('string'),'application/xml');
  return[...sx.getElementsByTagName('row')].map(r=>{const o={};[...r.children].forEach(c=>{const col=c.getAttribute('r').replace(/\d/g,''),t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
@@ -482,24 +431,24 @@ const findW=r=>[dg(r.wing_raw),r.wing_no,dg(r.wing_raw).replace(/^0/,'')].map(k=
 async function loadEvents(){const{data,error}=await sb.from('pp_events').select('*').order('created_at',{ascending:false});if(error)return toast(error.message,1);events=data;drawEvents()}
 function drawEvents(){const q=$('q').value.toLowerCase(),keep=new Set([...document.querySelectorAll('.ck:checked')].map(c=>c.value));
  $('evs').innerHTML=events.filter(e=>(e.event_code+e.title+e.date_from+e.date_to+(e.status||'')+t('st_'+(e.status||'Uploaded'))).toLowerCase().includes(q)).map(e=>{const st=e.status||'Uploaded',lock=st==='Paid'&&!isAdmin();
-  return`<tr><td><input type="checkbox" class="ck" value="${e.id}" ${keep.has(e.id)?'checked':''}></td><td><b>${esc(e.event_code)}</b></td><td>${esc(e.title)}</td><td>${e.date_from||''} → ${e.date_to||''}</td><td class="n">${e.attendee_count}</td><td class="n">${fmt(e.total_amount)}</td><td><select class="st" data-id="${e.id}" ${lock?'disabled':''} title="${e.paid_at?esc(t('paidOn',e.paid_at)):''}">${['Uploaded','Checked','Paid'].map(s=>`<option value="${s}" ${st===s?'selected':''} ${s==='Paid'&&!isAdmin()?'disabled':''}>${t('st_'+s)}</option>`).join('')}</select></td><td>${new Date(e.created_at).toLocaleDateString()} <span class="mut">${esc((e.uploaded_email||'').split('@')[0])}</span></td></tr>`}).join('')||`<tr><td colspan="8" class="mut">${t('noEv')}</td></tr>`}
+  return`<tr><td><input type="checkbox" class="ck" value="${e.id}" ${keep.has(e.id)?'checked':''}></td><td><b>${esc(e.event_code)}</b></td><td>${esc(e.title)}</td><td>${e.date_from||''} → ${e.date_to||''}</td><td class="n">${e.attendee_count}</td><td class="n">${fmt(e.total_amount)}</td><td><select class="st" data-id="${e.id}" ${lock?'disabled':''} title="${e.paid_at?esc(t('paidOn',e.paid_at)):''}">${['Uploaded','Checked','Paid'].map(s=>`<option value="${s}" ${st===s?'selected':''} ${s==='Paid'&&!isAdmin()?'disabled':''}>${t('st_'+s)}</option>`).join('')}</select></td><td>${scopeCell(e)}</td><td>${new Date(e.created_at).toLocaleDateString()} <span class="mut">${esc((e.uploaded_email||'').split('@')[0])}</span></td></tr>`}).join('')||`<tr><td colspan="9" class="mut">${t('noEv')}</td></tr>`}
 $('q').oninput=drawEvents;
 $('evs').onchange=async e=>{const s=e.target;if(!s.classList.contains('st'))return;const ev=events.find(x=>x.id===s.dataset.id),old=ev.status||'Uploaded';
  if(s.value==='Paid'&&!isAdmin()){s.value=old;return toast(t('adminOnly'),1)}
  if(s.value==='Paid'&&!confirm(t('paidConfirm',ev.event_code))){s.value=old;return}
  const paid=s.value==='Paid'?today():null,{data,error}=await sb.from('pp_events').update({status:s.value,paid_at:paid}).eq('id',ev.id).select('id');
  if(error||!data||!data.length){s.value=old;return toast(error?error.message:t('adminOnly'),1)}
- ev.status=s.value;ev.paid_at=paid;s.title=paid?t('paidOn',paid):'';toast(ev.event_code+' → '+t('st_'+s.value))};
+ ev.status=s.value;ev.paid_at=paid;s.title=paid?t('paidOn',paid):'';syncScope([ev.event_code],true);toast(ev.event_code+' → '+t('st_'+s.value))};
 $('all').onchange=e=>document.querySelectorAll('.ck').forEach(c=>c.checked=e.target.checked);
 const picked=()=>{const ids=[...document.querySelectorAll('.ck:checked')].map(c=>c.value);if(!ids.length)toast(t('pickOne'),1);return ids};
 async function people(ids,cols){let out=[],a=0;for(;;){const{data,error}=await sb.from('pp_attendees').select(cols).in('event_id',ids).order('event_id').order('no').range(a,a+999);
  if(error)throw error;out=out.concat(data);if(data.length<1000)return out;a+=1000}}
 function save_(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-$('del').onclick=async()=>{const ids=picked();if(!ids.length)return;if(!isAdmin())return toast(t('adminOnly'),1);if(!confirm(t('delConfirm',ids.length)))return;
+$('del').onclick=async()=>{const ids=picked();if(!ids.length)return;if(!isAdmin())return toast(t('adminOnly'),1);if(!confirm(t('delConfirm',ids.length)))return;const dcodes=events.filter(x=>ids.includes(x.id)).map(x=>x.event_code);
  const{data,error}=await sb.from('pp_events').delete().in('id',ids).select('id');
  if(error)return toast(error.message,1);if(!data||!data.length)return toast(t('adminOnly'),1);
- toast(t('deleted')+' · '+data.length);$('pv').hidden=true;loadEvents()};
+ toast(t('deleted')+' · '+data.length);$('pv').hidden=true;loadEvents();unlinkScope(dcodes)};
 $('dlC').onclick=async()=>{const ids=picked();if(!ids.length)return;try{const r=await people(ids,'*');const cols=Object.keys(r[0]||{});
  save_(new Blob(['\ufeff'+[cols.join(',')].concat(r.map(o=>cols.map(c=>csvCell(o[c])).join(','))).join('\n')],{type:'text/csv'}),'partner_payment_raw.csv')}catch(x){toast(x.message,1)}};
 const note=(action,ref,detail)=>{try{sb.rpc('pp_note',{p_action:action,p_ref:ref,p_detail:detail}).then(()=>{},()=>{})}catch(e){}};
@@ -519,7 +468,7 @@ function renderPv(){if(!pv)return;const g={},L=[];
  $('pvStats').innerHTML=[['sPayees',L.length],['sTotalPay',fmt(A)],['sUnk',bad]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
  const w=[];if(bad)w.push(t('wUnknown',bad));
  if(pv.skipped)w.push(t('wSkipped',pv.skipped));if(L.length>300)w.push(t('w300'));
- $('pvWarn').innerHTML=w.map(x=>`<p><span class="tag warn">${esc(x)}</span></p>`).join('')+(bad?`<p><button class="p" data-mis="hist">${esc(t('misGo',bad))}</button></p>`:'')}
+ $('pvWarn').innerHTML=w.map(x=>`<p><span class="tag warn">${esc(x)}</span></p>`).join('')}
 $('pvrows').onclick=e=>{const i=e.target.dataset.add;if(i==null)return;const x=pv.list[+i];
  retTab='hist';fillW({wing_no:x.k,khmer_name:x.r.name,gender:x.r.sex==='Male'?'ប្រុស':'ស្រី',phone:x.r.mobile,account_name:'',currency:'KHR'});tab('wing');$('w_en').focus();toast(t('typeAcct'))};
 
@@ -607,32 +556,57 @@ $('w_res').onclick=async e=>{if(e.target.id==='w_no_add'){$('w_res').hidden=true
 $('rows').onclick=e=>{const i=e.target.dataset.up;if(i==null)return;const r=parsed.rows[+i];retTab='up';
  fillW({wing_no:r.wing_no,khmer_name:r.name,gender:r.sex==='Male'?'ប្រុស':'ស្រី',phone:clean(r.mobile),currency:'KHR'});tab('wing');$('w_en').focus();toast(t('typeAcct'))};
 
-
-/* ---------- missing Wing accounts: find all, fill all, save all ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mis]');if(b){retTab=b.dataset.mis;tab('wing');scanMissing()}});
-$('mis_scan').onclick=()=>{retTab='';scanMissing()};
-async function scanMissing(){$('mis_body').innerHTML=`<p class="mut">${t('rLoading')}</p>`;
- try{if(!events.length)await loadEvents();await loadMaster();const M={},add=(r,code)=>{if(!r.wing_no||dg(r.wing_no).length<7||findW(r))return;const k=r.wing_no;
-   const m=M[k]=M[k]||{no:k,name:r.name||'',sex:r.sex||'',phone:clean(r.mobile),codes:new Set(),acct:''};m.codes.add(code)};
-  if(parsed)parsed.rows.forEach(r=>{if(r.allowance>0)add(r,parsed.ev.event_code+' '+t('misUnsaved'))});
-  const open=events.filter(e=>(e.status||'Uploaded')!=='Paid');
-  if(open.length){const code={};open.forEach(e=>code[e.id]=e.event_code);(await people(open.map(e=>e.id),'event_id,name,sex,mobile,wing_raw,wing_no,allowance')).filter(r=>r.allowance>0).forEach(r=>add(r,code[r.event_id]))}
-  mis=Object.values(M);drawMis()}catch(x){toast(x.message,1)}}
-function drawMis(){const b=$('mis_body');if(!mis)return;if(!mis.length){b.innerHTML=`<p><span class="tag ok">${t('misNone')}</span></p>`;return}
- const filled=mis.filter(m=>m.acct.trim()).length;
- b.innerHTML=`<div class="row" style="margin:8px 0"><b>${t('misCount',mis.length)}</b><span class="grow"></span><button class="s" id="mis_copy">${t('misCopy')}</button><button class="s" id="mis_csv">${t('misCsv')}</button></div>
- <div class="row" style="align-items:flex-start;margin-bottom:10px"><textarea id="mis_ta" rows="4" class="grow" placeholder="${esc(t('misPasteHelp'))}" style="min-width:260px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><button class="s" id="mis_apply">${t('misApply')}</button></div>
- <div class="wrap" style="max-height:420px"><table><thead><tr><th>#</th><th>${t('hWing')}</th><th>${t('hName')}</th><th>${t('hSex')}</th><th>${t('hPhone')}</th><th>${t('hEvents')}</th><th>${t('hAcctFill')}</th></tr></thead><tbody>${mis.map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.no)}</b></td><td>${esc(m.name)}</td><td>${esc(m.sex)}</td><td>${esc(m.phone)}</td><td>${esc([...m.codes].join(', '))}</td><td><input type="text" data-mi="${i}" value="${esc(m.acct)}" style="min-width:200px"></td></tr>`).join('')}</tbody></table></div>
- <div class="row" style="margin-top:10px"><button class="p" id="mis_save" ${filled?'':'disabled'}>${t('misSave',filled)}</button></div>`}
-$('mis_body').oninput=e=>{const i=e.target.dataset.mi;if(i==null)return;mis[+i].acct=e.target.value;const n=mis.filter(m=>m.acct.trim()).length,sv=$('mis_save');sv.disabled=!n;sv.textContent=t('misSave',n)};
-$('mis_body').onclick=async e=>{const id=e.target.id;if(!mis)return;
- if(id==='mis_copy'){const txt=mis.map(m=>m.no).join('\n');try{await navigator.clipboard.writeText(txt)}catch(x){const ta=$('mis_ta');ta.value=txt;ta.select();document.execCommand('copy')}toast(t('misCopied',mis.length))}
- if(id==='mis_csv')save_(new Blob(['\ufeff'+['wing_no,name_in_PAR,sex,phone,account_name'].concat(mis.map(m=>[m.no,m.name,m.sex,m.phone,m.acct].map(csvCell).join(','))).join('\r\n')],{type:'text/csv'}),'missing_wing_'+today()+'.csv');
- if(id==='mis_apply'){let n=0;$('mis_ta').value.split(/\r?\n/).forEach(line=>{const c=line.split(/\t|;|,/).map(x=>x.trim().replace(/^"|"$/g,'')).filter(Boolean);if(c.length<2)return;
-   const k=normWing(c[0]),m=mis.find(x=>x.no===k);if(m){m.acct=c.slice(1).join(' ');n++}});drawMis();toast(t('misFilled',n,mis.length))}
- if(id==='mis_save'){const rows=mis.filter(m=>m.acct.trim()).map(m=>({wing_no:dg(m.no),khmer_name:m.name,gender:m.sex==='Male'?'ប្រុស':'ស្រី',phone:m.phone,account_name:m.acct.trim(),currency:'KHR',updated_at:new Date().toISOString(),updated_by:sess}));
-  if(!rows.length)return toast(t('misNoName'),1);e.target.disabled=true;
-  try{await saveWing(rows);toast(t('misSaved',rows.length));await loadMaster();if(retTab){const r=retTab;retTab='';tab(r,1)}else scanMissing()}catch(x){toast(x.message,1);e.target.disabled=false}}};
+/* ---------- Scope of Works: picker, link, sync ---------- */
+const iv=x=>x===''||x==null||x<0?'':String(x),usd=n=>'$'+fmt(Math.round(n));
+function fillPicker(p,cur){const S=$(p+'S'),B=$(p+'B'),A=$(p+'A');if(!S)return;let si,bi,ai;
+ if(cur===undefined){si=S.value;bi=B.value;ai=A.value}
+ else{si=bi=ai='';if(cur&&cur.staff){si=SCOPE_CAT.findIndex(s=>s.n===cur.staff);if(si>=0){const bs=SCOPE_CAT[si].b;bi=bs.findIndex(b=>b.c===cur.bcode&&b.d===cur.bdesc);if(bi>=0)ai=bs[bi].a.findIndex(a=>a[0]===cur.l3)}}}
+ S.innerHTML=`<option value="">${esc(t('scStaff'))}</option>`+SCOPE_CAT.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('');S.value=iv(si);
+ const fb=()=>{const s=SCOPE_CAT[S.value];B.disabled=!s;B.innerHTML=`<option value="">${esc(t('scBud'))}</option>`+(s?s.b.map((b,j)=>`<option value="${j}">${esc((b.c||b.k)+' \u00b7 '+b.d.slice(0,70)+' ('+usd(b.m)+')')}</option>`).join(''):'')},
+  fa=()=>{const s=SCOPE_CAT[S.value],b=s&&s.b[B.value];A.disabled=!b;A.innerHTML=`<option value="">${esc(t('scAct'))}</option>`+(b?b.a.map((a,k)=>`<option value="${k}">${esc(a[1]+' \u00b7 '+a[2].slice(0,90)+' ('+usd(a[3])+')')}</option>`).join(''):'');if(b&&b.a.length===1)A.value='0'};
+ fb();B.value=iv(bi);fa();if(ai!=='')A.value=iv(ai);
+ S.onchange=()=>{fb();fa()};B.onchange=fa}
+// null = nothing chosen, false = incomplete, else the link
+function getPick(p){const S=$(p+'S'),B=$(p+'B'),A=$(p+'A');if(!S||S.value==='')return null;const s=SCOPE_CAT[S.value],b=s.b[B.value],a=b&&b.a[A.value];if(!b||!a)return false;
+ return{staff:s.n,bcode:b.c,bdesc:b.d,l3:a[0],label:a[1]}}
+function scopeCell(e){const l=scopeLinks[e.event_code];return l?`<span title="${esc(l.bdesc)}">${esc(l.staff.split(' ')[0])} \u00b7 <b>${esc(l.label)}</b></span> <button class="s sm" data-lk="${e.id}">${t('scLink')}</button>`:`<span class="tag warn">${t('scNone')}</span> <button class="s sm" data-lk="${e.id}">${t('scLink')}</button>`}
+async function saveLink(code,pk){const row={event_code:code,staff:pk.staff,bcode:pk.bcode,bdesc:pk.bdesc,l3:pk.l3,label:pk.label,updated_by:sess,updated_at:new Date().toISOString()};
+ const{error}=await sb.from('pp_scope_link').upsert(row,{onConflict:'event_code'});if(error){toast(t('scLinkFail',error.message),1);return false}scopeLinks[code]=row;return true}
+async function unlinkScope(codes){if(!codes.length)return;await sb.from('pp_scope_link').delete().in('event_code',codes);codes.forEach(c=>delete scopeLinks[c]);
+ const ses=await scopeSession();if(!ses)return;const{error}=await sbS.from('pay_actuals').delete().in('event_code',codes);if(error)toast(t('scSyncFail',error.message),1)}
+async function scopeSession(){if(!sbS)return null;try{return(await sbS.auth.getSession()).data.session}catch(e){return null}}
+async function scopeSignIn(em,pw,quiet){if(!sbS)return;const{data,error}=await sbS.auth.signInWithPassword({email:em,password:pw});if(error){if(!quiet)toast(error.message,1);return}scopeUser=data.session.user.email;scopeRefresh();if(!quiet)toast(t('scConnected',scopeUser))}
+function scopeRefresh(){const el=$('scSt');if(el)el.textContent=!sbS?t('scNoCfg'):scopeUser?t('scConnected',scopeUser):t('scOff');
+ if(!$('prev').hidden)fillPicker('up');if(!$('lkEd').hidden)fillPicker('lk');drawEvents()}
+async function loadScope(){const a=await sb.from('pp_scope_link').select('*');scopeLinks={};(a.data||[]).forEach(r=>scopeLinks[r.event_code]=r);
+ try{const f=await sb.from('pp_settings').select('value').eq('key','scope_fx').maybeSingle();if(f.data&&+f.data.value.rate>0)fxRate=+f.data.value.rate}catch(e){}
+ $('sc_fx').value=fxRate;const ses=await scopeSession();scopeUser=ses?ses.user.email:'';scopeRefresh()}
+// month = paid date, else event end date (payDate); every uploaded event counts, whatever its status
+function actualRow(e){const l=scopeLinks[e.event_code];if(!l)return null;const khr=+e.total_amount||0,d=payDate(e);
+ return{event_code:e.event_code,staff:l.staff,bcode:l.bcode,bdesc:l.bdesc,l3:l.l3,ym:(d||'').slice(0,7),pay_date:d||null,amount_khr:khr,fx:fxRate,amount_usd:Math.round(khr/fxRate*100)/100,
+  status:e.status||'Uploaded',title:e.title,people:e.attendee_count,updated_by:sess,updated_at:new Date().toISOString()}}
+async function syncScope(codes,quiet){if(!sbS){if(!quiet)toast(t('scNoCfg'),1);return}
+ if(!await scopeSession()){if(!quiet)toast(t('scNoLogin'),1);return}
+ try{const all=!codes,list=all?events:events.filter(e=>codes.includes(e.event_code)),rows=list.map(actualRow).filter(Boolean);
+  for(let i=0;i<rows.length;i+=200){const{error}=await sbS.from('pay_actuals').upsert(rows.slice(i,i+200),{onConflict:'event_code'});if(error)throw error}
+  const gone=list.filter(e=>!scopeLinks[e.event_code]).map(e=>e.event_code);
+  if(gone.length){const{error}=await sbS.from('pay_actuals').delete().in('event_code',gone);if(error)throw error}
+  if(all&&events.length){const have=new Set(events.map(e=>e.event_code)),{data,error}=await sbS.from('pay_actuals').select('event_code');if(error)throw error;
+   const orph=(data||[]).map(r=>r.event_code).filter(c=>!have.has(c));if(orph.length){const r=await sbS.from('pay_actuals').delete().in('event_code',orph);if(r.error)throw r.error}}
+  const out=rows.filter(r=>r.ym<SCOPE_FY[0]||r.ym>SCOPE_FY[1]).length;
+  if(!quiet||out)toast(t('scSynced',rows.length)+(out?' \u00b7 '+t('scOutFY',out):''))}
+ catch(x){toast(t('scSyncFail',x.message||x),1)}}
+$('evs').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;const ev=events.find(x=>x.id===b.dataset.lk);if(!ev)return;
+ $('lkEd').dataset.code=ev.event_code;$('lkT').textContent=t('scFor',ev.event_code);fillPicker('lk',scopeLinks[ev.event_code]||null);$('lkEd').hidden=false;$('lkEd').scrollIntoView({block:'nearest'})});
+$('lkSave').onclick=async()=>{const code=$('lkEd').dataset.code,pk=getPick('lk');if(!pk)return toast(t('scIncomplete'),1);
+ if(await saveLink(code,pk)){toast(t('scSaved',pk.label));$('lkEd').hidden=true;drawEvents();syncScope([code],true)}};
+$('lkClear').onclick=async()=>{const code=$('lkEd').dataset.code;await unlinkScope([code]);$('lkEd').hidden=true;drawEvents()};
+$('lkX').onclick=()=>{$('lkEd').hidden=true};
+$('scSync').onclick=async()=>{await Promise.all([loadEvents(),loadScope()]);syncScope(null)};
+$('sc_in').onclick=()=>{if(!sbS)return toast(t('scNoCfg'),1);scopeSignIn($('sc_em').value.trim(),$('sc_pw').value)};
+$('sc_out').onclick=async()=>{if(sbS)await sbS.auth.signOut();scopeUser='';scopeRefresh()};
+$('sc_fxs').onclick=async()=>{const r=num($('sc_fx').value);if(!(r>0))return toast(t('scBad'),1);if(!isAdmin())return toast(t('onlyAdminSettings'),1);
+ const{error}=await sb.from('pp_settings').upsert({key:'scope_fx',value:{rate:r},updated_by:sess,updated_at:new Date().toISOString()},{onConflict:'key'});if(error)return toast(error.message,1);fxRate=r;toast(t('scFxSaved',r));syncScope(null,true)};
 
 /* ---------- monthly report ---------- */
 const payDate=e=>(e.status==='Paid'&&e.paid_at)||e.date_to||e.date_from||(e.created_at||'').slice(0,10);
@@ -698,24 +672,16 @@ $('tpl').onchange=async e=>{const f=e.target.files[0];if(!f)return;const{error}=
  if(error)toast(error.message,1);else{checkTpl();try{await loadMaster();const r=await extractWings(f);if(r.fresh.length)await saveWing(r.fresh);toast(t('tplDone',r.fresh.length,r.dupDb));await loadMaster()}catch(x){toast(t('tplWingFail',x.message),1)}}e.target.value=''};
 
 /* ---------- team roles ---------- */
-function loginSt(r){if(r.reg===undefined)return'';if(!r.reg)return`<span class="tag">${t('stNone')}</span>`;if(!r.conf)return`<span class="tag warn">${t('stWait')}</span>`;
-  return r.last?`<span class="tag ok">${t('stLast',esc(new Date(r.last).toLocaleDateString()))}</span>`:`<span class="tag">${t('stNever')}</span>`}
 function drawRoles(){const me=(sess||'').toLowerCase();
- const rows=team.length?team.map(x=>({email:x.t_email,role:x.t_role,reg:x.t_registered,conf:x.t_confirmed,last:x.t_last_sign_in})):roles.map(x=>({email:x.email,role:x.role}));
- $('rl').innerHTML=rows.map(r=>{const nr=!r.role;return`<tr><td>${esc(r.email)}</td><td><select data-em="${esc(r.email)}">${['officer','admin'].map(x=>`<option value="${x}" ${(r.role||'officer')===x?'selected':''}>${t(x)}</option>`).join('')}</select></td><td>${nr?`<span class="tag">${t('stNoRole')}</span>`:loginSt(r)}</td><td><button class="s sm d" data-rm="${esc(r.email)}" ${nr||r.email.toLowerCase()===me?'disabled':''}>${t('rRemove')}</button></td></tr>`}).join('')}
+ $('rl').innerHTML=roles.map(r=>`<tr><td>${esc(r.email)}</td><td><select data-em="${esc(r.email)}">${['officer','admin'].map(x=>`<option value="${x}" ${r.role===x?'selected':''}>${t(x)}</option>`).join('')}</select></td><td><button class="s sm d" data-rm="${esc(r.email)}" ${r.email.toLowerCase()===me?'disabled':''}>${t('rRemove')}</button></td></tr>`).join('')}
 async function setRole(email,rl){const{data,error}=await sb.from('pp_roles').upsert({email:email.toLowerCase(),role:rl,updated_at:new Date().toISOString(),updated_by:sess},{onConflict:'email'}).select('email');
  if(error||!data||!data.length){toast(error?error.message:t('adminOnly'),1);return false}toast(t('roleSaved'));await loadRole();return true}
-$('r_add').onclick=async()=>{const list=[...new Set($('r_em').value.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
- if(!list.length||list.some(e=>!okMail(e)))return toast(t('email'),1);
- const rl=$('r_role').value,now=new Date().toISOString(),{data,error}=await sb.from('pp_roles').upsert(list.map(email=>({email,role:rl,updated_at:now,updated_by:sess})),{onConflict:'email'}).select('email');
- if(error||!data||data.length<list.length){toast(error?error.message:t('adminOnly'),1);await loadRole();return}
- toast(t('rolesSaved',list.length));$('r_em').value='';await loadRole()};
+$('r_add').onclick=async()=>{const em=$('r_em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em))return toast(t('email'),1);if(await setRole(em,$('r_role').value))$('r_em').value=''};
 $('rl').onchange=async e=>{const em=e.target.dataset.em;if(em&&!await setRole(em,e.target.value))loadRole()};
 $('rl').onclick=async e=>{const em=e.target.dataset.rm;if(!em||!confirm(t('roleConfirm',em)))return;
  const{data,error}=await sb.from('pp_roles').delete().eq('email',em).select('email');if(error||!data||!data.length)return toast(error?error.message:t('adminOnly'),1);toast(t('roleRemoved'));loadRole()};
 
 /* ---------- start ---------- */
 applyLang();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-(async()=>{const{data:{session}}=await sb.auth.getSession();if(RECOVERY){$('login').hidden=false;$('app').hidden=true;setMode('newpw')}else gate(session)})();
+(async()=>{const{data:{session}}=await sb.auth.getSession();gate(session)})();
 </script></body></html>
