@@ -148,7 +148,7 @@ sParts:'Participants',sPay:'To be paid',sTotal:'Total allowance (KHR)',sNotIn:'N
 hName:'Name',hSex:'Sex',hVillage:'Village',hCommune:'Commune',hWing:'Wing #',hD1:'Day 1',hD2:'Day 2',hAllow:'Allowance',hCheck:'Check',
 fNoWing:'No Wing #',fLead:'Added leading 0',fLen:'Check length',fDupW:'Duplicate Wing #',fNotIn:'Not in Wing list',fAlso:'Also paid in {0}',fNoPay:'No payment',ok:'OK',
 addWing:'Add Wing',save:'Save to database',saving:'Saving…',savedMsg:'Saved ✔ — go to History & Download',
-cannotRead:'Cannot read file: {0}',
+cannotRead:'Cannot read file: {0}',oldXls:'This is an old-style .xls file. Open it in Excel and Save As .xlsx, or upload the original export from the system.',
 errConfirm:'{0} row(s) have no Wing #. They will be saved but left out of the Excel. Continue?',
 replaceConfirm:'Event {0} is already saved. Replace it with this file? Its status goes back to Uploaded.',
 replacePaid:'Event {0} is already marked Paid. Replacing it cannot be undone. Continue?',
@@ -228,7 +228,7 @@ sParts:'អ្នកចូលរួម',sPay:'ត្រូវបង់',sTotal:'
 hName:'ឈ្មោះ',hSex:'ភេទ',hVillage:'ភូមិ',hCommune:'ឃុំ',hWing:'លេខ Wing',hD1:'ថ្ងៃទី ១',hD2:'ថ្ងៃទី ២',hAllow:'ប្រាក់ឧបត្ថម្ភ',hCheck:'ការត្រួតពិនិត្យ',
 fNoWing:'គ្មានលេខ Wing',fLead:'បានបន្ថែមលេខ 0 ខាងមុខ',fLen:'ពិនិត្យប្រវែងលេខ',fDupW:'លេខ Wing ស្ទួន',fNotIn:'មិនមានក្នុងបញ្ជី Wing',fAlso:'បានបង់រួចក្នុង {0}',fNoPay:'មិនមានការបង់',ok:'ត្រឹមត្រូវ',
 addWing:'បន្ថែម Wing',save:'រក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ',saving:'កំពុងរក្សាទុក…',savedMsg:'បានរក្សាទុក ✔ — សូមទៅកាន់ ប្រវត្តិ និងទាញយក',
-cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',
+cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',oldXls:'នេះជាឯកសារ .xls បែបចាស់។ សូមបើកក្នុង Excel រួច Save As .xlsx ឬផ្ទុកឡើងឯកសារដើមពីប្រព័ន្ធ។',
 errConfirm:'{0} ជួរគ្មានលេខ Wing។ ជួរទាំងនោះនឹងត្រូវរក្សាទុក ប៉ុន្តែមិនដាក់ក្នុង Excel ទេ។ បន្តដែរឬទេ?',
 replaceConfirm:'សកម្មភាព {0} បានរក្សាទុករួចហើយ។ ជំនួសដោយឯកសារនេះឬ? ស្ថានភាពនឹងត្រឡប់ទៅជា បានផ្ទុកឡើង។',
 replacePaid:'សកម្មភាព {0} ត្រូវបានដាក់ថា បានបង់ រួចហើយ។ ការជំនួសមិនអាចត្រឡប់វិញបានទេ។ បន្តដែរឬទេ?',
@@ -352,24 +352,45 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset
 
 /* ---------- parse the exported participant list (HTML disguised as .xls) ---------- */
 const normWing=r=>{const d=String(r||'').replace(/\D/g,'');return d&&d[0]!=='0'?'0'+d:d};
-function parseExport(html,fname){
- const d=new DOMParser().parseFromString(html,'text/html');
- const L=[...d.querySelectorAll('label')].map(l=>l.textContent.replace(/\s+/g,' ').trim());
+function buildParsed(L,rows,facil,fname){
  const after=s=>{const i=(s||'').indexOf('៖');return i<0?(s||'').trim():s.slice(i+1).trim()};
  const tl=L.find(l=>/E-\d+-\d+-\d+/.test(l))||'', code=(tl.match(/E-\d+-\d+-\d+/)||[fname.replace(/\.\w+$/,'')])[0];
  const dt=L.join(' ').match(/(\d{4}-\d{2}-\d{2})\D+(\d{4}-\d{2}-\d{2})/);
  const ev={event_code:code,title:after(tl).replace(/\/?\s*E-\d+-\d+-\d+/,'').replace(/\/\s*$/,'').trim(),ap:after(L[0]),project:after(L[1]),
   location:(L.find(l=>l.includes('ទីកន្លែង'))||'').split('ទីកន្លែង ៖').pop().trim(),date_from:dt?dt[1]:null,date_to:dt?dt[2]:null,
-  facilitator:(d.querySelector('strong')||{}).textContent||'',file_name:fname};
- const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
- const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o}).filter(o=>o['Name']);
+  facilitator:facil||'',file_name:fname};
+ rows=rows.filter(o=>o['Name']);
  if(!rows.length)throw new Error('no participant table found');
  return{ev,rows:rows.map((o,i)=>({no:+o['No.']||i+1,name:o['Name'],sex:o['Sex'],age:+o['age']||null,role:o['role'],title:o['Title'],village:o['Village'],commune:o['Commune'],
   wing_raw:o['Wing#']||'',wing_no:normWing(o['Wing#']),mobile:o['Mobile']||'',snack:num(o['Snack Allowance']),other:num(o['Other']),remark:o['Remark']||'',
-  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))};
-}
+  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))}}
+/* original PAR export: an HTML table saved with an Excel name */
+function parseExport(html,fname){
+ const d=new DOMParser().parseFromString(html,'text/html');
+ const L=[...d.querySelectorAll('label')].map(l=>l.textContent.replace(/\s+/g,' ').trim());
+ const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
+ const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o});
+ return buildParsed(L,rows,(d.querySelector('strong')||{}).textContent,fname)}
+/* the same export after it was opened and saved in Excel as a real .xlsx */
+async function parseXlsx(buf,fname){
+ const zip=await JSZip.loadAsync(buf),wd=dp.parseFromString(await zip.file('xl/workbook.xml').async('string'),'application/xml'),sh=wd.getElementsByTagName('sheet')[0];
+ if(!sh)throw new Error('no sheet found');
+ const grid=await readSheet(zip,sh.getAttribute('name')),cols=o=>Object.keys(o).sort((x,y)=>cn(x)-cn(y)),clean=v=>String(v??'').replace(/\s+/g,' ').trim();
+ const hi=grid.findIndex(o=>{const v=Object.values(o).map(clean);return v.includes('Name')&&(v.includes('No.')||v.includes('Wing#'))});
+ if(hi<0)throw new Error('no participant table found');
+ const L=grid.slice(0,hi).map(o=>cols(o).map(c=>clean(o[c])).filter(Boolean).join(' ')).filter(Boolean);
+ const H={};cols(grid[hi]).forEach(c=>H[c]=clean(grid[hi][c]));
+ const rows=[];let facil='';
+ grid.slice(hi+1).forEach(o=>{const row={};Object.keys(H).forEach(c=>row[H[c]]=clean(o[c]));
+  if(row['Name'])rows.push(row);
+  else{const tx=cols(o).map(c=>clean(o[c])).filter(Boolean).join(' ');if(tx.includes('សម្របសម្រួលដោយ'))facil=tx.split(/[:៖]/).slice(1).join(':').trim()}});
+ return buildParsed(L,rows,facil,fname)}
+async function readUpload(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+ if(u[0]===0x50&&u[1]===0x4b)return parseXlsx(buf,f.name);
+ if(u[0]===0xD0&&u[1]===0xCF)throw new Error(t('oldXls'));
+ return parseExport(new TextDecoder('utf-8').decode(buf),f.name)}
 
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=parseExport(await f.text(),f.name);if(!master.length)await loadMaster();parsed=px;render();checkDup()}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=await readUpload(f);if(!master.length)await loadMaster();parsed=px;render();checkDup()}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
 $('mode').onchange=()=>parsed&&render();
 
 function render(){

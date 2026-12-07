@@ -92,6 +92,7 @@ You can also type names directly in the table.
 
 ## Troubleshooting
 
+- *"Cannot read file"* when uploading the participant list → the app accepts the original export from the PAR system **and** the same file after it was opened and saved in Excel as **.xlsx**. It cannot read an old-style binary `.xls`: open it in Excel → Save As → *Excel Workbook (.xlsx)*. The file must still have the heading rows, the header row (No., Name, Wing# …) and the participant rows.
 - *"This email has not been added by an admin yet"* → an admin must add that exact email in Setup → Team roles first. The same rule applies if you create a user in Supabase → Authentication → Users: add the email in Setup first.
 - *Confirmation or reset email does not arrive* → check spam. Supabase's built-in email sender allows only a few emails per hour, so add people gradually, or set up your own email sender in Authentication → SMTP Settings, or create the user in Authentication → Users with auto-confirm ticked.
 - *The email link opens a wrong page / localhost* → Site URL and Redirect URLs are not set (see step 2 in section A).
