@@ -64,7 +64,7 @@ td input[type=text]{width:100%;min-width:130px;padding:5px 8px}
 <div id="prev" class="card" hidden>
 <h2 id="evTitle"></h2><div class="meta" id="evMeta"></div>
 <div class="stats" id="stats"></div>
-<div class="wrap"><table><thead><tr><th>#</th><th data-i="hName"></th><th data-i="hSex"></th><th data-i="hVillage"></th><th data-i="hCommune"></th><th data-i="hWing"></th><th data-i="hD1"></th><th data-i="hD2"></th><th class="n" data-i="hAllow"></th><th data-i="hCheck"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>#</th><th data-i="hName"></th><th data-i="hSex"></th><th data-i="hVillage"></th><th data-i="hCommune"></th><th data-i="hWing"></th><th class="n" data-i="hAllow"></th><th data-i="hCheck"></th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="card" style="margin:12px 0 0;background:var(--bg)"><h2 data-i="scTitle"></h2><p class="mut" style="margin:0 0 8px" data-i="scHelp"></p><div class="f" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0"><select id="upS"></select><select id="upB"></select><select id="upA"></select></div></div>
 <div class="row" style="margin-top:12px"><button class="p" id="save" data-i="save"></button><span class="mut" id="saveMsg"></span></div>
 </div></section>
@@ -152,7 +152,7 @@ how4:'Press <b>Download Excel</b> and send it for checking. In History, set the 
 upTitle:'Upload validated participant list',chooseFile:'Choose participant_export file',allowEq:'Allowance =',modeTotal:'Total column (per diem)',modeSnack:'Total + Snack Allowance',
 mProject:'Project',mArea:'Area',mLocation:'Location',mDates:'Dates',mFac:'Facilitator',mFile:'File',
 sParts:'Participants',sPay:'To be paid',sTotal:'Total allowance (KHR)',sNotIn:'Not in Wing list',sErr:'Errors',sWarn:'Warnings',
-hName:'Name',hSex:'Sex',hVillage:'Village',hCommune:'Commune',hWing:'Wing #',hD1:'Day 1',hD2:'Day 2',hAllow:'Allowance',hCheck:'Check',
+hName:'Name',hSex:'Sex',hVillage:'Village',hCommune:'Commune',hWing:'Wing #',hD1:'Day 1',hD2:'Day 2',hDay:'Day {0}',hAllow:'Allowance',hCheck:'Check',
 fNoWing:'No Wing #',fLead:'Added leading 0',fLen:'Check length',fDupW:'Duplicate Wing #',fNotIn:'Not in Wing list',fAlso:'Also paid in {0}',fNoPay:'No payment',ok:'OK',
 addWing:'Add Wing',save:'Save to database',saving:'Saving…',savedMsg:'Saved ✔ — go to History & Download',
 cannotRead:'Cannot read file: {0}',
@@ -227,7 +227,7 @@ how4:'ចុច <b>ទាញយក Excel</b> ហើយផ្ញើទៅពិ�
 upTitle:'ផ្ទុកឡើងបញ្ជីអ្នកចូលរួមដែលបានបញ្ជាក់',chooseFile:'ជ្រើសរើសឯកសារ participant_export',allowEq:'ប្រាក់ឧបត្ថម្ភ =',modeTotal:'ជួរសរុប (ប្រាក់ឧបត្ថម្ភប្រចាំថ្ងៃ)',modeSnack:'សរុប + ប្រាក់អាហារសម្រន់',
 mProject:'គម្រោង',mArea:'តំបន់',mLocation:'ទីកន្លែង',mDates:'កាលបរិច្ឆេទ',mFac:'អ្នកសម្របសម្រួល',mFile:'ឯកសារ',
 sParts:'អ្នកចូលរួម',sPay:'ត្រូវបង់',sTotal:'ប្រាក់ឧបត្ថម្ភសរុប (រៀល)',sNotIn:'មិនមានក្នុងបញ្ជី Wing',sErr:'កំហុស',sWarn:'ការព្រមាន',
-hName:'ឈ្មោះ',hSex:'ភេទ',hVillage:'ភូមិ',hCommune:'ឃុំ',hWing:'លេខ Wing',hD1:'ថ្ងៃទី ១',hD2:'ថ្ងៃទី ២',hAllow:'ប្រាក់ឧបត្ថម្ភ',hCheck:'ការត្រួតពិនិត្យ',
+hName:'ឈ្មោះ',hSex:'ភេទ',hVillage:'ភូមិ',hCommune:'ឃុំ',hWing:'លេខ Wing',hD1:'ថ្ងៃទី ១',hD2:'ថ្ងៃទី ២',hDay:'ថ្ងៃទី {0}',hAllow:'ប្រាក់ឧបត្ថម្ភ',hCheck:'ការត្រួតពិនិត្យ',
 fNoWing:'គ្មានលេខ Wing',fLead:'បានបន្ថែមលេខ 0 ខាងមុខ',fLen:'ពិនិត្យប្រវែងលេខ',fDupW:'លេខ Wing ស្ទួន',fNotIn:'មិនមានក្នុងបញ្ជី Wing',fAlso:'បានបង់រួចក្នុង {0}',fNoPay:'មិនមានការបង់',ok:'ត្រឹមត្រូវ',
 addWing:'បន្ថែម Wing',save:'រក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ',saving:'កំពុងរក្សាទុក…',savedMsg:'បានរក្សាទុក ✔ — សូមទៅកាន់ ប្រវត្តិ និងទាញយក',
 cannotRead:'មិនអាចអានឯកសារបាន៖ {0}',
@@ -302,7 +302,7 @@ function applyLang(){document.documentElement.lang=lang;document.querySelectorAl
  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
  document.title=t('title')+' · MBR2';
  [drawEvents,drawMaster,renderPv,()=>parsed&&render(),()=>rep&&drawRep(),drawLog,drawRoles,drawBank,drawRoleTag,drawTpl,fillYears,scopeRefresh].forEach(f=>{try{f()}catch(e){}})}
-document.querySelectorAll('.langsel').forEach(s=>s.onchange=()=>{lang=s.value;try{LS&&LS.setItem('pp_lang',lang)}catch(e){}applyLang()});
+document.querySelectorAll('.langsel').forEach(s=>s.onchange=()=>{lang=s.value;try{LS&&LS.setItem('pp_lang',lang)}catch(e){}applyLang();if(parsed&&!$('prev').hidden)render()});
 function toast(m,e){const x=$('toast');x.textContent=m;x.className='show'+(e?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>x.className='',5000)}
 
 /* ---------- auth, roles & tabs ---------- */
@@ -334,18 +334,20 @@ function parseExport(html,fname){
   location:(L.find(l=>l.includes('ទីកន្លែង'))||'').split('ទីកន្លែង ៖').pop().trim(),date_from:dt?dt[1]:null,date_to:dt?dt[2]:null,
   facilitator:(d.querySelector('strong')||{}).textContent||'',file_name:fname};
  const H=[...d.querySelectorAll('thead th')].map(t=>t.textContent.trim());
- const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o}).filter(o=>o['Name']);
+ const dayNums=[...new Set(H.map(h=>(h.match(/^Day\s*(\d+)$/i)||[])[1]).filter(Boolean).map(Number))].sort((a,b)=>a-b);
+  const rows=[...d.querySelectorAll('tbody tr')].map(tr=>{const c=[...tr.children].map(td=>td.textContent.replace(/\s+/g,' ').trim()),o={};H.forEach((h,i)=>o[h]=c[i]);return o}).filter(o=>o['Name']);
  if(!rows.length)throw new Error('no participant table found');
  return{ev,rows:rows.map((o,i)=>({no:+o['No.']||i+1,name:o['Name'],sex:o['Sex'],age:+o['age']||null,role:o['role'],title:o['Title'],village:o['Village'],commune:o['Commune'],
   wing_raw:o['Wing#']||'',wing_no:normWing(o['Wing#']),mobile:o['Mobile']||'',snack:num(o['Snack Allowance']),other:num(o['Other']),remark:o['Remark']||'',
-  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),total:num(o['Total'])}))};
+  rc:o['RC'],disabled:o['Disabled'],mvc:o['MVC'],d1_status:o['Day 1'],d1_amount:num(o['Per diem 1']),d2_status:o['Day 2'],d2_amount:num(o['Per diem 2']),days:dayNums.map(n=>({n,status:o['Day '+n]||'',amount:num(o['Per diem '+n])})),total:num(o['Total'])})),dayNums};
 }
 
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const px=parseExport(await f.text(),f.name);if(!master.length)await loadMaster();parsed=px;render();checkDup();fillPicker('up',scopeLinks[px.ev.event_code]||null)}catch(x){toast(t('cannotRead',x.message),1)}e.target.value=''};
 $('mode').onchange=()=>parsed&&render();
 
 function render(){
- const{ev,rows}=parsed,seen={};rows.forEach(r=>{r.allowance=r.total+($('mode').value==='snack'?r.snack:0);seen[r.wing_no]=(seen[r.wing_no]||0)+1});
+ const{ev,rows}=parsed,seen={},dn=parsed.dayNums&&parsed.dayNums.length?parsed.dayNums:[1,2];
+ document.querySelectorAll('thead .dayh').forEach(e=>e.remove());const hw=$('rows').closest('table').querySelector('th[data-i="hAllow"]');dn.forEach(n=>{const th=document.createElement('th');th.className='dayh';th.textContent=t('hDay',n);hw.before(th)});rows.forEach(r=>{r.allowance=r.total+($('mode').value==='snack'?r.snack:0);seen[r.wing_no]=(seen[r.wing_no]||0)+1});
  let err=0,warn=0,miss=0;
  rows.forEach(r=>{const f=[];
   if(!r.wing_no)f.push(['err','fNoWing']);else{if(!findW(r)&&r.wing_no!==r.wing_raw.replace(/\D/g,''))f.push(['ok','fLead']);
@@ -356,7 +358,7 @@ function render(){
  $('prev').hidden=false;$('evTitle').textContent=ev.event_code+' · '+ev.title;
  $('evMeta').innerHTML=[['mProject',ev.project],['mArea',ev.ap],['mLocation',ev.location],['mDates',(ev.date_from||'')+' → '+(ev.date_to||'')],['mFac',ev.facilitator],['mFile',ev.file_name]].map(x=>`<div>${t(x[0])}: <b>${esc(x[1])}</b></div>`).join('');
  $('stats').innerHTML=[['sParts',rows.length],['sPay',pay.length],['sTotal',fmt(pay.reduce((a,r)=>a+r.allowance,0))],['sNotIn',miss],['sErr',err],['sWarn',warn]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('');
- $('rows').innerHTML=rows.map((r,i)=>`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.sex)}</td><td>${esc(r.village)}</td><td>${esc(r.commune)}</td><td>${esc(r.wing_no)}</td><td>${esc(r.d1_status)}</td><td>${esc(r.d2_status)}</td><td class="n">${fmt(r.allowance)}</td><td>${r.flags.map(x=>`<span class="tag ${x[0]}">${esc(t(x[1],x[2]))}</span>`).join(' ')||`<span class="tag ok">${t('ok')}</span>`} ${r.wing_no&&!findW(r)?`<button class="s sm" data-up="${i}">${t('addWing')}</button>`:''}</td></tr>`).join('');
+ $('rows').innerHTML=rows.map((r,i)=>`<tr><td>${r.no}</td><td>${esc(r.name)}</td><td>${esc(r.sex)}</td><td>${esc(r.village)}</td><td>${esc(r.commune)}</td><td>${esc(r.wing_no)}</td>${dn.map(n=>`<td>${esc(((r.days||[]).find(x=>x.n===n)||{}).status||'')}</td>`).join('')}<td class="n">${fmt(r.allowance)}</td><td>${r.flags.map(x=>`<span class="tag ${x[0]}">${esc(t(x[1],x[2]))}</span>`).join(' ')||`<span class="tag ok">${t('ok')}</span>`} ${r.wing_no&&!findW(r)?`<button class="s sm" data-up="${i}">${t('addWing')}</button>`:''}</td></tr>`).join('');
  parsed.err=err;$('save').disabled=false;$('saveMsg').textContent=''}
 
 $('save').onclick=async()=>{
@@ -372,7 +374,7 @@ $('save').onclick=async()=>{
   const d=await sb.from('pp_attendees').delete().eq('event_id',ex.id);if(d.error)return stop(d.error.message);
   const u=await sb.from('pp_events').update({...meta,status:'Uploaded',paid_at:null}).eq('id',ex.id);if(u.error)return stop(u.error.message);id=ex.id}
  else{const{data:e,error}=await sb.from('pp_events').insert(meta).select('id').single();if(error)return stop(error.message);id=e.id}
- for(let i=0;i<rows.length;i+=400){const part=rows.slice(i,i+400).map(({flags,dup,...r})=>({...r,event_id:id}));
+ for(let i=0;i<rows.length;i+=400){const part=rows.slice(i,i+400).map(({flags,dup,days,...r})=>({...r,event_id:id}));
   const{error:e2}=await sb.from('pp_attendees').insert(part);
   if(e2){if(!ex)await sb.from('pp_events').delete().eq('id',id);return stop(t('saveFail',e2.message))}}
  $('saveMsg').textContent=t('savedMsg');toast(t('savedToast',rows.length,ev.event_code));parsed=null;$('prev').hidden=true;if(pk)await saveLink(ev.event_code,pk);await loadEvents();syncScope([ev.event_code],true);tab('hist',1);
